@@ -11,8 +11,8 @@
   gtag('js', new Date());
   gtag('config', 'G-R50KDN2TCB');
 </script>
-<meta name="description" content="Hướng dẫn chi tiết KhoiPhucTool — khôi phục mật khẩu Excel, Word, PowerPoint, RAR, ZIP, 7z. GPU Hashcat và OpenCL Agile SHA-1/SHA-256 chuẩn ECMA-376. Brute force, từ điển, VBA crack, đa luồng X1-X8.">
-<meta name="keywords" content="KhoiPhucTool hướng dẫn, tool khôi phục mật khẩu GPU hashcat OpenCL, crack pass excel rar zip gpu, phần mềm khôi phục mật khẩu all in one, tải hashcat khoiphuctool, agile encryption sha1 aes128 gpu">
+<meta name="description" content="Hướng dẫn chi tiết KhoiPhucTool — khôi phục mật khẩu Excel, Word, PowerPoint, RAR, ZIP, 7z. GPU OpenCL engine độc lập cho Office SHA-512, SHA-256, SHA-1, RC4 không cần Hashcat. Brute force, từ điển, VBA crack, đa luồng X1-X8.">
+<meta name="keywords" content="KhoiPhucTool hướng dẫn, tool khôi phục mật khẩu GPU OpenCL không cần hashcat, crack pass excel rar zip gpu, office sha512 sha256 rc4 cryptoapi gpu opencl, agile encryption ecma376, phần mềm khôi phục mật khẩu all in one">
 <link rel="canonical" href="https://khoiphuctool.site/huong-dan-khoiphuctool.html">
 <link rel="icon" href="LOGO.png" type="image/png">
 
@@ -216,14 +216,14 @@
   <!-- GIỚI THIỆU -->
   <div class="section" id="gioi-thieu">
     <h2>1. KhoiPhucTool <span class="kpt-ver">...</span> là gì?</h2>
-    <p>KhoiPhucTool <span class="kpt-ver">...</span> là phiên bản nâng cấp gộp toàn bộ tính năng của MÕM Tool và RARZIP Tool vào một ứng dụng duy nhất — với <strong>GPU engine kép</strong>: Hashcat 7.x cho các mode được Hashcat hỗ trợ và OpenCL kernel nội bộ cho Office Agile SHA-1/SHA-256. Không cần mở nhiều app, không cần chuyển đổi giữa các tool.</p>
-    <div class="new">✨ <strong>Mới trong <span class="kpt-ver">...</span>:</strong> Sửa đúng thuật toán <strong>Office Agile Encryption SHA-1 + AES-128</strong> trên GPU/OpenCL — đúng ECMA-376 / MS-OFFCRYPTO spec. Không còn lỗi blockKey bytes sai, không còn padding giả. Bộ test hiện tại có 57 kiểm tra tự động.</div>
+    <p>KhoiPhucTool <span class="kpt-ver">...</span> là phiên bản nâng cấp gộp toàn bộ tính năng của MÕM Tool và RARZIP Tool vào một ứng dụng duy nhất — với <strong>GPU engine hoàn chỉnh</strong>: Hashcat 7.x cho các mode được hỗ trợ và OpenCL kernel nội bộ cho <strong>toàn bộ Office Agile (SHA-1/SHA-256/SHA-512) + RC4 CryptoAPI</strong>. Không cần mở nhiều app, không cần chuyển đổi giữa các tool.</p>
+    <div class="new">✨ <strong>Mới trong <span class="kpt-ver">...</span>:</strong> GPU engine độc lập cho <strong>Office SHA-512</strong> (mới), sửa đúng thuật toán <strong>SHA-256</strong> (từ PBKDF2 → iterated hash đúng ECMA-376), thêm <strong>RC4 CryptoAPI GPU</strong> (~530kH/s Intel UHD), routing đúng cho <strong>Standard AES-128</strong>. Tự nhận biết Intel/AMD/NVIDIA — không cần cấu hình thêm.</div>
     <div class="feature-grid">
       <div class="feature-item"><strong>📊 Office</strong>.xlsx .xls .xlsb .xlsm .docx .doc .pptx .ppt</div>
       <div class="feature-item"><strong>📦 RAR/ZIP/7z</strong>RAR3, RAR5, ZIP (AES-256), 7z</div>
       <div class="feature-item"><strong>🔧 VBA</strong>Gỡ khóa macro Excel</div>
       <div class="feature-item"><strong>🚀 GPU Hashcat (PRO)</strong>Hashcat 7.x — NVIDIA/AMD/Intel</div>
-      <div class="feature-item"><strong>⚡ GPU OpenCL (PRO)</strong>Agile SHA-1/SHA-256 kernel nội bộ</div>
+      <div class="feature-item"><strong>⚡ GPU OpenCL (PRO)</strong>SHA-512 / SHA-256 / SHA-1 / RC4 — không cần Hashcat</div>
       <div class="feature-item"><strong>🧵 Đa luồng</strong>X1 → X8 song song</div>
     </div>
   </div>
@@ -231,39 +231,65 @@
   <!-- TÍNH NĂNG MỚI -->
   <div class="section" id="moi-kpt">
     <h2>2. Tính năng mới trong <span class="kpt-ver">...</span></h2>
-    <div class="new">🆕 <strong><span class="kpt-ver">...</span> bổ sung sửa đúng thuật toán Office Agile Encryption SHA-1 + AES-128 trên GPU/OpenCL, GPU engine Hashcat và cải thiện engine selector ngay trong giao diện.</strong></div>
+    <div class="new">🆕 <strong><span class="kpt-ver">...</span> — GPU engine Office hoàn chỉnh không cần Hashcat: SHA-512, SHA-256 (fix thuật toán đúng), RC4 CryptoAPI, Standard AES-128. Tối ưu RC4 ~530kH/s trên Intel UHD. Tự nhận biết GPU Intel/AMD/NVIDIA.</strong></div>
 
-    <h3>🔐 Sửa đúng Office Agile SHA-1 + AES-128 GPU/OpenCL — MỚI</h3>
-    <p>Phiên bản này fix lỗi nghiêm trọng trong GPU kernel cho <strong>Microsoft Office Agile Encryption (ECMA-376)</strong> với SHA-1 + AES-128. Kernel cũ dùng blockKey bytes sai thứ tự (little-endian nhầm), gây ra kết quả sai hoàn toàn khi dò mật khẩu file xlsx/docx mới.</p>
+    <h3>⚡ GPU Office SHA-512 + AES-256 — ENGINE RIÊNG, KHÔNG CẦN HASHCAT</h3>
+    <p>Office Agile SHA-512 (file .xlsx/.xlsb mới nhất, mã hóa mạnh nhất) nay chạy hoàn toàn trên GPU qua OpenCL engine nội bộ — không cần Hashcat, không cần file hash. Thuật toán chuẩn ECMA-376 được xác nhận từ <code>msoffcrypto-tool</code>.</p>
     <div class="new">
-      ✅ <strong>Đã sửa trong phiên bản này:</strong>
+      ✅ <strong>Thuật toán đúng (SHA-512):</strong>
       <ul>
-        <li>BlockKey bytes đúng: <code>FE A7 D2 76 3B 4B 9E 79</code> và <code>D7 AA 0F 6D 30 61 34 4E</code> (xác nhận từ Hashcat m09500)</li>
-        <li>Bỏ hoàn toàn padding giả (<code>b'\x00'*n</code>) trong <code>encryptedVerifierHashValue</code></li>
-        <li>Parser validate đúng: reject nếu <code>keyBits≠128</code>, <code>saltSize≠16</code>, hoặc dữ liệu ngắn hơn spec</li>
-        <li>CPU reference implementation đúng chuẩn để so sánh với GPU</li>
-        <li>57 kiểm tra tự động: SHA-1 NIST, AES-128 NIST, KDF, verify đúng/sai password, GPU comparison và no false positive</li>
+        <li><code>H_0 = SHA512(salt || password_utf16le)</code></li>
+        <li><code>H_i = SHA512(LE32(i) || H_{i-1})</code> × spinCount lần</li>
+        <li><code>key = SHA512(H_n || blockKey)[:32]</code>, IV = salt[:16]</li>
+        <li>Decrypt enc_vi + enc_vh bằng AES-256-CBC, so sánh 64 bytes đầy đủ</li>
+        <li>Đã test thực tế với file <code>4.xlsb</code> (spinCount=100,000), tìm đúng pass trong ~10s</li>
       </ul>
+    </div>
+
+    <h3>🔧 Fix thuật toán GPU Office SHA-256 — SỬA LỖI QUAN TRỌNG</h3>
+    <p>Phiên bản cũ dùng <strong>PBKDF2-HMAC-SHA256</strong> cho Office SHA-256 — sai hoàn toàn. ECMA-376 Agile dùng <strong>iterated hash</strong> (giống SHA-1 và SHA-512), không phải PBKDF2. Đã sửa lại đúng chuẩn, xác nhận bằng <code>msoffcrypto-tool</code>.</p>
+    <div class="warn">⚠️ Nếu bạn đã dò file SHA-256 bằng phiên bản cũ mà không tìm thấy — hãy thử lại với bản này.</div>
+
+    <h3>🔑 GPU RC4 CryptoAPI — ENGINE RIÊNG, TỐC ĐỘ CAO</h3>
+    <p>File <strong>.xls cũ</strong> (Office 97-2007 RC4 CryptoAPI) nay dùng GPU OpenCL engine nội bộ thay vì qua Hashcat. Không có vòng spin → throughput rất cao.</p>
+    <div class="new">
+      ✅ <strong>Tối ưu RC4 engine:</strong>
+      <ul>
+        <li>Tự nhận biết GPU Intel/AMD/NVIDIA, tự tính batch size phù hợp</li>
+        <li>Pre-allocate toàn bộ GPU buffer — không tạo buffer mỗi batch</li>
+        <li>SHA-1 unrolled inline, RC4 S-box trên register private memory</li>
+        <li>Tốc độ thực tế: ~530 kH/s trên Intel UHD 630 (GPU tích hợp)</li>
+        <li>NVIDIA/AMD: ước tính 5–50 MH/s tùy card</li>
+      </ul>
+    </div>
+
+    <h3>📋 Office Standard AES-128 (Office 2007/2010) — GPU SHA-1</h3>
+    <p>File <strong>.xlsx/.docx Office 2007-2010</strong> dùng ECMA-376 Standard Encryption (AES-128/SHA1 ×50,000) nay được routing đúng: Hashcat 9500 nếu có, OpenCL SHA-1 kernel nếu không. Trước đây bị bỏ qua và chỉ fallback CPU.</p>
+
+    <h3>🎯 Routing engine hoàn chỉnh cho mọi loại Office</h3>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>Loại mã hóa</th><th>Engine</th><th>Ghi chú</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Agile SHA-1 (Office 2013+)</td><td>Hashcat 9500 → OpenCL SHA-1</td><td>✅ Như cũ</td></tr>
+          <tr><td>Agile SHA-256</td><td>OpenCL SHA-256 (iterated, đã fix)</td><td>🔧 Sửa thuật toán</td></tr>
+          <tr><td>Agile SHA-512</td><td>OpenCL SHA-512 (engine mới)</td><td>🆕 Mới hoàn toàn</td></tr>
+          <tr><td>Agile SHA-384 / khác</td><td>CPU fallback với log rõ</td><td>ℹ️ Chưa có GPU kernel</td></tr>
+          <tr><td>RC4 CryptoAPI (.xls cũ)</td><td>OpenCL RC4 (engine mới, nhanh)</td><td>🆕 Mới hoàn toàn</td></tr>
+          <tr><td>Standard AES-128 (2007/2010)</td><td>Hashcat 9500 → OpenCL SHA-1</td><td>🆕 Routing mới</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <h3>🚀 Chế độ GPU — Hashcat 7.x (PRO)</h3>
     <p>Tích hợp Hashcat 7.x làm GPU backend. Với card đồ họa NVIDIA/AMD/Intel, tốc độ dò file Office có thể đạt hàng nghìn đến hàng chục nghìn mật khẩu/giây thay vì vài chục như CPU.</p>
 
-    <h3>🔄 AUTO engine</h3>
-    <p>Chế độ <strong>AUTO</strong> tự động phát hiện Hashcat — nếu tìm thấy thư mục <code>hashcat-7.x.x/</code> cạnh EXE thì dùng GPU, không thì fallback về CPU multiprocessing. Phù hợp cho cả máy có và không có GPU rời.</p>
-
     <h3>📁 Cách cài Hashcat cực đơn giản</h3>
     <p>Tải bản <strong>hashcat binaries</strong> từ <a href="https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:700;">Google Drive</a>, giải nén ra thư mục <code>hashcat-7.x.x/</code>, đặt thư mục đó <strong>cạnh file khoiphuctool.exe</strong> — không cần cài đặt thêm gì.</p>
 
-    <h3>✅ Các cải tiến khác</h3>
-    <ul>
-      <li>Tài khoản PRO hết hạn hoặc chưa duyệt nay được dùng như FREE thay vì bị chặn</li>
-      <li>Tự động xuất password tìm được vào file TXT (có thể bật/tắt)</li>
-      <li>Sửa lỗi pass FREE offline báo sai sau khi đăng ký</li>
-      <li>Sửa lỗi ZIP nén bằng WinRAR không dò được</li>
-    </ul>
-
-    <div class="tip">💡 Hashcat xử lý các định dạng/mode được hỗ trợ như Office, RAR, ZIP, 7z. OpenCL nội bộ hiện dùng cho Agile SHA-1/SHA-256; loại mã hóa khác sẽ đi qua Hashcat hoặc CPU fallback tùy file.</div>
+    <div class="tip">💡 Các thuật toán Office SHA-512, SHA-256, RC4 không đi qua Hashcat — chạy hoàn toàn qua OpenCL nội bộ. Hashcat chỉ được dùng cho SHA-1 (Agile + Standard) khi có GPU device.</div>
   </div>
 
   <!-- SO SÁNH -->
@@ -299,7 +325,8 @@
           <li>✅ Pass dài 10+ ký tự</li>
           <li>✅ ETA năm-tháng-ngày-giờ</li>
           <li>🚀 GPU Hashcat — PRO</li>
-          <li>⚡ GPU OpenCL Agile — PRO</li>
+          <li>⚡ GPU OpenCL SHA-1/256/512 — PRO</li>
+          <li>⚡ GPU OpenCL RC4 ~530kH/s — PRO</li>
         </ul>
       </div>
     </div>
@@ -370,39 +397,45 @@
           <tr>
             <th>Loại file</th>
             <th style="text-align:center;">CPU (8 luồng)</th>
+            <th style="text-align:center;">Intel UHD 630</th>
             <th style="text-align:center;">GPU (RTX 3060)</th>
-            <th style="text-align:center;">Nhanh hơn</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Office 2013+ (.xlsx mới)</td>
+            <td>Office Agile SHA-512 (.xlsx/.xlsb mới)</td>
             <td style="text-align:center;">~15 p/s</td>
-            <td style="text-align:center;">~5.000 p/s</td>
-            <td style="text-align:center;color:var(--success);font-weight:700;">~330x</td>
+            <td style="text-align:center;">~0.3 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~5.000 p/s</td>
           </tr>
           <tr>
-            <td>Office 2010 (.xlsx cũ)</td>
+            <td>Office Agile SHA-1 (.xlsx mới)</td>
             <td style="text-align:center;">~200 p/s</td>
-            <td style="text-align:center;">~50.000 p/s</td>
-            <td style="text-align:center;color:var(--success);font-weight:700;">~250x</td>
+            <td style="text-align:center;">~50 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~50.000 p/s</td>
           </tr>
           <tr>
-            <td>Office 2007 RC4 (.xls)</td>
+            <td>Office RC4 CryptoAPI (.xls cũ)</td>
             <td style="text-align:center;">~5.000 p/s</td>
-            <td style="text-align:center;">~2.000.000 p/s</td>
-            <td style="text-align:center;color:var(--success);font-weight:700;">~400x</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~530.000 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~5–50 MH/s</td>
           </tr>
           <tr>
             <td>ZIP (AES-256)</td>
             <td style="text-align:center;">~1.000 p/s</td>
-            <td style="text-align:center;">~300.000 p/s</td>
-            <td style="text-align:center;color:var(--success);font-weight:700;">~300x</td>
+            <td style="text-align:center;">~50.000 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~300.000 p/s</td>
+          </tr>
+          <tr>
+            <td>RAR5</td>
+            <td style="text-align:center;">~50 p/s</td>
+            <td style="text-align:center;">~800 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~5.000 p/s</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p style="font-size:0.82rem;color:var(--text-sub);margin-top:8px;">* Số liệu tham khảo, thực tế phụ thuộc vào GPU và CPU của bạn.</p>
+    <p style="font-size:0.82rem;color:var(--text-sub);margin-top:8px;">* Số liệu tham khảo, thực tế phụ thuộc vào GPU/CPU. Intel UHD 630 là GPU tích hợp không có VRAM riêng — tốc độ thấp hơn GPU rời nhiều lần.</p>
   </div>
 
   <!-- GIAO DIỆN -->
@@ -427,13 +460,21 @@
     <h3>Các bước thực hiện:</h3>
     <ol>
       <li>Chọn file Office ở ô trên cùng</li>
-      <li>Nhấn <strong>🔍 Kiểm tra</strong> để xem loại mã hóa</li>
+      <li>Nhấn <strong>🔍 Kiểm tra</strong> để xem loại mã hóa và tốc độ ước tính</li>
       <li>Chọn tab <strong>🔍 Vét cạn</strong> hoặc <strong>📚 Từ điển & Số</strong></li>
       <li>Cấu hình bộ ký tự, độ dài hoặc pattern</li>
       <li>Chọn số luồng X1-X8</li>
       <li>Nhấn <strong>▶️ Bắt đầu</strong></li>
     </ol>
-    <div class="tip">💡 File .xls cũ (RC4) dò rất nhanh ~5,000-20,000 pass/s. File .xlsx mới (AES-256) chậm hơn ~5-15 pass/s.</div>
+    <h3>Loại mã hóa và tốc độ tham khảo:</h3>
+    <ul>
+      <li><strong>.xls cũ (RC4 CryptoAPI)</strong> — GPU RC4 engine, ~530kH/s Intel UHD, ~5-50MH/s GPU rời — <em>nhanh nhất</em></li>
+      <li><strong>.xlsx Office 2007-2010 (AES-128/SHA-1)</strong> — Hashcat 9500 hoặc GPU SHA-1 OpenCL — nhanh</li>
+      <li><strong>.xlsx Agile SHA-1 (Office 2013+)</strong> — Hashcat 9500 hoặc GPU SHA-1 OpenCL — ~50kH/s GPU rời</li>
+      <li><strong>.xlsx Agile SHA-256</strong> — GPU SHA-256 OpenCL (iterated hash đúng ECMA-376)</li>
+      <li><strong>.xlsx/.xlsb Agile SHA-512</strong> — GPU SHA-512 OpenCL — ~5kH/s GPU rời — <em>chậm nhất (mã hóa mạnh nhất)</em></li>
+    </ul>
+    <div class="tip">💡 Nhấn <strong>🔍 Kiểm tra</strong> trước khi dò — app sẽ hiển thị loại mã hóa, engine sẽ dùng và ước tính tốc độ.</div>
   </div>
 
   <!-- RAR/ZIP/7z -->

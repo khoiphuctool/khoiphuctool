@@ -460,6 +460,7 @@
         <a href="#trau" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i> ConTrâu V7</a>
         <a href="#ung-ho" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-rose-500"></i> Ủng Hộ Tác Giả</a>
         <a href="#huongdan" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i> Hướng Dẫn</a>
+        <a href="#engine-moi" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i> Engine Mới</a>
         <a id="nav-register" href="#dangky" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i> Đăng ký</a>
       </div>
 
@@ -686,13 +687,13 @@
           </div>
 
           <p class="text-slate-300 text-sm mb-6 leading-relaxed">
-            Phần mềm chính khôi phục mật khẩu cho Excel, Word, PowerPoint, RAR, ZIP & 7z. Tích hợp công nghệ Hashcat GPU cực mạnh. khôi phục tool chuyên nghiệp.
+            Phần mềm chính khôi phục mật khẩu cho Excel, Word, PowerPoint, RAR, ZIP & 7z. GPU engine OpenCL nội bộ — không cần Hashcat cho Office SHA-512/256/RC4. Khôi phục tool chuyên nghiệp.
           </p>
 
           <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> khôi phục mật khẩu Brute-Force, Từ điển, Mask</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Hỗ trợ GPU (Hashcat 7.x) tăng tốc vượt trội</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Khôi phục Office Agile SHA-1/256/512</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> GPU OpenCL tích hợp sẵn — SHA-512, SHA-256, SHA-1, RC4</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Không cần cài Hashcat cho Office & RC4</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Tự nhận biết Intel / AMD / NVIDIA — tự tính batch</li>
             <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Đa luồng CPU X1 → X8 linh hoạt</li>
             <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Khôi phục mật khẩu VBA Macro (DPB Pass)</li>
             <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-400"></i> Giao diện tiếng Việt đơn giản</li>
@@ -1031,6 +1032,130 @@
             Tài khoản FREE cho phép bạn khôi phục mật khẩu có độ dài tối đa 4 ký tự và chạy đơn luồng CPU. Nếu mật khẩu dài hơn hoặc muốn sử dụng đa luồng CPU/GPU Hashcat, bạn có thể nâng cấp lên tài khoản PRO.
           </p>
         </details>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION: CHUYỂN SANG ENGINE TỰ LÀM ===== -->
+    <section id="engine-moi" class="glass-panel rounded-3xl border border-slate-800 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-900/60 to-slate-900 px-8 py-6 flex items-center gap-4 border-b border-slate-800">
+        <span class="text-4xl">⚡</span>
+        <div>
+          <div class="text-lg font-extrabold text-white">GPU Engine Tự Làm — Không Cần Hashcat</div>
+          <div class="text-xs text-slate-400 mt-1">KhoiPhucTool đang chuyển dần sang thuật toán OpenCL riêng — nhanh hơn, không phụ thuộc, không cần cài thêm gì</div>
+        </div>
+        <span class="ml-auto px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-xs font-bold flex-shrink-0">MỚI V7.56</span>
+      </div>
+      <div class="p-8 space-y-6">
+
+        <!-- Lý do bỏ dần Hashcat -->
+        <div class="bg-slate-900/40 rounded-2xl p-6 border border-slate-800">
+          <h3 class="text-base font-bold text-white mb-4">🤔 Tại sao bỏ dần Hashcat?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-slate-950/60 rounded-xl p-4 border border-slate-800">
+              <div class="text-rose-400 font-bold text-sm mb-2">⚠️ Vấn đề với Hashcat</div>
+              <ul class="text-xs text-slate-400 space-y-1.5 leading-relaxed">
+                <li>• Cần tải file ngoài (~150MB)</li>
+                <li>• Cần đặt đúng thư mục cạnh EXE</li>
+                <li>• Không có kernel Agile SHA-256/512</li>
+                <li>• Overhead spawn process mỗi lần chạy</li>
+                <li>• Không kiểm soát được tiến trình</li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/60 rounded-xl p-4 border border-emerald-500/20">
+              <div class="text-emerald-400 font-bold text-sm mb-2">✅ Engine tự làm (OpenCL)</div>
+              <ul class="text-xs text-slate-400 space-y-1.5 leading-relaxed">
+                <li>• Tích hợp sẵn trong EXE, không cài thêm</li>
+                <li>• Tự nhận biết Intel / AMD / NVIDIA</li>
+                <li>• Hỗ trợ SHA-512, SHA-256, SHA-1, RC4</li>
+                <li>• Điều khiển pause/resume/stop trực tiếp</li>
+                <li>• Tối ưu riêng từng thuật toán</li>
+              </ul>
+            </div>
+            <div class="bg-slate-950/60 rounded-xl p-4 border border-amber-500/20">
+              <div class="text-amber-400 font-bold text-sm mb-2">🔄 Lộ trình</div>
+              <ul class="text-xs text-slate-400 space-y-1.5 leading-relaxed">
+                <li>✅ SHA-512 — engine riêng hoàn chỉnh</li>
+                <li>✅ SHA-256 — sửa + engine riêng</li>
+                <li>✅ SHA-1 Agile — engine riêng</li>
+                <li>✅ RC4 CryptoAPI — engine riêng</li>
+                <li>🔄 RAR5/ZIP — engine riêng sẵn có</li>
+                <li>⏳ SHA-1 Standard — Hashcat fallback</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng so sánh tốc độ -->
+        <div class="bg-slate-900/40 rounded-2xl p-6 border border-slate-800">
+          <h3 class="text-base font-bold text-white mb-4">📊 Tốc độ thực đo — Intel UHD 630 (GPU tích hợp)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-700">
+                  <th class="text-left py-2.5 px-3 text-slate-300 font-semibold">Loại file</th>
+                  <th class="text-center py-2.5 px-3 text-slate-300 font-semibold">CPU 8 luồng</th>
+                  <th class="text-center py-2.5 px-3 text-emerald-400 font-semibold">GPU OpenCL KPT</th>
+                  <th class="text-center py-2.5 px-3 text-amber-400 font-semibold">GPU rời (ước tính)</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-400">
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3">.xls cũ (RC4 CryptoAPI)</td>
+                  <td class="text-center py-2.5 px-3">~5.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~530.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">5–50 MH/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3">.xlsx Agile SHA-1</td>
+                  <td class="text-center py-2.5 px-3">~200 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~500.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3">.xlsx Agile SHA-256</td>
+                  <td class="text-center py-2.5 px-3">~100 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~20.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~200.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3">.xlsx/.xlsb Agile SHA-512</td>
+                  <td class="text-center py-2.5 px-3">~15 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~0.3 p/s *</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~5.000 p/s</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3">ZIP WinZip AES / RAR5</td>
+                  <td class="text-center py-2.5 px-3">~1.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~300.000 p/s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-3">* SHA-512 nặng do spinCount=100,000 lần hash. Intel UHD 630 là GPU tích hợp không có VRAM riêng — GPU rời sẽ nhanh hơn 10–100x.</p>
+        </div>
+
+        <!-- Thông tin kỹ thuật -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-emerald-500/8 rounded-2xl p-5 border border-emerald-500/20">
+            <div class="text-emerald-400 font-bold text-sm mb-3">🔬 Thuật toán đúng ECMA-376</div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Mọi engine tự làm đều implement đúng chuẩn <strong class="text-slate-200">ECMA-376 §2.3.4</strong> và xác nhận bằng <code class="bg-slate-800 px-1 rounded text-amber-300">msoffcrypto-tool</code>. 
+              Bao gồm: iterated hash <code class="bg-slate-800 px-1 rounded text-cyan-300">H_i = SHA(LE32(i)||H_{i-1})</code>, blockKey đúng, IV = salt[:16].
+            </p>
+          </div>
+          <div class="bg-purple-500/8 rounded-2xl p-5 border border-purple-500/20">
+            <div class="text-purple-400 font-bold text-sm mb-3">🎯 Tự nhận biết GPU</div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Engine tự đọc <strong class="text-slate-200">số CU, VRAM, vendor</strong> rồi tính batch size phù hợp. Intel UHD → batch nhỏ, AMD/NVIDIA → batch lớn. Không cần cấu hình thêm gì.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-amber-500/8 border border-amber-500/20 rounded-xl px-5 py-4 text-xs text-amber-200 leading-relaxed">
+          🔄 <strong>Hashcat vẫn được giữ</strong> cho các mode chưa có engine tự làm (SHA-1 Standard, 7z, một số RAR). Khi KPT phát hiện file cần SHA-512/SHA-256/RC4 — sẽ dùng engine OpenCL nội bộ hoàn toàn, không cần Hashcat có mặt.
+        </div>
 
       </div>
     </section>
