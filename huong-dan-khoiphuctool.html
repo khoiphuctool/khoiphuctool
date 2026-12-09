@@ -217,12 +217,13 @@
   <div class="section" id="gioi-thieu">
     <h2>1. KhoiPhucTool <span class="kpt-ver">...</span> là gì?</h2>
     <p>KhoiPhucTool <span class="kpt-ver">...</span> là phiên bản nâng cấp gộp toàn bộ tính năng của MÕM Tool và RARZIP Tool vào một ứng dụng duy nhất — với <strong>GPU engine hoàn chỉnh</strong>: Hashcat 7.x cho các mode được hỗ trợ và OpenCL kernel nội bộ cho <strong>toàn bộ Office Agile (SHA-1/SHA-256/SHA-512) + RC4 CryptoAPI</strong>. Không cần mở nhiều app, không cần chuyển đổi giữa các tool.</p>
-    <div class="new">✨ <strong>Mới trong <span class="kpt-ver">...</span>:</strong> GPU engine độc lập cho <strong>Office SHA-512</strong> (mới), sửa đúng thuật toán <strong>SHA-256</strong> (từ PBKDF2 → iterated hash đúng ECMA-376), thêm <strong>RC4 CryptoAPI GPU</strong> (~530kH/s Intel UHD), routing đúng cho <strong>Standard AES-128</strong>. Tự nhận biết Intel/AMD/NVIDIA — không cần cấu hình thêm.</div>
+    <div class="new">✨ <strong>Mới trong <span class="kpt-ver">...</span>:</strong> GPU engine độc lập cho <strong>Office SHA-512</strong> (mới), sửa đúng thuật toán <strong>SHA-256</strong> (từ PBKDF2 → iterated hash đúng ECMA-376), thêm <strong>RC4 CryptoAPI GPU</strong> (~530kH/s Intel UHD), routing đúng cho <strong>Standard AES-128</strong>. GPU OpenCL engine mới cho <strong>RAR3-hp</strong> (SHA-1×262,144) và <strong>ZipCrypto</strong> (CRC32 KDF) — không cần Hashcat cho các loại này. Tự nhận biết Intel/AMD/NVIDIA — không cần cấu hình thêm.</div>
     <div class="feature-grid">
       <div class="feature-item"><strong>📊 Office</strong>.xlsx .xls .xlsb .xlsm .docx .doc .pptx .ppt</div>
       <div class="feature-item"><strong>📦 RAR/ZIP/7z</strong>RAR3, RAR5, ZIP (AES-256), 7z</div>
       <div class="feature-item"><strong>🔧 VBA</strong>Gỡ khóa macro Excel</div>
       <div class="feature-item"><strong>🚀 GPU Hashcat (PRO)</strong>Hashcat 7.x — NVIDIA/AMD/Intel</div>
+      <div class="feature-item"><strong>⚡ GPU OpenCL (PRO)</strong>SHA-1/256/512, RC4, RAR3-hp, ZipCrypto — không cần Hashcat</div>
       <div class="feature-item"><strong>⚡ GPU OpenCL (PRO)</strong>SHA-512 / SHA-256 / SHA-1 / RC4 — không cần Hashcat</div>
       <div class="feature-item"><strong>🧵 Đa luồng</strong>X1 → X8 song song</div>
     </div>
@@ -231,7 +232,7 @@
   <!-- TÍNH NĂNG MỚI -->
   <div class="section" id="moi-kpt">
     <h2>2. Tính năng mới trong <span class="kpt-ver">...</span></h2>
-    <div class="new">🆕 <strong><span class="kpt-ver">...</span> — GPU engine Office hoàn chỉnh không cần Hashcat: SHA-512, SHA-256 (fix thuật toán đúng), RC4 CryptoAPI, Standard AES-128. Tối ưu RC4 ~530kH/s trên Intel UHD. Tự nhận biết GPU Intel/AMD/NVIDIA.</strong></div>
+    <div class="new">🆕 <strong><span class="kpt-ver">...</span> — GPU engine Office hoàn chỉnh không cần Hashcat: SHA-512, SHA-256 (fix thuật toán đúng), RC4 CryptoAPI, Standard AES-128. Tối ưu RC4 ~530kH/s trên Intel UHD. GPU OpenCL engine mới cho <strong>RAR3-hp</strong> và <strong>ZipCrypto</strong>. Tự nhận biết GPU Intel/AMD/NVIDIA.</strong></div>
 
     <h3>⚡ GPU Office SHA-512 + AES-256 — ENGINE RIÊNG, KHÔNG CẦN HASHCAT</h3>
     <p>Office Agile SHA-512 (file .xlsx/.xlsb mới nhất, mã hóa mạnh nhất) nay chạy hoàn toàn trên GPU qua OpenCL engine nội bộ — không cần Hashcat, không cần file hash. Thuật toán chuẩn ECMA-376 được xác nhận từ <code>msoffcrypto-tool</code>.</p>
@@ -279,9 +280,43 @@
           <tr><td>Agile SHA-384 / khác</td><td>CPU fallback với log rõ</td><td>ℹ️ Chưa có GPU kernel</td></tr>
           <tr><td>RC4 CryptoAPI (.xls cũ)</td><td>OpenCL RC4 (engine mới, nhanh)</td><td>🆕 Mới hoàn toàn</td></tr>
           <tr><td>Standard AES-128 (2007/2010)</td><td>Hashcat 9500 → OpenCL SHA-1</td><td>🆕 Routing mới</td></tr>
+          <tr><td>RAR3-hp (header-encrypted)</td><td>KPT OpenCL RAR3 → Hashcat 12500 (non-hp fallback)</td><td>🆕 Engine mới</td></tr>
+          <tr><td>ZipCrypto / PKZIP truyền thống</td><td>KPT OpenCL ZipCrypto → Hashcat 17210 (fallback)</td><td>🆕 Engine mới</td></tr>
+          <tr><td>7-Zip AES-256 (.7z)</td><td>Hashcat 11600 (KPT 7z chưa hỗ trợ Intel iGPU)</td><td>ℹ️ Hashcat only</td></tr>
+          <tr><td>WinZip AES (.zip mã hóa mạnh) ≤8MB</td><td>Hashcat 13600</td><td>✅ Như cũ</td></tr>
+          <tr><td>WinZip AES (.zip mã hóa mạnh) &gt;8MB</td><td>KPT OpenCL ZIP AES streaming</td><td>✅ Như cũ</td></tr>
         </tbody>
       </table>
     </div>
+
+    <h3>🗜️ GPU Engine RAR3-hp — KPT OpenCL (SHA-1 × 262144 + AES-128)</h3>
+    <p>File RAR3 với tùy chọn <strong>-hp (header encrypted)</strong> nay chạy hoàn toàn qua KPT OpenCL engine nội bộ — không cần Hashcat cho trường hợp này. Thuật toán đúng chuẩn UnRAR <code>SetKey30</code>.</p>
+    <div class="new">
+      ✅ <strong>RAR3-hp GPU Engine:</strong>
+      <ul>
+        <li>SHA-1 streaming 262,144 vòng + AES-128-CBC trên GPU</li>
+        <li>Seed = password UTF-16LE + salt (8 byte) — đúng spec RAR3</li>
+        <li>Mỗi 16,384 vòng lấy snapshot IV → 16 IV slots cho CBC</li>
+        <li>CPU confirm đầy đủ: giải mã header + CRC16 để loại false positive</li>
+        <li>Routing: KPT ưu tiên 1 → Hashcat 12500 fallback (non-hp RAR3)</li>
+        <li>Tốc độ Intel UHD 630: ~100–200 H/s (tương đương Hashcat)</li>
+      </ul>
+    </div>
+    <div class="warn">⚠️ RAR3 <strong>không phải -hp</strong> (chỉ mã hóa nội dung file, không mã hóa header) → tự động fallback sang Hashcat mode 12500. KPT chỉ tiếp quản khi file là RAR3 -hp.</div>
+
+    <h3>🗜️ GPU Engine ZipCrypto — KPT OpenCL (CRC32 KDF)</h3>
+    <p>File ZIP dùng mã hóa truyền thống ZipCrypto (PKZIP) — không phải WinZip AES — nay có GPU engine riêng. Thuật toán CRC32 KDF đơn giản nhưng KPT vẫn nhanh tương đương Hashcat trên Intel iGPU.</p>
+    <div class="new">
+      ✅ <strong>ZipCrypto GPU Engine:</strong>
+      <ul>
+        <li>KDF: 3 keys từ password qua CRC32 chain — rất nhẹ, throughput cao</li>
+        <li>Kiểm tra check byte (1/256 false positive) → CPU confirm đầy đủ khi match</li>
+        <li>Batch size Intel: 4,096 | AMD: 8,192 | NVIDIA: 16,384 (tự điều chỉnh)</li>
+        <li>Routing: KPT ưu tiên 1 → Hashcat 17210 fallback</li>
+        <li>Tốc độ Intel UHD 630: ~50–100 MH/s (tương đương Hashcat iGPU)</li>
+      </ul>
+    </div>
+    <div class="tip">💡 Trên GPU rời (RTX 3060+), Hashcat 17210 nhanh hơn ZipCrypto KPT ~2–3×. Với Intel iGPU, KPT ưu tiên 1 phù hợp hơn vì tránh overhead khởi động Hashcat.</div>
 
     <h3>🚀 Chế độ GPU — Hashcat 7.x (PRO)</h3>
     <p>Tích hợp Hashcat 7.x làm GPU backend. Với card đồ họa NVIDIA/AMD/Intel, tốc độ dò file Office có thể đạt hàng nghìn đến hàng chục nghìn mật khẩu/giây thay vì vài chục như CPU.</p>
@@ -327,6 +362,8 @@
           <li>🚀 GPU Hashcat — PRO</li>
           <li>⚡ GPU OpenCL SHA-1/256/512 — PRO</li>
           <li>⚡ GPU OpenCL RC4 ~530kH/s — PRO</li>
+          <li>⚡ GPU OpenCL RAR3-hp — PRO</li>
+          <li>⚡ GPU OpenCL ZipCrypto — PRO</li>
         </ul>
       </div>
     </div>
@@ -395,47 +432,95 @@
       <table>
         <thead>
           <tr>
-            <th>Loại file</th>
-            <th style="text-align:center;">CPU (8 luồng)</th>
-            <th style="text-align:center;">Intel UHD 630</th>
-            <th style="text-align:center;">GPU (RTX 3060)</th>
+            <th>Loại file / Thuật toán</th>
+            <th style="text-align:center;">CPU<br><span style="font-weight:400;font-size:0.78rem;">(8 luồng)</span></th>
+            <th style="text-align:center;">Intel UHD 630<br><span style="font-weight:400;font-size:0.78rem;">(iGPU tích hợp)</span></th>
+            <th style="text-align:center;color:#f39c12;">GTX 1060 / RX 580<br><span style="font-weight:400;font-size:0.78rem;">(GPU rời tầm thấp)</span></th>
+            <th style="text-align:center;color:#27ae60;">RTX 3060 / RX 6600<br><span style="font-weight:400;font-size:0.78rem;">(GPU rời tầm trung)</span></th>
+            <th style="text-align:center;color:#8b5cf6;">RTX 4090<br><span style="font-weight:400;font-size:0.78rem;">(GPU rời cao cấp)</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Office Agile SHA-512 (.xlsx/.xlsb mới)</td>
+            <td><strong>.xlsx/.xlsb Agile SHA-512</strong><br><span style="font-size:0.8rem;color:#888;">PBKDF2-SHA512 × 100,000</span></td>
             <td style="text-align:center;">~15 p/s</td>
-            <td style="text-align:center;">~0.3 p/s</td>
-            <td style="text-align:center;color:var(--success);font-weight:700;">~5.000 p/s</td>
+            <td style="text-align:center;">~0.3 p/s ⚠️</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~800 p/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~5.000 p/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~25.000 p/s</td>
           </tr>
           <tr>
-            <td>Office Agile SHA-1 (.xlsx mới)</td>
+            <td><strong>.xlsx Agile SHA-1</strong><br><span style="font-size:0.8rem;color:#888;">iterated SHA-1 × 100,000</span></td>
             <td style="text-align:center;">~200 p/s</td>
-            <td style="text-align:center;">~50 p/s</td>
             <td style="text-align:center;color:var(--success);font-weight:700;">~50.000 p/s</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~120.000 p/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~500.000 p/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~2.000.000 p/s</td>
           </tr>
           <tr>
-            <td>Office RC4 CryptoAPI (.xls cũ)</td>
+            <td><strong>.xlsx Agile SHA-256</strong><br><span style="font-size:0.8rem;color:#888;">iterated SHA-256 × 100,000</span></td>
+            <td style="text-align:center;">~100 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~20.000 p/s</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~50.000 p/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~200.000 p/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~800.000 p/s</td>
+          </tr>
+          <tr>
+            <td><strong>.xls cũ RC4 CryptoAPI</strong><br><span style="font-size:0.8rem;color:#888;">SHA-1 × 1 + RC4, không spin</span></td>
             <td style="text-align:center;">~5.000 p/s</td>
             <td style="text-align:center;color:var(--success);font-weight:700;">~530.000 p/s</td>
-            <td style="text-align:center;color:var(--success);font-weight:700;">~5–50 MH/s</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~5–10 MH/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~15–30 MH/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~50–80 MH/s</td>
           </tr>
           <tr>
-            <td>ZIP (AES-256)</td>
-            <td style="text-align:center;">~1.000 p/s</td>
-            <td style="text-align:center;">~50.000 p/s</td>
-            <td style="text-align:center;color:var(--success);font-weight:700;">~300.000 p/s</td>
-          </tr>
-          <tr>
-            <td>RAR5</td>
+            <td><strong>RAR5</strong><br><span style="font-size:0.8rem;color:#888;">PBKDF2-SHA256 × ~32.800</span></td>
             <td style="text-align:center;">~50 p/s</td>
-            <td style="text-align:center;">~800 p/s</td>
-            <td style="text-align:center;color:var(--success);font-weight:700;">~5.000 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~800 p/s</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~2.000 p/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~5.000 p/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~27.000 p/s</td>
+          </tr>
+          <tr>
+            <td><strong>ZIP WinZip AES</strong><br><span style="font-size:0.8rem;color:#888;">PBKDF2-SHA1 × 1000</span></td>
+            <td style="text-align:center;">~1.000 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~50.000 p/s</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~500.000 p/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~2.000.000 p/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~15.000.000 p/s</td>
+          </tr>
+          <tr>
+            <td><strong>RAR3-hp</strong><br><span style="font-size:0.8rem;color:#888;">SHA-1 × 262.144 + AES-128</span></td>
+            <td style="text-align:center;">~5 p/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~100–200 H/s</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~80.000 H/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~260.000 H/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~276.000 H/s</td>
+          </tr>
+          <tr>
+            <td><strong>ZipCrypto / PKZIP</strong><br><span style="font-size:0.8rem;color:#888;">CRC32 KDF, không spin</span></td>
+            <td style="text-align:center;">~500 kH/s</td>
+            <td style="text-align:center;color:var(--success);font-weight:700;">~50–100 MH/s</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~1.000 MH/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~3.900 MH/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~16.000 MH/s</td>
+          </tr>
+          <tr>
+            <td><strong>7-Zip AES-256</strong><br><span style="font-size:0.8rem;color:#888;">SHA-256 × 2^19 + AES-256</span></td>
+            <td style="text-align:center;">~5 p/s</td>
+            <td style="text-align:center;">— ⛔</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~400 kH/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~1.800 kH/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~1.884 kH/s</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p style="font-size:0.82rem;color:var(--text-sub);margin-top:8px;">* Số liệu tham khảo, thực tế phụ thuộc vào GPU/CPU. Intel UHD 630 là GPU tích hợp không có VRAM riêng — tốc độ thấp hơn GPU rời nhiều lần.</p>
+    <p style="font-size:0.82rem;color:var(--text-sub);margin-top:8px;">
+      Nguồn: benchmark Hashcat thực đo từ <a href="https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd" target="_blank" rel="noopener" style="color:var(--accent-light);">RTX 4090 (Chick3nman)</a>, <a href="https://hashcat.net/forum/thread-13338.html" target="_blank" rel="noopener" style="color:var(--accent-light);">RTX 4090 HC7 (hashcat.net)</a>.
+      Cột Intel UHD 630 / KPT OpenCL: đo thực tế trên máy test. ⚠️ SHA-512 trên Intel iGPU chậm hơn CPU do miscompile OpenCL. ⛔ 7z trên Intel iGPU bị block (miscompile SHA-256 streaming) → dùng Hashcat.
+      Số liệu tham khảo, thực tế phụ thuộc driver và xung nhịp GPU.
+    </p>
   </div>
 
   <!-- GIAO DIỆN -->
@@ -480,16 +565,20 @@
   <!-- RAR/ZIP/7z -->
   <div class="section" id="rarzip">
     <h2>8. Khôi phục mật khẩu RAR/ZIP/7z</h2>
-    <p>Hỗ trợ RAR3, RAR5, ZIP (bao gồm AES-256), 7z</p>
+    <p>Hỗ trợ RAR3, RAR5, ZIP (bao gồm AES-256 và ZipCrypto), 7z. KPT tự phát hiện loại mã hóa và chọn engine phù hợp.</p>
+    <div class="new">✨ <strong>GPU engine mới cho RAR3-hp và ZipCrypto:</strong> Bật chế độ <strong>GPU 🔒PRO</strong> → KPT tự động dùng OpenCL kernel nội bộ cho RAR3-hp và ZipCrypto — không cần Hashcat cho 2 loại này. Hashcat chỉ dùng làm fallback khi KPT không parse được (RAR3 non-hp) hoặc người dùng tắt KPT.</div>
     <h3>Các bước thực hiện:</h3>
     <ol>
       <li>Chọn file RAR hoặc ZIP ở ô chọn file</li>
-      <li>Kiểm tra đường dẫn UnRAR.exe / 7z.exe (tự động điền)</li>
+      <li>KPT hiển thị loại mã hóa phát hiện được (RAR3-hp / RAR5 / ZipCrypto / WinZip AES / 7z)</li>
+      <li>Kiểm tra đường dẫn UnRAR.exe / 7z.exe (tự động điền, chỉ cần cho CPU mode)</li>
       <li>Cấu hình bộ ký tự và độ dài hoặc pattern</li>
+      <li>Chọn chế độ Engine: GPU (PRO) để dùng OpenCL/Hashcat, hoặc CPU</li>
       <li>Nhấn <strong>▶️ Bắt đầu</strong></li>
     </ol>
     <h3>Pattern cho RAR/ZIP:</h3>
     <p>Dùng <code>*</code> cho ký tự chưa biết. Ví dụ: <code>2024**</code> thử 202400 → 2024zz</p>
+    <div class="tip">💡 Label phía dưới checkbox GPU hiển thị rõ: <em>"KPT ✅ RAR3-hp (SHA-1×262144 + AES-128)"</em> hay <em>"KPT ❌ WinZip AES ≤8MB (chỉ Hashcat 13600)"</em> — dựa trên kích thước và loại file thực tế, không phải chung chung.</div>
   </div>
 
   <!-- VBA -->

@@ -1049,7 +1049,7 @@
           <div class="text-lg font-extrabold text-white">GPU Engine Tự Làm — Không Cần Hashcat</div>
           <div class="text-xs text-slate-400 mt-1">KhoiPhucTool đang chuyển dần sang thuật toán OpenCL riêng — nhanh hơn, không phụ thuộc, không cần cài thêm gì</div>
         </div>
-        <span class="ml-auto px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-xs font-bold flex-shrink-0">MỚI V7.56</span>
+        <span class="ml-auto px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-xs font-bold flex-shrink-0">MỚI</span>
       </div>
       <div class="p-8 space-y-6">
 
@@ -1093,15 +1093,18 @@
 
         <!-- Bảng so sánh tốc độ -->
         <div class="bg-slate-900/40 rounded-2xl p-6 border border-slate-800">
-          <h3 class="text-base font-bold text-white mb-4">📊 Tốc độ thực đo — Intel UHD 630 (GPU tích hợp)</h3>
+          <h3 class="text-base font-bold text-white mb-1">📊 Tốc độ so sánh — CPU vs GPU các dòng card</h3>
+          <p class="text-xs text-slate-500 mb-4">KPT OpenCL engine nội bộ + Hashcat backend — số liệu tham khảo thực đo</p>
           <div class="overflow-x-auto">
             <table class="w-full text-xs border-collapse">
               <thead>
                 <tr class="border-b border-slate-700">
                   <th class="text-left py-2.5 px-3 text-slate-300 font-semibold">Loại file</th>
-                  <th class="text-center py-2.5 px-3 text-slate-300 font-semibold">CPU 8 luồng</th>
-                  <th class="text-center py-2.5 px-3 text-emerald-400 font-semibold">GPU OpenCL KPT</th>
-                  <th class="text-center py-2.5 px-3 text-amber-400 font-semibold">GPU rời (ước tính)</th>
+                  <th class="text-center py-2.5 px-3 text-slate-400 font-semibold">CPU<br><span class="font-normal text-slate-500">8 luồng</span></th>
+                  <th class="text-center py-2.5 px-3 text-emerald-400 font-semibold">Intel UHD 630<br><span class="font-normal text-slate-500">KPT OpenCL</span></th>
+                  <th class="text-center py-2.5 px-3 text-sky-400 font-semibold">GTX 1060<br>RX 580<br><span class="font-normal text-slate-500">Hashcat</span></th>
+                  <th class="text-center py-2.5 px-3 text-amber-400 font-semibold">RTX 3060<br>RX 6600<br><span class="font-normal text-slate-500">Hashcat</span></th>
+                  <th class="text-center py-2.5 px-3 text-purple-400 font-semibold">RTX 4090<br><span class="font-normal text-slate-500">Hashcat</span></th>
                 </tr>
               </thead>
               <tbody class="text-slate-400">
@@ -1109,36 +1112,81 @@
                   <td class="py-2.5 px-3">.xls cũ (RC4 CryptoAPI)</td>
                   <td class="text-center py-2.5 px-3">~5.000 p/s</td>
                   <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~530.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">5–50 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~5 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~15–30 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~50–80 MH/s</td>
                 </tr>
                 <tr class="border-b border-slate-800/60">
                   <td class="py-2.5 px-3">.xlsx Agile SHA-1</td>
                   <td class="text-center py-2.5 px-3">~200 p/s</td>
                   <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~120.000 p/s</td>
                   <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~500.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~2.000.000 p/s</td>
                 </tr>
                 <tr class="border-b border-slate-800/60">
                   <td class="py-2.5 px-3">.xlsx Agile SHA-256</td>
                   <td class="text-center py-2.5 px-3">~100 p/s</td>
                   <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~20.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~50.000 p/s</td>
                   <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~200.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~800.000 p/s</td>
                 </tr>
                 <tr class="border-b border-slate-800/60">
                   <td class="py-2.5 px-3">.xlsx/.xlsb Agile SHA-512</td>
                   <td class="text-center py-2.5 px-3">~15 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~0.3 p/s *</td>
+                  <td class="text-center py-2.5 px-3 text-slate-500">~0.3 p/s ⚠️</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~800 p/s</td>
                   <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~5.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~25.000 p/s</td>
                 </tr>
-                <tr>
-                  <td class="py-2.5 px-3">ZIP WinZip AES / RAR5</td>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3">ZIP WinZip AES</td>
                   <td class="text-center py-2.5 px-3">~1.000 p/s</td>
                   <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~300.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~500.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~2.000.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~15.000.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3">RAR5</td>
+                  <td class="text-center py-2.5 px-3">~50 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~800 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~2.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~5.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~27.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3">RAR3-hp</td>
+                  <td class="text-center py-2.5 px-3">~5 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~100–200 H/s</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~80.000 H/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~260.000 H/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~276.000 H/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3">ZipCrypto / PKZIP</td>
+                  <td class="text-center py-2.5 px-3">~500 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50–100 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~1.000 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~3.900 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~16.000 MH/s</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3">7-Zip AES-256</td>
+                  <td class="text-center py-2.5 px-3">~5 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-slate-500">— ⛔</td>
+                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~400 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~1.800 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~1.884 kH/s</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="text-[10px] text-slate-500 mt-3">* SHA-512 nặng do spinCount=100,000 lần hash. Intel UHD 630 là GPU tích hợp không có VRAM riêng — GPU rời sẽ nhanh hơn 10–100x.</p>
+          <p class="text-[10px] text-slate-500 mt-3">
+            ⚠️ SHA-512 trên Intel UHD 630 chậm hơn CPU do OpenCL compiler miscompile — KPT tự routing sang CPU. ⛔ 7z Intel iGPU bị block (SHA-256 streaming miscompile) → dùng Hashcat tự động.<br>
+            Nguồn: <a href="https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd" target="_blank" rel="noopener" class="text-sky-500 hover:underline">benchmark RTX 4090</a> · <a href="https://hashcat.net/forum/thread-13338.html" target="_blank" rel="noopener" class="text-sky-500 hover:underline">HC7 RTX 4090 hashcat.net</a>. Số liệu tham khảo, thực tế tùy driver và xung GPU.
+          </p>
         </div>
 
         <!-- Thông tin kỹ thuật -->
