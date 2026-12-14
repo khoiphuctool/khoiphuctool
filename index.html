@@ -368,12 +368,14 @@
   html[data-theme="light"] footer .text-slate-500 {
     color: #a0aec0 !important;
   }
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     .entertain { display: none; }
     .entertain-mobile { display: block; }
     .entertain-mobile-menu { display: none; padding: 4px 0 4px 12px; }
     .entertain-mobile-menu.open { display: flex; flex-direction: column; gap: 4px; }
     .entertain-mobile-menu a { color: #cbd5e1; text-decoration: none; padding: 7px 0; }
+  }
+  @media (max-width: 767px) {
     #ticker-wrap { padding-left: 0.5rem; padding-right: 0.5rem; }
     #ticker-wrap .max-w-7xl { gap: 0.5rem; }
     nav .max-w-7xl { min-height: 58px; }
@@ -449,12 +451,12 @@
           <div class="absolute inset-0 bg-brand-500/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition"></div>
         </div>
         <div class="flex-shrink-0">
-          <span class="font-extrabold text-lg text-white tracking-wide block leading-none whitespace-nowrap">Khôi Phục Tool</span>
+          <span class="font-extrabold text-base sm:text-lg text-white tracking-wide block leading-none whitespace-nowrap">Khôi Phục Tool</span>
           <span class="hidden sm:block text-[10px] text-slate-400 font-medium tracking-widest uppercase whitespace-nowrap">Password Recovery</span>
         </div>
       </a>
 
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+      <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#kpt" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-brand-500"></i> KhoiPhucTool</a>
         <a href="#autohash" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="hash" class="w-4 h-4 text-purple-400"></i> AutoHash</a>
         <a href="#trau" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i> ConTrâu V7</a>
@@ -489,13 +491,13 @@
           <i data-lucide="log-out" class="w-3.5 h-3.5 flex-shrink-0"></i><span class="hidden sm:inline">Đăng Xuất</span>
         </button>
 
-        <button onclick="toggleNav()" aria-label="Mở menu" class="md:hidden text-slate-300 hover:text-white p-2 flex-shrink-0">
+        <button onclick="toggleNav()" aria-label="Mở menu" class="lg:hidden text-slate-300 hover:text-white p-2 flex-shrink-0">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
       </div>
     </div>
 
-    <div id="nav-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 pt-3 pb-6 space-y-3">
+    <div id="nav-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 px-4 pt-3 pb-6 space-y-3">
       <a href="#kpt" class="block py-2 text-slate-300 hover:text-white font-medium">KhoiPhucTool</a>
       <a href="#autohash" class="block py-2 text-slate-300 hover:text-white font-medium">AutoHash</a>
       <a href="#trau" class="block py-2 text-slate-300 hover:text-white font-medium">ConTrâu V7</a>
@@ -517,7 +519,7 @@
     </div>
   </nav>
 
-  <div id="user-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 z-10 relative"></div>
+  <div id="user-panel" class="hidden w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 z-10 relative"></div>
 
   <div id="account-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[60] flex items-start justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="w-full max-w-3xl rounded-3xl border border-slate-800 bg-slate-950/95 p-5 sm:p-6 shadow-2xl my-4 max-h-[92vh] overflow-y-auto overflow-x-hidden">
@@ -602,7 +604,7 @@
   </div>
 
   <!-- Hero Section -->
-  <header class="relative pt-12 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center z-10">
+  <header class="relative w-full pt-12 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center z-10">
     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold mb-6">
       <i data-lucide="sparkles" class="w-4 h-4"></i> Giải pháp khôi phục mật khẩu hàng đầu 2026
     </div>
@@ -665,7 +667,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 z-10 relative">
+  <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 z-10 relative">
 
     <div class="text-center max-w-xl mx-auto">
       <h2 class="text-3xl font-extrabold text-white">Danh Sách Khôi Phục Tool - Phần Mềm Khôi Phục Mật Khẩu</h2>
@@ -1189,27 +1191,6 @@
           </p>
         </div>
 
-        <!-- Thông tin kỹ thuật -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-emerald-500/8 rounded-2xl p-5 border border-emerald-500/20">
-            <div class="text-emerald-400 font-bold text-sm mb-3">🔬 Thuật toán đúng ECMA-376</div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Mọi engine tự làm đều implement đúng chuẩn <strong class="text-slate-200">ECMA-376 §2.3.4</strong> và xác nhận bằng <code class="bg-slate-800 px-1 rounded text-amber-300">msoffcrypto-tool</code>. 
-              Bao gồm: iterated hash <code class="bg-slate-800 px-1 rounded text-cyan-300">H_i = SHA(LE32(i)||H_{i-1})</code>, blockKey đúng, IV = salt[:16].
-            </p>
-          </div>
-          <div class="bg-purple-500/8 rounded-2xl p-5 border border-purple-500/20">
-            <div class="text-purple-400 font-bold text-sm mb-3">🎯 Tự nhận biết GPU</div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Engine tự đọc <strong class="text-slate-200">số CU, VRAM, vendor</strong> rồi tính batch size phù hợp. Intel UHD → batch nhỏ, AMD/NVIDIA → batch lớn. Không cần cấu hình thêm gì.
-            </p>
-          </div>
-        </div>
-
-        <div class="bg-amber-500/8 border border-amber-500/20 rounded-xl px-5 py-4 text-xs text-amber-200 leading-relaxed">
-          🔄 <strong>Hashcat vẫn được giữ</strong> cho các mode chưa có engine tự làm (SHA-1 Standard, 7z, một số RAR). Khi KPT phát hiện file cần SHA-512/SHA-256/RC4 — sẽ dùng engine OpenCL nội bộ hoàn toàn, không cần Hashcat có mặt.
-        </div>
-
       </div>
     </section>
 
@@ -1411,9 +1392,9 @@
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
-        <span class="text-slate-400">Đang Đăng nhập:</span>
+        <span class="text-slate-400">Đang online:</span>
         <span id="online-count" class="font-bold text-emerald-400">--</span>
-        <span class="text-slate-500">thành viên</span>
+        <span class="text-slate-500">người dùng</span>
       </div>
       <p class="font-medium text-slate-400">© 2026 KhoiPhucTool hay khôi phục tool - Bộ Công Cụ Khôi Phục Mật Khẩu Chuyên Nghiệp.</p>
       <p>Phát triển bởi cộng đồng lập trình Việt Nam. Hỗ trợ khôi phục dữ liệu an toàn &amp; hợp pháp.</p>
@@ -3463,6 +3444,24 @@
         }).catch(function(){});
       }
 
+      var lastCleanup = 0;
+      var CLEANUP_INTERVAL_MS = 120000;
+
+      function cleanupExpired(data, now) {
+        if (now - lastCleanup < CLEANUP_INTERVAL_MS) return;
+        lastCleanup = now;
+        Object.keys(data).forEach(function(key) {
+          var node = data[key];
+          if (node && node.ts && (now - node.ts) >= EXPIRE_MS) {
+            fetch(FB_URL + PRESENCE_PATH + '/' + key + '.json?print=silent', {
+              method: 'DELETE',
+              mode: 'no-cors',
+              keepalive: true
+            }).catch(function(){});
+          }
+        });
+      }
+
       function updateOnlineCount() {
         fetch(FB_URL + PRESENCE_PATH + '.json', { method: 'GET' })
           .then(function(r) { return r.json(); })
@@ -3474,6 +3473,7 @@
               var node = data[key];
               if (node && node.ts && (now - node.ts) < EXPIRE_MS) count++;
             });
+            cleanupExpired(data, now);
             setCount(count);
           })
           .catch(function() {});
@@ -3481,7 +3481,7 @@
 
       function setCount(n) {
         var el = document.getElementById('online-count');
-        if (el) el.textContent = n > 0 ? n : '1';
+        if (el) el.textContent = n;
       }
 
       sendHeartbeat();
