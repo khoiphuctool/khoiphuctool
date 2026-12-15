@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách bài viết | KhoiPhucTool Blog</title>
+  <meta name="description" content="Danh sách bài viết hướng dẫn, mẹo sử dụng và tin tức công cụ khôi phục mật khẩu theo kiểu Google." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://khoiphuctool.site/blog.html" />
+  <link rel="icon" href="https://khoiphuctool.site/LOGO.png" type="image/png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --bg-2: #0f172a;
+      --panel: rgba(15, 23, 42, 0.8);
+      --panel-strong: rgba(15, 23, 42, 0.95);
+      --border: rgba(148, 163, 184, 0.16);
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --text-strong: #f8fafc;
+      --green: #22c55e;
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.12);
+      --shadow: rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(59, 130, 246, 0.15), transparent 30%),
+        linear-gradient(180deg, #07111f 0%, #0b1220 42%, #0f172a 100%);
+      color: var(--text);
+    }
+
+    a { text-decoration: none; }
+
+    .search-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 30px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--text-strong);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: #93c5fd;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .home-link:hover {
+      color: #dbeafe;
+    }
+
+    .brand-row .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2563eb, #8b5cf6);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+      font-size: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.72);
+      box-shadow: 0 12px 30px var(--shadow);
+      overflow: hidden;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      color: var(--text-strong);
+      border: 0;
+      outline: none;
+      padding: 18px 58px 18px 22px;
+      font-size: 1.05rem;
+    }
+
+    .search-box button {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 0;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.4);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      color: var(--muted);
+    }
+
+    .results-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px 40px;
+    }
+
+    .results-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 18px 0 10px;
+    }
+
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .result-item {
+      position: relative;
+      display: block;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 18px rgba(2, 6, 23, 0.18);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .result-item:hover {
+      transform: translateY(-1px);
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(15, 23, 42, 0.74);
+    }
+
+    .result-url {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .result-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.5rem);
+      line-height: 1.35;
+      font-weight: 600;
+      color: #60a5fa;
+    }
+
+    .result-title:hover {
+      text-decoration: underline;
+    }
+
+    .result-snippet {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      max-width: 920px;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 8px;
+    }
+
+    .page-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.36);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .page-btn:hover {
+      border-color: rgba(96, 165, 250, 0.5);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    .page-btn.active {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: rgba(96, 165, 250, 0.9);
+      color: white;
+      box-shadow: 0 10px 18px rgba(59, 130, 246, 0.25);
+    }
+
+    .page-btn.prev,
+    .page-btn.next {
+      min-width: 92px;
+      padding: 0 14px;
+      font-weight: 700;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .search-shell,
+      .results-wrap {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .result-item {
+        padding: 16px 14px 14px;
+      }
+
+      .page-btn {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="search-shell">
+    <div class="brand-row">
+      <div class="logo">K</div>
+      <span>KhoiPhucTool Blog</span>
+    </div>
+    <a href="index.html" class="home-link" aria-label="Về trang chủ">← Về trang chủ</a>
+
+    <form id="searchForm" class="search-box" action="javascript:void(0)">
+      <label for="searchInput" class="sr-only">Tìm kiếm bài viết</label>
+      <input id="searchInput" type="search" value="" placeholder="Tìm bài viết, hướng dẫn, mẹo sử dụng..." autocomplete="off" />
+      <button type="submit" aria-label="Tìm kiếm">⌕</button>
+    </form>
+
+    <div class="toolbar">
+      <span class="chip">Tất cả</span>
+      <span class="chip">Hướng dẫn</span>
+      <span class="chip">Mẹo</span>
+      <span class="chip">Tài liệu</span>
+    </div>
+  </div>
+
+  <main class="results-wrap">
+    <div id="resultsCount" class="results-count">Đang tải kết quả...</div>
+    <div id="resultsList" class="result-list" aria-live="polite"></div>
+    <nav id="pagination" class="pagination" aria-label="Phân trang bài viết"></nav>
+  </main>
+
+  <script>
+    const posts = [
+      {
+        title: 'Cách bảo vệ file Excel, Word và ZIP trước khi chia sẻ cho người khác',
+        url: 'index.html',
+        domain: 'khoiphuctool.site › bảo mật tệp',
+        snippet: 'Bài viết giúp bạn kiểm tra file đã có mật khẩu hay chưa, áp dụng phương án bảo vệ phù hợp và tránh mất dữ liệu khi gửi qua email, cloud hoặc máy tính shared.'
+      },
+      {
+        title: 'Mẹo chọn wordlist tối ưu cho file ZIP, 7z, Excel và Word',
+        url: 'huong-dan-khoiphuctool.html',
+        domain: 'khoiphuctool.site › wordlist',
+        snippet: 'Lựa chọn wordlist đúng kích thước, đúng định dạng và đúng độ dài sẽ giúp quá trình dò mật khẩu nhanh hơn đáng kể mà không làm máy tính quá tải.'
+      },
+      {
+        title: 'GPU hay CPU: nên dùng phần mềm nào cho khôi phục mật khẩu hiệu quả?',
+        url: 'huong-dan-khoiphuctool.html',
+        domain: 'khoiphuctool.site › tốc độ xử lý',
+        snippet: 'Bài viết so sánh hiệu năng giữa CPU và GPU, cách chọn chế độ phù hợp với máy tính cá nhân và các loại file cần khôi phục.'
+      },
+      {
+        title: 'Lỗi file Excel bị khóa mật khẩu, nên xử lý thế nào cho đúng?',
+        url: 'huong-dan-khoiphuctool.html',
+        domain: 'khoiphuctool.site › excel',
+        snippet: 'Nếu file Excel của bạn bị khóa hoặc bị lỗi định dạng, hãy kiểm tra loại file, định dạng mật khẩu và chọn chiến lược khôi phục phù hợp trước khi nỗ lực dò mật khẩu.'
+      },
+      {
+        title: 'Hướng dẫn sử dụng AutoHash để xác định loại Hash và kiểm tra độ hợp lệ',
+        url: 'huong-dan-autohash.html',
+        domain: 'khoiphuctool.site › autohash',
+        snippet: 'AutoHash giúp nhận diện mã băm, kiểm tra tính hợp lệ và rút ngắn thời gian xác định hướng dò mật khẩu cho từng loại file khác nhau.'
+      },
+      {
+        title: 'Brute Force, Dictionary và Mask: nên dùng cách nào cho từng trường hợp?',
+        url: 'huong-dan-khoiphuctool.html',
+        domain: 'khoiphuctool.site › phương pháp dò',
+        snippet: 'Hiểu rõ ưu điểm của từng phương án sẽ giúp bạn tiết kiệm thời gian, tránh dò quá mức và nâng hiệu quả xử lý file văn phòng bị khóa mật khẩu.'
+      },
+      {
+        title: 'Cách tối ưu mật khẩu mạnh cho file tài liệu và phân loại mức độ an toàn',
+        url: 'index.html',
+        domain: 'khoiphuctool.site › mật khẩu mạnh',
+        snippet: 'Mật khẩu mạnh không chỉ là dài mà còn có mẫu chữ, ký hiệu và các quy tắc dễ nhớ. Bài viết gợi ý cách tạo mật khẩu phù hợp với tài liệu công việc.'
+      },
+      {
+        title: 'Mẹo sao lưu dữ liệu trước khi thử khôi phục mật khẩu file',
+        url: 'index.html',
+        domain: 'khoiphuctool.site › sao lưu',
+        snippet: 'Trước khi thực hiện bất kỳ bước khôi phục nào, hãy sao lưu file để tránh mất dữ liệu, đồng thời tạo phiên bản backup an toàn cho từng tài liệu quan trọng.'
+      },
+      {
+        title: 'Cách khôi phục mật khẩu ZIP, 7z và RAR an toàn trên máy tính cá nhân',
+        url: 'huong-dan-rarzip.html',
+        domain: 'khoiphuctool.site › rarzip',
+        snippet: 'Xử lý trên máy riêng giúp bạn kiểm soát dữ liệu tốt hơn, đồng thời chọn đúng phương án dò mật khẩu dựa trên định dạng nén và độ dài mật khẩu.'
+      },
+      {
+        title: 'Thiết lập Mask hiệu quả cho mật khẩu có cấu trúc cố định',
+        url: 'huong-dan-khoiphuctool.html',
+        domain: 'khoiphuctool.site › mask',
+        snippet: 'Nếu mật khẩu có dạng ngày tháng, tên người, số điện thoại hoặc chuỗi cụ thể, Mask là cách nhanh nhất để tìm kiếm đúng hướng và giảm số lần thử.'
+      },
+      {
+        title: 'Cách kiểm tra file Word/Excel có thực sự bị khóa mật khẩu hay chỉ lỗi định dạng',
+        url: 'huong-dan-khoiphuctool.html',
+        domain: 'khoiphuctool.site › file văn phòng',
+        snippet: 'Không phải file nào bị lỗi mở cũng là file bị khóa. Bài viết giúp bạn phân biệt nguyên nhân và chọn phương pháp xử lý phù hợp.'
+      },
+      {
+        title: 'Bộ công cụ khôi phục mật khẩu nên dùng khi nào và không nên dùng khi nào?',
+        url: 'index.html',
+        domain: 'khoiphuctool.site › lưu ý',
+        snippet: 'Công cụ hỗ trợ rất tốt cho mục đích hợp pháp như khôi phục tài liệu cá nhân, nhưng cần dùng đúng nguyên tắc và tránh lạm dụng vào các hành vi trái phép.'
+      }
+    ];
+
+    const pageSize = 5;
+    const form = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const resultList = document.getElementById('resultsList');
+    const pagination = document.getElementById('pagination');
+    const resultsCount = document.getElementById('resultsCount');
+
+    function getQuery() {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get('q') || '').trim();
+    }
+
+    function getPage() {
+      const params = new URLSearchParams(window.location.search);
+      const page = Number(params.get('page'));
+      return Number.isInteger(page) && page > 0 ? page : 1;
+    }
+
+    function updateSearchState(term, page) {
+      const params = new URLSearchParams(window.location.search);
+      if (term) params.set('q', term);
+      else params.delete('q');
+      params.set('page', String(page));
+      const newUrl = `${window.location.pathname}?${params.toString()}`;
+      history.replaceState({}, '', newUrl);
+    }
+
+    function renderResults() {
+      const q = getQuery().toLowerCase();
+      const currentPage = getPage();
+
+      let filtered = posts.filter((post) => {
+        if (!q) return true;
+        const haystack = `${post.title} ${post.url} ${post.domain} ${post.snippet}`.toLowerCase();
+        return haystack.includes(q);
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      const safePage = Math.min(currentPage, totalPages);
+      const start = (safePage - 1) * pageSize;
+      const pageItems = filtered.slice(start, start + pageSize);
+
+      updateSearchState(q, safePage);
+      searchInput.value = q;
+
+      if (filtered.length === 0) {
+        resultList.innerHTML = `
+          <article class="result-item">
+            <div class="result-url">khoiphuctool.site › không tìm thấy</div>
+            <h2 class="result-title">Không có bài viết phù hợp với từ khóa của bạn.</h2>
+            <p class="result-snippet">Hãy thử từ khóa khác như Excel, RAR, ZIP, Hash, Brute Force, Wordlist hoặc hướng dẫn sử dụng.</p>
+          </article>
+        `;
+        resultsCount.textContent = '0 kết quả';
+        pagination.innerHTML = '';
+        return;
+      }
+
+      resultsCount.textContent = `${filtered.length} kết quả · Trang ${safePage}/${totalPages}`;
+      resultList.innerHTML = pageItems.map((post) => `
+        <article class="result-item">
+          <div class="result-url">${post.domain}</div>
+          <a class="result-title" href="${post.url}" target="_self">${post.title}</a>
+          <p class="result-snippet">${post.snippet}</p>
+        </article>
+      `).join('');
+
+      renderPagination(safePage, totalPages);
+    }
+
+    function renderPagination(currentPage, totalPages) {
+      const pages = [];
+      const maxVisible = 5;
+
+      let startPage = Math.max(1, currentPage - 2);
+      let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+
+      if (endPage - startPage + 1 < maxVisible) {
+        startPage = Math.max(1, endPage - maxVisible + 1);
+      }
+
+      const prevDisabled = currentPage === 1;
+      const nextDisabled = currentPage === totalPages;
+
+      pages.push(`
+        <a class="page-btn prev ${prevDisabled ? 'opacity-50 pointer-events-none' : ''}" href="?${buildPageQuery(currentPage - 1)}" aria-label="Trang trước">Trang trước</a>
+      `);
+
+      for (let i = startPage; i <= endPage; i++) {
+        pages.push(`
+          <a class="page-btn ${i === currentPage ? 'active' : ''}" href="?${buildPageQuery(i)}" aria-label="Trang ${i}" aria-current="${i === currentPage ? 'page' : 'false'}">${i}</a>
+        `);
+      }
+
+      pages.push(`
+        <a class="page-btn next ${nextDisabled ? 'opacity-50 pointer-events-none' : ''}" href="?${buildPageQuery(currentPage + 1)}" aria-label="Trang sau">Trang sau</a>
+      `);
+
+      pagination.innerHTML = pages.join('');
+    }
+
+    function buildPageQuery(page) {
+      const params = new URLSearchParams(window.location.search);
+      if (searchInput.value.trim()) {
+        params.set('q', searchInput.value.trim());
+      } else {
+        params.delete('q');
+      }
+      params.set('page', String(page));
+      return params.toString();
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const q = searchInput.value.trim();
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      params.set('page', '1');
+      window.location.search = params.toString();
+    });
+
+    searchInput.addEventListener('input', function () {
+      const q = searchInput.value.trim();
+      if (!q) {
+        const params = new URLSearchParams(window.location.search);
+        params.delete('q');
+        params.set('page', '1');
+        window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
+        renderResults();
+      }
+    });
+
+    renderResults();
+  </script>
+</body>
+</html>
