@@ -11,22 +11,22 @@
   gtag('js', new Date());
   gtag('config', 'G-R50KDN2TCB');
 </script>
-<meta name="description" content="Hướng dẫn chi tiết KhoiPhucTool — khôi phục mật khẩu Excel, Word, PowerPoint, RAR, ZIP, 7z. GPU OpenCL engine độc lập cho Office SHA-512, SHA-256, SHA-1, RC4 không cần Hashcat. Brute force, từ điển, VBA crack, đa luồng X1-X8.">
+<meta name="description" content="Hướng dẫn chi tiết KhoiPhucTool — khôi phục mật khẩu Excel, Word, PowerPoint, RAR, ZIP, 7z, PDF, KeePass. GPU OpenCL engine độc lập cho Office SHA-512, SHA-256, SHA-1, RC4 không cần Hashcat. Brute force, từ điển, VBA crack, đa luồng X1-X8.">
 <meta name="keywords" content="KhoiPhucTool hướng dẫn, tool khôi phục mật khẩu GPU OpenCL không cần hashcat, crack pass excel rar zip gpu, office sha512 sha256 rc4 cryptoapi gpu opencl, agile encryption ecma376, phần mềm khôi phục mật khẩu all in one">
 <link rel="canonical" href="https://khoiphuctool.site/huong-dan-khoiphuctool.html">
 <link rel="icon" href="LOGO.png" type="image/png">
 
 <!-- Open Graph / Facebook / Zalo -->
-<meta property="og:title" content="Hướng dẫn KhoiPhucTool - Khôi Phục Mật Khẩu File Excel, Word, RAR, ZIP, 7z">
-<meta property="og:description" content="Hướng dẫn chi tiết KhoiPhucTool — khôi phục mật khẩu Excel, Word, PowerPoint, RAR, ZIP, 7z. GPU Hashcat và OpenCL Agile SHA-1/SHA-256 chuẩn ECMA-376. Brute force, từ điển, VBA crack, đa luồng X1-X8.">
+<meta property="og:title" content="Hướng dẫn KhoiPhucTool - Khôi Phục Mật Khẩu File Excel, Word, RAR, ZIP, 7z, PDF, KeePass">
+<meta property="og:description" content="Hướng dẫn chi tiết KhoiPhucTool — khôi phục mật khẩu Excel, Word, PowerPoint, RAR, ZIP, 7z, PDF, KeePass. GPU Hashcat và OpenCL Agile SHA-1/SHA-256 chuẩn ECMA-376. Brute force, từ điển, VBA crack, đa luồng X1-X8.">
 <meta property="og:image" content="https://khoiphuctool.site/LOGO.png">
 <meta property="og:url" content="https://khoiphuctool.site/huong-dan-khoiphuctool.html">
 <meta property="og:type" content="article">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hướng dẫn KhoiPhucTool - Khôi Phục Mật Khẩu File Excel, Word, RAR, ZIP, 7z">
-<meta name="twitter:description" content="Hướng dẫn chi tiết KhoiPhucTool — khôi phục mật khẩu Excel, Word, PowerPoint, RAR, ZIP, 7z. GPU Hashcat và OpenCL Agile SHA-1/SHA-256 chuẩn ECMA-376.">
+<meta name="twitter:title" content="Hướng dẫn KhoiPhucTool - Khôi Phục Mật Khẩu File Excel, Word, RAR, ZIP, 7z, PDF, KeePass">
+<meta name="twitter:description" content="Hướng dẫn chi tiết KhoiPhucTool — khôi phục mật khẩu Excel, Word, PowerPoint, RAR, ZIP, 7z, PDF, KeePass. GPU Hashcat và OpenCL Agile SHA-1/SHA-256 chuẩn ECMA-376.">
 <meta name="twitter:image" content="https://khoiphuctool.site/LOGO.png">
 <style>
   :root {
@@ -221,6 +221,8 @@
     <div class="feature-grid">
       <div class="feature-item"><strong>📊 Office</strong>.xlsx .xls .xlsb .xlsm .docx .doc .pptx .ppt</div>
       <div class="feature-item"><strong>📦 RAR/ZIP/7z</strong>RAR3, RAR5, ZIP (AES-256), 7z</div>
+      <div class="feature-item"><strong>📄 PDF</strong>Standard Security Handler (R=2-6)</div>
+      <div class="feature-item"><strong>🔐 KeePass</strong>KDBX3 (AES-256 + SHA-256)</div>
       <div class="feature-item"><strong>🔧 VBA</strong>Gỡ khóa macro Excel</div>
       <div class="feature-item"><strong>🚀 GPU Hashcat (PRO)</strong>Hashcat 7.x — NVIDIA/AMD/Intel</div>
       <div class="feature-item"><strong>⚡ GPU OpenCL (PRO)</strong>SHA-1/256/512, RC4, RAR3-hp, ZipCrypto — không cần Hashcat</div>
@@ -281,10 +283,13 @@
           <tr><td>RC4 CryptoAPI (.xls cũ)</td><td>OpenCL RC4 (engine mới, nhanh)</td><td>🆕 Mới hoàn toàn</td></tr>
           <tr><td>Standard AES-128 (2007/2010)</td><td>Hashcat 9500 → OpenCL SHA-1</td><td>🆕 Routing mới</td></tr>
           <tr><td>RAR3-hp (header-encrypted)</td><td>KPT OpenCL RAR3 → Hashcat 12500 (non-hp fallback)</td><td>🆕 Engine mới</td></tr>
+          <tr><td>RAR3-p store (mode 23700)</td><td>KPT OpenCL RAR3-p → Hashcat 23700/23800 fallback</td><td>🆕 Mới trong 7.600</td></tr>
           <tr><td>ZipCrypto / PKZIP truyền thống</td><td>KPT OpenCL ZipCrypto → Hashcat 17210 (fallback)</td><td>🆕 Engine mới</td></tr>
           <tr><td>7-Zip AES-256 (.7z)</td><td>Hashcat 11600 (KPT 7z chưa hỗ trợ Intel iGPU)</td><td>ℹ️ Hashcat only</td></tr>
           <tr><td>WinZip AES (.zip mã hóa mạnh) ≤8MB</td><td>Hashcat 13600</td><td>✅ Như cũ</td></tr>
           <tr><td>WinZip AES (.zip mã hóa mạnh) &gt;8MB</td><td>KPT OpenCL ZIP AES streaming</td><td>✅ Như cũ</td></tr>
+          <tr><td>PDF Standard Security (R=2-6)</td><td>Hashcat 10400/10500/10600/10700</td><td>🆕 Mới — hashcat only</td></tr>
+          <tr><td>KeePass KDBX3 (AES-256)</td><td>Hashcat 13400</td><td>🆕 Mới — hashcat only</td></tr>
         </tbody>
       </table>
     </div>
@@ -303,6 +308,20 @@
       </ul>
     </div>
     <div class="warn">⚠️ RAR3 <strong>không phải -hp</strong> (chỉ mã hóa nội dung file, không mã hóa header) → tự động fallback sang Hashcat mode 12500. KPT chỉ tiếp quản khi file là RAR3 -hp.</div>
+
+    <h3>🗜️ GPU Engine RAR3-p store (mode 23700) — KPT OpenCL</h3>
+    <p>File RAR3 per-file store (method=0x30, không nén) nay có GPU engine riêng. Thuật toán giống RAR3-hp nhưng verify bằng CRC32 của file content thay vì header.</p>
+    <div class="new">
+      ✅ <strong>RAR3-p store GPU Engine:</strong>
+      <ul>
+        <li>KDF giống RAR3-hp: SHA-1 streaming 262,144 vòng + AES-128-CBC</li>
+        <li>Verify: decrypt packed data + CRC32(file_content) == file_crc</li>
+        <li>Hỗ trợ password ≤ 28 ký tự (UTF16 ≤ 56 bytes)</li>
+        <li>Routing: KPT ưu tiên 1 → Hashcat 23700/23800 fallback</li>
+        <li>Chỉ hoạt động với file store (method=0x30), compressed → Hashcat 23800</li>
+      </ul>
+    </div>
+    <div class="warn">⚠️ RAR3 compressed (method=0x31-0x35, mode 23800) → cần RAR decompression → Hashcat only. KPT không hỗ trợ.</div>
 
     <h3>🗜️ GPU Engine ZipCrypto — KPT OpenCL (CRC32 KDF)</h3>
     <p>File ZIP dùng mã hóa truyền thống ZipCrypto (PKZIP) — không phải WinZip AES — nay có GPU engine riêng. Thuật toán CRC32 KDF đơn giản nhưng KPT vẫn nhanh tương đương Hashcat trên Intel iGPU.</p>
@@ -513,6 +532,30 @@
             <td style="text-align:center;color:#27ae60;font-weight:700;">~1.800 kH/s</td>
             <td style="text-align:center;color:#8b5cf6;font-weight:700;">~1.884 kH/s</td>
           </tr>
+          <tr>
+            <td><strong>PDF R=2-4</strong><br><span style="font-size:0.8rem;color:#888;">MD5 × 1-50 + RC4 (mode 10400/10500) · Hashcat only</span></td>
+            <td style="text-align:center;">— ⛔</td>
+            <td style="text-align:center;">— ⛔</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~5 MH/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~20 MH/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~80 MH/s</td>
+          </tr>
+          <tr>
+            <td><strong>PDF R=5-6</strong><br><span style="font-size:0.8rem;color:#888;">SHA-256 + AES-256 (mode 10600/10700) · Hashcat only</span></td>
+            <td style="text-align:center;">— ⛔</td>
+            <td style="text-align:center;">— ⛔</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~200 kH/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~800 kH/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~3 MH/s</td>
+          </tr>
+          <tr>
+            <td><strong>KeePass KDBX3</strong><br><span style="font-size:0.8rem;color:#888;">SHA-256 × 6.000 + AES-256 (mode 13400) · Hashcat only</span></td>
+            <td style="text-align:center;">— ⛔</td>
+            <td style="text-align:center;">— ⛔</td>
+            <td style="text-align:center;color:#f39c12;font-weight:700;">~100 kH/s</td>
+            <td style="text-align:center;color:#27ae60;font-weight:700;">~400 kH/s</td>
+            <td style="text-align:center;color:#8b5cf6;font-weight:700;">~1,5 MH/s</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -579,6 +622,14 @@
     <h3>Pattern cho RAR/ZIP:</h3>
     <p>Dùng <code>*</code> cho ký tự chưa biết. Ví dụ: <code>2024**</code> thử 202400 → 2024zz</p>
     <div class="tip">💡 Label phía dưới checkbox GPU hiển thị rõ: <em>"KPT ✅ RAR3-hp (SHA-1×262144 + AES-128)"</em> hay <em>"KPT ❌ WinZip AES ≤8MB (chỉ Hashcat 13600)"</em> — dựa trên kích thước và loại file thực tế, không phải chung chung.</div>
+
+    <h3>📄 PDF & KeePass — Hashcat only</h3>
+    <p>KPT cũng hỗ trợ <strong>PDF</strong> (Standard Security Handler, R=2-6) và <strong>KeePass KDBX3</strong> (AES-256 + SHA-256). Cả hai đều chạy qua Hashcat — không có GPU engine nội bộ.</p>
+    <ul>
+      <li><strong>PDF:</strong> Hashcat modes 10400 (R=2), 10500 (R=3/4), 10600 (R=5), 10700 (R=6)</li>
+      <li><strong>KeePass KDBX3:</strong> Hashcat mode 13400 — KDBX4 (Argon2) chưa được hashcat 7.1.2 hỗ trợ</li>
+    </ul>
+    <div class="warn">⚠️ PDF/KeePass yêu cầu Hashcat — chọn Engine <strong>GPU 🔒PRO</strong> hoặc <strong>AUTO</strong> để dùng Hashcat. Không có KPT GPU engine cho 2 loại này.</div>
   </div>
 
   <!-- VBA -->
