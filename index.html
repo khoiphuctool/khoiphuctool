@@ -464,7 +464,7 @@
       <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#kpt" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-brand-500"></i> KhoiPhucTool</a>
         <a href="#autohash" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="hash" class="w-4 h-4 text-purple-400"></i> AutoHash</a>
-        <a href="#trau" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i> ConTrâu V7</a>
+        <a href="#engine-moi" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="gauge" class="w-4 h-4 text-cyan-400"></i> So sánh tốc độ CPU vs GPU</a>
         <a href="#ung-ho" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 text-rose-500"></i> Ủng Hộ Tác Giả</a>
         <a href="#huongdan" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i> Hướng Dẫn</a>
         <a href="#engine-moi" class="hover:text-brand-500 transition flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i> Engine Mới</a>
@@ -473,13 +473,13 @@
 
       <div class="flex flex-shrink-0 items-center gap-1.5 sm:gap-3">
         <a href="su-kien.html" class="hidden sm:flex items-center gap-1.5 text-xs font-bold bg-gradient-to-r from-amber-500 to-rose-500 text-white px-3.5 py-1.5 rounded-full hover:shadow-lg hover:shadow-amber-500/20 transition transform hover:-translate-y-0.5">
-          <i data-lucide="gift" class="w-3.5 h-3.5"></i> TẶNG PRO MAX
+          <i data-lucide="gift" class="w-3.5 h-3.5"></i> SỰ KIỆN
         </a>
 
         <div class="entertain">
           <button type="button" onclick="toggleEntertainment('desktop')" class="text-xs font-semibold bg-purple-600/80 hover:bg-purple-500 text-white px-3 py-2 rounded-xl transition">🎮 Giải trí ▾</button>
           <div id="entertain-menu-desktop" class="entertain-menu-custom">
-            <a href="https://khoiphuctool.github.io/caro/" target="_blank" rel="noopener">🎮 Chơi cờ Caro</a>
+            <a href="https://khoiphuctool.github.io/caro/" target="_blank" rel="noopener">🎮 Caro Online</a>
             <a href="https://khoiphuctool.github.io/THUOC/" target="_blank" rel="noopener">📏 Thước</a>
           </div>
         </div>
@@ -505,7 +505,7 @@
     <div id="nav-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 pt-3 pb-6 space-y-3">
       <a href="#kpt" class="block py-2 text-slate-300 hover:text-white font-medium">KhoiPhucTool</a>
       <a href="#autohash" class="block py-2 text-slate-300 hover:text-white font-medium">AutoHash</a>
-      <a href="#trau" class="block py-2 text-slate-300 hover:text-white font-medium">ConTrâu V7</a>
+      <a href="#engine-moi" class="block py-2 text-slate-300 hover:text-white font-medium">So sánh tốc độ</a>
       <a href="#ung-ho" class="block py-2 text-rose-400 font-medium">Ủng Hộ Tác Giả</a>
       <a href="#huongdan" class="block py-2 text-slate-300 hover:text-white font-medium">Hướng Dẫn</a>
       <a id="nav-register-mobile" href="#dangky" class="block py-2 text-slate-300 hover:text-white font-medium">Đăng ký</a>
@@ -805,6 +805,232 @@
 
     </div>
 
+    <!-- ===== SECTION: HƯỚNG DẪN SỬ DỤNG & GPU HASHCAT ===== -->
+    <section id="huongdan-gpu" class="glass-panel rounded-3xl border border-slate-800 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 to-slate-800 px-8 py-6 flex items-center gap-4 border-b border-slate-800">
+        <span class="text-4xl">🚀</span>
+        <div>
+          <div class="text-lg font-extrabold text-white">Hướng Dẫn Sử Dụng & GPU Hashcat — Tăng Tốc khôi phục Mật Khẩu</div>
+          <div class="text-xs text-slate-400 mt-1">Hướng dẫn cơ bản và nâng cao dùng GPU — hỗ trợ NVIDIA, AMD, Intel Arc</div>
+        </div>
+      </div>
+      <div class="p-8 space-y-6">
+
+        <!-- Bước 1 -->
+        <div class="flex gap-4">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</div>
+          <div>
+            <div class="font-bold text-white mb-1">Tải Hashcat về máy</div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-3">Link bên dưới đã đóng gói sẵn Hashcat và công cụ <strong class="text-slate-200">7z2hashcat</strong> — tải về, giải nén là dùng được:</p>
+            <a href="https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2 rounded-xl text-xs border border-slate-700 transition">
+              ⬇️ Tải gói Hashcat 7z đã đóng gói
+            </a>
+            <p class="text-xs text-slate-500 mt-2">💡 Đặt thư mục <strong class="text-slate-300">hashcat-7.1.2</strong> cạnh file <strong class="text-slate-300">khoiphuctool.exe</strong> sau khi giải nén.</p>
+          </div>
+        </div>
+
+        <!-- Bước 2 -->
+        <div class="flex gap-4">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</div>
+          <div class="flex-1">
+            <div class="font-bold text-white mb-1">Giải nén và đặt cạnh file EXE</div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-3">Giải nén file vừa tải, bạn sẽ có thư mục <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-400">hashcat-7.x.x/</code>. Đặt thư mục đó <strong class="text-slate-200">cạnh file khoiphuctool.exe</strong>.</p>
+            <div class="bg-slate-950 text-emerald-300 rounded-xl p-4 font-mono text-xs leading-8 border border-slate-800">
+              <span class="text-cyan-400">📁 Thư mục bất kỳ</span><br>
+              &nbsp;&nbsp;├── <span class="text-amber-400">khoiphuctool.exe</span> &nbsp;<span class="text-slate-500">← file chính</span><br>
+              &nbsp;&nbsp;└── <span class="text-cyan-400">📁 hashcat-7.1.2/</span> &nbsp;<span class="text-slate-500">← thư mục hashcat đặt cạnh</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="text-rose-400">hashcat.exe</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── OpenCL/<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── kernels/
+            </div>
+            <p class="text-xs text-slate-500 mt-2">✅ Tên thư mục có thể là <code class="text-slate-300">hashcat-7.1.2</code>, <code class="text-slate-300">hashcat-7.2.0</code> hay <code class="text-slate-300">hashcat</code> — KPT tự tìm.</p>
+          </div>
+        </div>
+
+        <!-- Bước 3 -->
+        <div class="flex gap-4">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</div>
+          <div>
+            <div class="font-bold text-white mb-1">Mở KPT và chọn chế độ GPU</div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-2">Đăng nhập tài khoản <strong class="text-amber-400">PRO</strong>, tại khu vực Engine chọn <strong class="text-white">GPU 🔒PRO</strong> hoặc để <strong class="text-white">AUTO</strong> (tự động dùng GPU khi có Hashcat).</p>
+            <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5 text-xs text-emerald-300">
+              ✅ App sẽ hiển thị tên GPU phát hiện được (ví dụ: <em>NVIDIA GeForce RTX 3060</em>) bên cạnh nút Engine.
+            </div>
+          </div>
+        </div>
+
+        <!-- Bước 4 -->
+        <div class="flex gap-4">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">4</div>
+          <div>
+            <div class="font-bold text-white mb-1">Khôi phục mật khẩu nhanh hơn nhiều lần</div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-2">Chọn file, cấu hình bộ ký tự rồi nhấn <strong class="text-white">Start</strong>. GPU sẽ xử lý song song hàng chục nghìn mật khẩu/giây thay vì vài nghìn như CPU.</p>
+            <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-2.5 text-xs text-amber-300">
+              ⚠️ <strong>Lưu ý:</strong> GPU mode hỗ trợ file Office (xlsx/xls/docx/pptx) và RAR/ZIP/7z. Cần driver GPU cập nhật và OpenCL/CUDA được cài sẵn.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION: SO SÁNH TỐC ĐỘ CPU vs GPU ===== -->
+    <section id="engine-moi" class="glass-panel rounded-3xl border border-slate-800 overflow-hidden">
+      <div class="bg-gradient-to-r from-cyan-900/60 to-slate-900 px-8 py-6 flex items-center gap-4 border-b border-slate-800">
+        <span class="text-4xl">📊</span>
+        <div>
+          <div class="text-lg font-extrabold text-white">So Sánh Tốc Độ CPU vs GPU (Tham Khảo)</div>
+          <div class="text-xs text-slate-400 mt-1">Bảng tốc độ khôi phục mật khẩu theo từng loại file và cấu hình phần cứng</div>
+        </div>
+      </div>
+      <div class="p-8">
+
+        <!-- Bảng so sánh tốc độ -->
+        <div class="bg-slate-900/40 rounded-2xl p-6 border border-slate-800">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-700">
+                  <th class="text-left py-2.5 px-3 text-slate-300 font-semibold">Loại file / Thuật toán</th>
+                  <th class="text-center py-2.5 px-3 text-slate-400 font-semibold">CPU<br><span class="font-normal text-slate-500">(8 luồng)</span></th>
+                  <th class="text-center py-2.5 px-3 text-emerald-400 font-semibold">Intel UHD 630<br><span class="font-normal text-slate-500">(iGPU tích hợp)</span></th>
+                  <th class="text-center py-2.5 px-3 text-amber-400 font-semibold">GTX 1060 / RX 580<br><span class="font-normal text-slate-500">(GPU rời tầm thấp)</span></th>
+                  <th class="text-center py-2.5 px-3 text-green-400 font-semibold">RTX 3060 / RX 6600<br><span class="font-normal text-slate-500">(GPU rời tầm trung)</span></th>
+                  <th class="text-center py-2.5 px-3 text-purple-400 font-semibold">RTX 4090<br><span class="font-normal text-slate-500">(GPU rời cao cấp)</span></th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-400">
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>.xlsx/.xlsb Agile SHA-512</strong><br><span class="text-[10px] text-slate-500">PBKDF2-SHA512 × 100,000</span></td>
+                  <td class="text-center py-2.5 px-3">~15 p/s</td>
+                  <td class="text-center py-2.5 px-3">~0.3 p/s ⚠️</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~800 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~5.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~25.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>.xlsx Agile SHA-1</strong><br><span class="text-[10px] text-slate-500">iterated SHA-1 × 100,000</span></td>
+                  <td class="text-center py-2.5 px-3">~200 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~120.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~500.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~2.000.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>.xlsx Agile SHA-256</strong><br><span class="text-[10px] text-slate-500">iterated SHA-256 × 100,000</span></td>
+                  <td class="text-center py-2.5 px-3">~100 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~20.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~50.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~200.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~800.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>.xls cũ RC4 CryptoAPI</strong><br><span class="text-[10px] text-slate-500">SHA-1 × 1 + RC4, không spin</span></td>
+                  <td class="text-center py-2.5 px-3">~5.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~530.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~5–10 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~15–30 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~50–80 MH/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>RAR5</strong><br><span class="text-[10px] text-slate-500">PBKDF2-SHA256 × ~32.800</span></td>
+                  <td class="text-center py-2.5 px-3">~50 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~800 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~2.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~5.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~27.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>ZIP WinZip AES</strong><br><span class="text-[10px] text-slate-500">PBKDF2-SHA1 × 1000</span></td>
+                  <td class="text-center py-2.5 px-3">~1.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~500.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~2.000.000 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~15.000.000 p/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>RAR3-hp</strong><br><span class="text-[10px] text-slate-500">SHA-1 × 262.144 + AES-128</span></td>
+                  <td class="text-center py-2.5 px-3">~5 p/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~100–200 H/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~80.000 H/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~260.000 H/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~276.000 H/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>ZipCrypto / PKZIP</strong><br><span class="text-[10px] text-slate-500">CRC32 KDF, không spin</span></td>
+                  <td class="text-center py-2.5 px-3">~500 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50–100 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~1.000 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~3.900 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~16.000 MH/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>7-Zip AES-256</strong><br><span class="text-[10px] text-slate-500">SHA-256 × 2^19 + AES-256</span></td>
+                  <td class="text-center py-2.5 px-3">~5 p/s</td>
+                  <td class="text-center py-2.5 px-3">— ⛔</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~400 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~1.800 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~1.884 kH/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>PDF R=2-4</strong><br><span class="text-[10px] text-slate-500">MD5 × 1-50 + RC4 · Hashcat only</span></td>
+                  <td class="text-center py-2.5 px-3">— ⛔</td>
+                  <td class="text-center py-2.5 px-3">— ⛔</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~5 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~20 MH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~80 MH/s</td>
+                </tr>
+                <tr class="border-b border-slate-800/60">
+                  <td class="py-2.5 px-3"><strong>PDF R=5-6</strong><br><span class="text-[10px] text-slate-500">SHA-256 + AES-256 · Hashcat only</span></td>
+                  <td class="text-center py-2.5 px-3">— ⛔</td>
+                  <td class="text-center py-2.5 px-3">— ⛔</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~200 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~800 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~3 MH/s</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3"><strong>KeePass KDBX3</strong><br><span class="text-[10px] text-slate-500">SHA-256 × 6.000 + AES-256 · Hashcat only</span></td>
+                  <td class="text-center py-2.5 px-3">— ⛔</td>
+                  <td class="text-center py-2.5 px-3">— ⛔</td>
+                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~100 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-green-400 font-bold">~400 kH/s</td>
+                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~1,5 MH/s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-3">
+            Nguồn: benchmark Hashcat thực đo từ <a href="https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd" target="_blank" rel="noopener" class="text-sky-500 hover:underline">RTX 4090 (Chick3nman)</a>, <a href="https://hashcat.net/forum/thread-13338.html" target="_blank" rel="noopener" class="text-sky-500 hover:underline">RTX 4090 HC7 (hashcat.net)</a>.
+            Cột Intel UHD 630 / KPT OpenCL: đo thực tế trên máy test. ⚠️ SHA-512 trên Intel iGPU chậm hơn CPU do miscompile OpenCL. ⛔ 7z trên Intel iGPU bị block (miscompile SHA-256 streaming) → dùng Hashcat.
+            Số liệu tham khảo, thực tế phụ thuộc driver và xung nhịp GPU.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Tutorials Section -->
+    <section id="huongdan" class="glass-panel rounded-3xl p-8 border border-slate-800">
+      <div class="max-w-2xl mx-auto text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Video Hướng Dẫn Sử Dụng KhoiPhucTool</h2>
+        <p class="text-slate-400 text-sm mt-2">Xem video hướng dẫn chi tiết các thao tác mở khóa file Excel, Word, RAR, ZIP, 7z, PDF, KeePass</p>
+      </div>
+
+      <div id="tiktok-video-container" class="max-w-md mx-auto rounded-2xl border border-slate-800 bg-slate-950/60 p-2 shadow-2xl text-center">
+        <blockquote id="tiktok-embed-block" class="tiktok-embed" cite="https://www.tiktok.com/@khoiphuctool/video/7685607964366933255" data-video-id="7685607964366933255" style="max-width: 100%; min-width: 280px; margin: 0 auto;">
+          <section>
+            <a target="_blank" title="@khoiphuctool" href="https://www.tiktok.com/@khoiphuctool?refer=embed">@khoiphuctool</a>
+            <a title="hottrendingcaonhat" target="_blank" href="https://www.tiktok.com/tag/hottrendingcaonhat?refer=embed">#hottrendingcaonhat</a>
+            <a title="kpt" target="_blank" href="https://www.tiktok.com/tag/kpt?refer=embed">#kpt</a>
+            <a title="matkhau" target="_blank" href="https://www.tiktok.com/tag/matkhau?refer=embed">#matkhau</a>
+            <a title="khoiphuctool" target="_blank" href="https://www.tiktok.com/tag/khoiphuctool?refer=embed">#khoiphuctool</a>
+            <a title="pass" target="_blank" href="https://www.tiktok.com/tag/pass?refer=embed">#pass</a>
+            <a target="_blank" title="♬ âm thanh gốc - tiny.cc/khoiphuctool - khoiphuctool.site" href="https://www.tiktok.com/music/âm-thanh-gốc-tinycckhoiphuctool-7685608033271614226?refer=embed">♬ âm thanh gốc - tiny.cc/khoiphuctool - khoiphuctool.site</a>
+          </section>
+        </blockquote>
+        <script id="tiktok-embed-script" async src="https://www.tiktok.com/embed.js" onerror="window.__tiktokFallback && window.__tiktokFallback();"></script>
+      </div>
+    </section>
+
     <!-- Pricing Table -->
     <section class="glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800 overflow-hidden">
       <div class="max-w-2xl mx-auto text-center mb-8">
@@ -943,29 +1169,6 @@
       </div>
     </section>
 
-<!-- Video Tutorials Section -->
-    <section id="huongdan" class="glass-panel rounded-3xl p-8 border border-slate-800">
-      <div class="max-w-2xl mx-auto text-center mb-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Video Hướng Dẫn Sử Dụng KhoiPhucTool</h2>
-        <p class="text-slate-400 text-sm mt-2">Xem video hướng dẫn chi tiết các thao tác mở khóa file Excel, Word, RAR, ZIP, 7z, PDF, KeePass</p>
-      </div>
-
-      <div id="tiktok-video-container" class="max-w-md mx-auto rounded-2xl border border-slate-800 bg-slate-950/60 p-2 shadow-2xl text-center">
-        <blockquote id="tiktok-embed-block" class="tiktok-embed" cite="https://www.tiktok.com/@khoiphuctool/video/7685607964366933255" data-video-id="7685607964366933255" style="max-width: 100%; min-width: 280px; margin: 0 auto;">
-          <section>
-            <a target="_blank" title="@khoiphuctool" href="https://www.tiktok.com/@khoiphuctool?refer=embed">@khoiphuctool</a>
-            <a title="hottrendingcaonhat" target="_blank" href="https://www.tiktok.com/tag/hottrendingcaonhat?refer=embed">#hottrendingcaonhat</a>
-            <a title="kpt" target="_blank" href="https://www.tiktok.com/tag/kpt?refer=embed">#kpt</a>
-            <a title="matkhau" target="_blank" href="https://www.tiktok.com/tag/matkhau?refer=embed">#matkhau</a>
-            <a title="khoiphuctool" target="_blank" href="https://www.tiktok.com/tag/khoiphuctool?refer=embed">#khoiphuctool</a>
-            <a title="pass" target="_blank" href="https://www.tiktok.com/tag/pass?refer=embed">#pass</a>
-            <a target="_blank" title="♬ âm thanh gốc - tiny.cc/khoiphuctool - khoiphuctool.site" href="https://www.tiktok.com/music/âm-thanh-gốc-tinycckhoiphuctool-7685608033271614226?refer=embed">♬ âm thanh gốc - tiny.cc/khoiphuctool - khoiphuctool.site</a>
-          </section>
-        </blockquote>
-        <script id="tiktok-embed-script" async src="https://www.tiktok.com/embed.js" onerror="window.__tiktokFallback && window.__tiktokFallback();"></script>
-      </div>
-    </section>
-
     <!-- FAQ Section -->
     <section class="max-w-4xl mx-auto pt-4">
       <h2 class="text-2xl font-bold text-white text-center mb-8">Câu Hỏi Thường Gặp (FAQ)</h2>
@@ -1013,320 +1216,6 @@
 
       </div>
     </section>
-
-    <!-- ===== SECTION: CHUYỂN SANG ENGINE TỰ LÀM ===== -->
-    <section id="engine-moi" class="glass-panel rounded-3xl border border-slate-800 overflow-hidden">
-      <div class="bg-gradient-to-r from-emerald-900/60 to-slate-900 px-8 py-6 flex items-center gap-4 border-b border-slate-800">
-        <span class="text-4xl">⚡</span>
-        <div>
-          <div class="text-lg font-extrabold text-white">GPU Engine Tự Làm — Không Cần Hashcat</div>
-          <div class="text-xs text-slate-400 mt-1">KhoiPhucTool đang chuyển dần sang thuật toán OpenCL riêng — nhanh hơn, không phụ thuộc, không cần cài thêm gì</div>
-        </div>
-        <span class="ml-auto px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-xs font-bold flex-shrink-0">MỚI</span>
-      </div>
-      <div class="p-8 space-y-6">
-
-        <!-- Lý do bỏ dần Hashcat -->
-        <div class="bg-slate-900/40 rounded-2xl p-6 border border-slate-800">
-          <h3 class="text-base font-bold text-white mb-4">🤔 Tại sao bỏ dần Hashcat?</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-slate-950/60 rounded-xl p-4 border border-slate-800">
-              <div class="text-rose-400 font-bold text-sm mb-2">⚠️ Vấn đề với Hashcat</div>
-              <ul class="text-xs text-slate-400 space-y-1.5 leading-relaxed">
-                <li>• Cần tải file ngoài (~150MB)</li>
-                <li>• Cần đặt đúng thư mục cạnh EXE</li>
-                <li>• Không có kernel Agile SHA-256/512</li>
-                <li>• Overhead spawn process mỗi lần chạy</li>
-                <li>• Không kiểm soát được tiến trình</li>
-              </ul>
-            </div>
-            <div class="bg-slate-950/60 rounded-xl p-4 border border-emerald-500/20">
-              <div class="text-emerald-400 font-bold text-sm mb-2">✅ Engine tự làm (OpenCL)</div>
-              <ul class="text-xs text-slate-400 space-y-1.5 leading-relaxed">
-                <li>• Tích hợp sẵn trong EXE, không cài thêm</li>
-                <li>• Tự nhận biết Intel / AMD / NVIDIA</li>
-                <li>• Hỗ trợ SHA-512, SHA-256, SHA-1, RC4</li>
-                <li>• Điều khiển pause/resume/stop trực tiếp</li>
-                <li>• Tối ưu riêng từng thuật toán</li>
-              </ul>
-            </div>
-            <div class="bg-slate-950/60 rounded-xl p-4 border border-amber-500/20">
-              <div class="text-amber-400 font-bold text-sm mb-2">🔄 Lộ trình</div>
-              <ul class="text-xs text-slate-400 space-y-1.5 leading-relaxed">
-                <li>✅ SHA-512 — engine riêng hoàn chỉnh</li>
-                <li>✅ SHA-256 — sửa + engine riêng</li>
-                <li>✅ SHA-1 Agile — engine riêng</li>
-                <li>✅ RC4 CryptoAPI — engine riêng</li>
-                <li>🔄 RAR5/ZIP — engine riêng sẵn có</li>
-                <li>⏳ SHA-1 Standard — Hashcat fallback</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bảng so sánh tốc độ -->
-        <div class="bg-slate-900/40 rounded-2xl p-6 border border-slate-800">
-          <h3 class="text-base font-bold text-white mb-1">📊 Tốc độ so sánh — CPU vs GPU các dòng card</h3>
-          <p class="text-xs text-slate-500 mb-4">KPT OpenCL engine nội bộ + Hashcat backend — số liệu tham khảo thực đo</p>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs border-collapse">
-              <thead>
-                <tr class="border-b border-slate-700">
-                  <th class="text-left py-2.5 px-3 text-slate-300 font-semibold">Loại file</th>
-                  <th class="text-center py-2.5 px-3 text-slate-400 font-semibold">CPU<br><span class="font-normal text-slate-500">8 luồng</span></th>
-                  <th class="text-center py-2.5 px-3 text-emerald-400 font-semibold">Intel UHD 630<br><span class="font-normal text-slate-500">KPT OpenCL</span></th>
-                  <th class="text-center py-2.5 px-3 text-sky-400 font-semibold">GTX 1060<br>RX 580<br><span class="font-normal text-slate-500">Hashcat</span></th>
-                  <th class="text-center py-2.5 px-3 text-amber-400 font-semibold">RTX 3060<br>RX 6600<br><span class="font-normal text-slate-500">Hashcat</span></th>
-                  <th class="text-center py-2.5 px-3 text-purple-400 font-semibold">RTX 4090<br><span class="font-normal text-slate-500">Hashcat</span></th>
-                </tr>
-              </thead>
-              <tbody class="text-slate-400">
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">.xls cũ (RC4 CryptoAPI)</td>
-                  <td class="text-center py-2.5 px-3">~5.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~530.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~5 MH/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~15–30 MH/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~50–80 MH/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">.xlsx Agile SHA-1</td>
-                  <td class="text-center py-2.5 px-3">~200 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~120.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~500.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~2.000.000 p/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">.xlsx Agile SHA-256</td>
-                  <td class="text-center py-2.5 px-3">~100 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~20.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~50.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~200.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~800.000 p/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">.xlsx/.xlsb Agile SHA-512</td>
-                  <td class="text-center py-2.5 px-3">~15 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-slate-500">~0.3 p/s ⚠️</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~800 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~5.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~25.000 p/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">ZIP WinZip AES</td>
-                  <td class="text-center py-2.5 px-3">~1.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~500.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~2.000.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~15.000.000 p/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">RAR5</td>
-                  <td class="text-center py-2.5 px-3">~50 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~800 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~2.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~5.000 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~27.000 p/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">RAR3-hp</td>
-                  <td class="text-center py-2.5 px-3">~5 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~100–200 H/s</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~80.000 H/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~260.000 H/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~276.000 H/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">ZipCrypto / PKZIP</td>
-                  <td class="text-center py-2.5 px-3">~500 kH/s</td>
-                  <td class="text-center py-2.5 px-3 text-emerald-400 font-bold">~50–100 MH/s</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~1.000 MH/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~3.900 MH/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~16.000 MH/s</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3">7-Zip AES-256</td>
-                  <td class="text-center py-2.5 px-3">~5 p/s</td>
-                  <td class="text-center py-2.5 px-3 text-slate-500">— ⛔</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~400 kH/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~1.800 kH/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~1.884 kH/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">PDF R=2-4<br><span class="text-[10px] text-slate-500">MD5 × 1-50 + RC4 · Hashcat only</span></td>
-                  <td class="text-center py-2.5 px-3 text-slate-500">— ⛔</td>
-                  <td class="text-center py-2.5 px-3 text-slate-500">— ⛔</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~5 MH/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~20 MH/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~80 MH/s</td>
-                </tr>
-                <tr class="border-b border-slate-800/60">
-                  <td class="py-2.5 px-3">PDF R=5-6<br><span class="text-[10px] text-slate-500">SHA-256 + AES-256 · Hashcat only</span></td>
-                  <td class="text-center py-2.5 px-3 text-slate-500">— ⛔</td>
-                  <td class="text-center py-2.5 px-3 text-slate-500">— ⛔</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~200 kH/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~800 kH/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~3 MH/s</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 px-3">KeePass KDBX3<br><span class="text-[10px] text-slate-500">SHA-256 × 6.000 + AES-256 · Hashcat only</span></td>
-                  <td class="text-center py-2.5 px-3 text-slate-500">— ⛔</td>
-                  <td class="text-center py-2.5 px-3 text-slate-500">— ⛔</td>
-                  <td class="text-center py-2.5 px-3 text-sky-400 font-bold">~100 kH/s</td>
-                  <td class="text-center py-2.5 px-3 text-amber-400 font-bold">~400 kH/s</td>
-                  <td class="text-center py-2.5 px-3 text-purple-400 font-bold">~1,5 MH/s</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-[10px] text-slate-500 mt-3">
-            ⚠️ SHA-512 trên Intel UHD 630 chậm hơn CPU do OpenCL compiler miscompile — KPT tự routing sang CPU. ⛔ 7z Intel iGPU bị block (SHA-256 streaming miscompile) → dùng Hashcat tự động.<br>
-            Nguồn: <a href="https://gist.github.com/Chick3nman/32e662a5bb63bc4f51b847bb422222fd" target="_blank" rel="noopener" class="text-sky-500 hover:underline">benchmark RTX 4090</a> · <a href="https://hashcat.net/forum/thread-13338.html" target="_blank" rel="noopener" class="text-sky-500 hover:underline">HC7 RTX 4090 hashcat.net</a>. Số liệu tham khảo, thực tế tùy driver và xung GPU.
-          </p>
-        </div>
-
-        <!-- Thông tin kỹ thuật -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-emerald-500/8 rounded-2xl p-5 border border-emerald-500/20">
-            <div class="text-emerald-400 font-bold text-sm mb-3">🔬 Thuật toán đúng ECMA-376</div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Mọi engine tự làm đều implement đúng chuẩn <strong class="text-slate-200">ECMA-376 §2.3.4</strong> và xác nhận bằng <code class="bg-slate-800 px-1 rounded text-amber-300">msoffcrypto-tool</code>. 
-              Bao gồm: iterated hash <code class="bg-slate-800 px-1 rounded text-cyan-300">H_i = SHA(LE32(i)||H_{i-1})</code>, blockKey đúng, IV = salt[:16].
-            </p>
-          </div>
-          <div class="bg-purple-500/8 rounded-2xl p-5 border border-purple-500/20">
-            <div class="text-purple-400 font-bold text-sm mb-3">🎯 Tự nhận biết GPU</div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Engine tự đọc <strong class="text-slate-200">số CU, VRAM, vendor</strong> rồi tính batch size phù hợp. Intel UHD → batch nhỏ, AMD/NVIDIA → batch lớn. Không cần cấu hình thêm gì.
-            </p>
-          </div>
-        </div>
-
-        <div class="bg-amber-500/8 border border-amber-500/20 rounded-xl px-5 py-4 text-xs text-amber-200 leading-relaxed">
-          🔄 <strong>Hashcat vẫn được giữ</strong> cho các mode chưa có engine tự làm (SHA-1 Standard, 7z, một số RAR). Khi KPT phát hiện file cần SHA-512/SHA-256/RC4 — sẽ dùng engine OpenCL nội bộ hoàn toàn, không cần Hashcat có mặt.
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== SECTION: HƯỚNG DẪN SỬ DỤNG & GPU HASHCAT ===== -->
-    <section id="huongdan-gpu" class="glass-panel rounded-3xl border border-slate-800 overflow-hidden">
-      <div class="bg-gradient-to-r from-slate-900 to-slate-800 px-8 py-6 flex items-center gap-4 border-b border-slate-800">
-        <span class="text-4xl">🚀</span>
-        <div>
-          <div class="text-lg font-extrabold text-white">Hướng Dẫn Sử Dụng & GPU Hashcat — Tăng Tốc khôi phục Mật Khẩu</div>
-          <div class="text-xs text-slate-400 mt-1">Hướng dẫn cơ bản và nâng cao dùng GPU — hỗ trợ NVIDIA, AMD, Intel Arc</div>
-        </div>
-      </div>
-      <div class="p-8 space-y-7">
-
-        <!-- Hướng dẫn cơ bản 5 bước -->
-        <div class="bg-slate-900/40 rounded-2xl p-6 border border-slate-800">
-          <h3 class="text-lg font-bold text-white mb-4">📖 5 Bước Sử Dụng Cơ Bản</h3>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            <div class="bg-slate-900/60 rounded-xl p-4 text-center border border-slate-800">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold text-base flex items-center justify-center mx-auto mb-2">1</div>
-              <h4 class="font-bold text-white text-xs mb-1">Tải xuống</h4>
-              <p class="text-[10px] text-slate-400 leading-relaxed">Nhấn nút tải xuống, lưu file .exe về máy. Không cần cài đặt.</p>
-            </div>
-            <div class="bg-slate-900/60 rounded-xl p-4 text-center border border-slate-800">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold text-base flex items-center justify-center mx-auto mb-2">2</div>
-              <h4 class="font-bold text-white text-xs mb-1">Đăng nhập</h4>
-              <p class="text-[10px] text-slate-400 leading-relaxed">Mở app, nhập mật khẩu tài khoản FREE hoặc PRO để sử dụng.</p>
-            </div>
-            <div class="bg-slate-900/60 rounded-xl p-4 text-center border border-slate-800">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold text-base flex items-center justify-center mx-auto mb-2">3</div>
-              <h4 class="font-bold text-white text-xs mb-1">Chọn file</h4>
-              <p class="text-[10px] text-slate-400 leading-relaxed">Chọn file cần khôi phục mật khẩu (Excel, Word, RAR, ZIP...).</p>
-            </div>
-            <div class="bg-slate-900/60 rounded-xl p-4 text-center border border-slate-800">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold text-base flex items-center justify-center mx-auto mb-2">4</div>
-              <h4 class="font-bold text-white text-xs mb-1">Cấu hình</h4>
-              <p class="text-[10px] text-slate-400 leading-relaxed">Chọn bộ ký tự, độ dài hoặc file từ điển phù hợp.</p>
-            </div>
-            <div class="bg-slate-900/60 rounded-xl p-4 text-center border border-slate-800 col-span-2 sm:col-span-1">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold text-base flex items-center justify-center mx-auto mb-2">5</div>
-              <h4 class="font-bold text-white text-xs mb-1">Bắt đầu</h4>
-              <p class="text-[10px] text-slate-400 leading-relaxed">Nhấn Start và chờ kết quả. Mật khẩu tìm được hiển thị ngay.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="border-t border-slate-800 pt-6">
-          <h3 class="text-lg font-bold text-white mb-4">⚡ Hướng Dẫn Dùng GPU Hashcat (Nâng Cao)</h3>
-        </div>
-
-        <!-- Bước 1 GPU -->
-        <div class="flex gap-4">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</div>
-          <div>
-            <div class="font-bold text-white mb-1">Tải Hashcat về máy</div>
-            <p class="text-sm text-slate-400 leading-relaxed mb-3">Link bên dưới đã đóng gói sẵn Hashcat và công cụ <strong class="text-slate-200">7z2hashcat</strong> — tải về, giải nén là dùng được:</p>
-            <a href="https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2 rounded-xl text-xs border border-slate-700 transition">
-              ⬇️ Tải gói Hashcat 7z đã đóng gói
-            </a>
-            <p class="text-xs text-slate-500 mt-2">💡 Đặt thư mục <strong class="text-slate-300">hashcat-7.1.2</strong> cạnh file <strong class="text-slate-300">khoiphuctool.exe</strong> sau khi giải nén.</p>
-          </div>
-        </div>
-
-        <!-- Bước 2 -->
-        <div class="flex gap-4">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</div>
-          <div class="flex-1">
-            <div class="font-bold text-white mb-1">Giải nén và đặt cạnh file EXE</div>
-            <p class="text-sm text-slate-400 leading-relaxed mb-3">Giải nén file vừa tải, bạn sẽ có thư mục <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-400">hashcat-7.x.x/</code>. Đặt thư mục đó <strong class="text-slate-200">cạnh file khoiphuctool.exe</strong>.</p>
-            <div class="bg-slate-950 text-emerald-300 rounded-xl p-4 font-mono text-xs leading-8 border border-slate-800">
-              <span class="text-cyan-400">📁 Thư mục bất kỳ</span><br>
-              &nbsp;&nbsp;├── <span class="text-amber-400">khoiphuctool.exe</span> &nbsp;<span class="text-slate-500">← file chính</span><br>
-              &nbsp;&nbsp;└── <span class="text-cyan-400">📁 hashcat-7.1.2/</span> &nbsp;<span class="text-slate-500">← thư mục hashcat đặt cạnh</span><br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="text-rose-400">hashcat.exe</span><br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── OpenCL/<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── kernels/
-            </div>
-            <p class="text-xs text-slate-500 mt-2">✅ Tên thư mục có thể là <code class="text-slate-300">hashcat-7.1.2</code>, <code class="text-slate-300">hashcat-7.2.0</code> hay <code class="text-slate-300">hashcat</code> — KPT tự tìm.</p>
-          </div>
-        </div>
-
-        <!-- Bước 3 -->
-        <div class="flex gap-4">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</div>
-          <div>
-            <div class="font-bold text-white mb-1">Mở KPT và chọn chế độ GPU</div>
-            <p class="text-sm text-slate-400 leading-relaxed mb-2">Đăng nhập tài khoản <strong class="text-amber-400">PRO</strong>, tại khu vực Engine chọn <strong class="text-white">GPU 🔒PRO</strong> hoặc để <strong class="text-white">AUTO</strong> (tự động dùng GPU khi có Hashcat).</p>
-            <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-4 py-2.5 text-xs text-emerald-300">
-              ✅ App sẽ hiển thị tên GPU phát hiện được (ví dụ: <em>NVIDIA GeForce RTX 3060</em>) bên cạnh nút Engine.
-            </div>
-          </div>
-        </div>
-
-        <!-- Bước 4 -->
-        <div class="flex gap-4">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">4</div>
-          <div>
-            <div class="font-bold text-white mb-1">Khôi phục mật khẩu nhanh hơn nhiều lần</div>
-            <p class="text-sm text-slate-400 leading-relaxed mb-2">Chọn file, cấu hình bộ ký tự rồi nhấn <strong class="text-white">Start</strong>. GPU sẽ xử lý song song hàng chục nghìn mật khẩu/giây thay vì vài nghìn như CPU.</p>
-            <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-2.5 text-xs text-amber-300">
-              ⚠️ <strong>Lưu ý:</strong> GPU mode hỗ trợ file Office (xlsx/xls/docx/pptx) và RAR/ZIP/7z. Cần driver GPU cập nhật và OpenCL/CUDA được cài sẵn.
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== NOTICE BOX: CẢNH BÁO THỜI GIAN KHÔI PHỤC ===== -->
-    <div class="glass-panel rounded-2xl border-l-4 border-amber-500 border border-slate-800 p-5 text-sm text-slate-300 leading-7">
-      <p><strong class="text-amber-400">⚠️ LƯU Ý QUAN TRỌNG TRƯỚC KHI DÙNG:</strong></p>
-      <ul class="mt-2 space-y-1.5 text-slate-400 text-xs leading-relaxed">
-        <li>• Phần mềm hoạt động theo phương thức <strong class="text-slate-200">Brute-Force (Thử sai liên tục)</strong> kết hợp thuật toán tối ưu phần cứng. Tốc độ tìm ra mật khẩu phụ thuộc hoàn toàn vào <strong class="text-slate-200">độ dài/độ khó của mật khẩu</strong> và <strong class="text-slate-200">cấu hình CPU/GPU máy tính</strong>.</li>
-        <li>• Mật khẩu ngắn (dưới 6 ký tự chỉ có số): phần mềm có thể tìm ra trong <strong class="text-emerald-400">vài giây đến vài phút</strong>.</li>
-        <li>• Mật khẩu dài và phức tạp (ví dụ: <code class="bg-slate-800 px-1 rounded text-amber-300">Abc@123456$#</code>): thời gian khôi phục có thể lên tới <strong class="text-rose-400">nhiều ngày hoặc bất khả thi</strong> nếu không dùng bản PRO tích hợp siêu từ điển thông minh.</li>
-        <li>• <strong class="text-emerald-400">Bảo mật:</strong> Mọi thao tác tính toán đều diễn ra trực tiếp trên máy của bạn (Offline), công cụ không gửi bất kỳ dữ liệu nào lên mạng.</li>
-      </ul>
-    </div>
-
-  </main>
 
   <!-- Login Modal -->
   <div id="login-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
@@ -1433,6 +1322,18 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== NOTICE BOX: CẢNH BÁO THỜI GIAN KHÔI PHỤC ===== -->
+  <div class="glass-panel rounded-2xl border-l-4 border-amber-500 border border-slate-800 p-5 text-sm text-slate-300 leading-7 max-w-4xl mx-auto mb-8">
+    <p><strong class="text-amber-400">⚠️ LƯU Ý QUAN TRỌNG TRƯỚC KHI DÙNG:</strong></p>
+    <ul class="mt-2 space-y-1.5 text-slate-400 text-xs leading-relaxed">
+      <li>• Phần mềm hoạt động theo phương thức <strong class="text-slate-200">Brute-Force (Thử sai liên tục)</strong> kết hợp thuật toán tối ưu phần cứng. Tốc độ tìm ra mật khẩu phụ thuộc hoàn toàn vào <strong class="text-slate-200">độ dài/độ khó của mật khẩu</strong> và <strong class="text-slate-200">cấu hình CPU/GPU máy tính</strong>.</li>
+      <li>• Mật khẩu ngắn (dưới 6 ký tự chỉ có số): phần mềm có thể tìm ra trong <strong class="text-emerald-400">vài giây đến vài phút</strong>.</li>
+      <li>• Mật khẩu dài và phức tạp (ví dụ: <code class="bg-slate-800 px-1 rounded text-amber-300">Abc@123456$#</code>): thời gian khôi phục có thể lên tới <strong class="text-rose-400">nhiều ngày hoặc bất khả thi</strong> nếu không dùng bản PRO tích hợp siêu từ điển thông minh.</li>
+      <li>• <strong class="text-emerald-400">Bảo mật:</strong> Mọi thao tác tính toán đều diễn ra trực tiếp trên máy của bạn (Offline), công cụ không gửi bất kỳ dữ liệu nào lên mạng.</li>
+      <li>• <strong class="text-rose-400">Mục đích hợp pháp:</strong> Công cụ chỉ dành cho file thuộc quyền sở hữu hợp pháp của bạn hoặc khi được chủ sở hữu cho phép. Sử dụng trái phép là vi phạm pháp luật.</li>
+    </ul>
+  </div>
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-center text-xs text-slate-500 z-10 relative">
