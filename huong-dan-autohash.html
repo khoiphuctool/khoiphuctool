@@ -100,6 +100,7 @@
   .compare-card h4 { font-size: 1rem; margin-bottom: 12px; text-align: center; }
   .compare-card ul { list-style: none; padding: 0; font-size: 0.9rem; color: var(--text-sub); line-height: 2; }
   .c-mom { border-top: 4px solid #3b82f6; }
+  .c-rar { border-top: 4px solid #f97316; }
   .c-kpt { border-top: 4px solid var(--accent); background: rgba(139, 92, 246, 0.05); }
 
   /* STEP GRID */
@@ -181,28 +182,28 @@
 
     <div class="section" id="gioi-thieu">
       <h2>1. Giới thiệu</h2>
-      <p>AutoHash V4.2 là ứng dụng Windows để tạo và kiểm tra một số loại hash văn bản, đồng thời hỗ trợ quy trình từ điển hoặc vét cạn với các hash tương thích. Chỉ sử dụng với dữ liệu và tài khoản bạn sở hữu hoặc được phép kiểm tra.</p>
+      <p>AutoHash V4.0 là công cụ kiểm tra loại hash và dò ngược bằng từ điển hoặc brute-force. Hỗ trợ đa dạng thuật toán hash phổ biến và các format đặc biệt (Office, ZIP, RAR). Thích hợp để phục hồi mật khẩu hoặc kiểm tra tính toàn vẹn của chuỗi hash.</p>
       
       <div class="feature-grid">
-        <div class="feature-item"><strong>🔍 Nhận diện</strong>Gợi ý loại hash dựa trên định dạng hoặc độ dài; kết quả có thể có nhiều khả năng trùng nhau.</div>
-        <div class="feature-item"><strong>🧮 Tạo hash</strong>Tạo hash văn bản với các thuật toán khả dụng trong ứng dụng.</div>
-        <div class="feature-item"><strong>📚 Từ điển</strong>Chọn tệp wordlist để kiểm tra các mục văn bản với hash đã nhập.</div>
-        <div class="feature-item"><strong>⚙ CPU / GPU</strong>Chọn AUTO, CPU hoặc GPU; GPU cần Hashcat và chỉ dùng được với mode được hỗ trợ.</div>
-        <div class="feature-item"><strong>💾 Kết quả & nhật ký</strong>Xem tiến độ, nhật ký và tùy chọn lưu kết quả tìm được ra TXT.</div>
-        <div class="feature-item"><strong>🔐 License</strong>Giới hạn phụ thuộc gói tài khoản; FREE giới hạn độ dài tối đa 4 ký tự.</div>
+        <div class="feature-item"><strong>🔍 Auto-detect</strong>Tự động nhận diện loại hash dựa trên độ dài</div>
+        <div class="feature-item"><strong>⚡ Xử lý song song</strong>Chạy nhiều thuật toán cùng lúc</div>
+        <div class="feature-item"><strong>📚 Wordlist</strong>Hỗ trợ từ điển lớn với encoding linh hoạt</div>
+        <div class="feature-item"><strong>🔧 Brute-force</strong>Dò mật khẩu theo pattern tùy chỉnh</div>
+        <div class="feature-item"><strong>💾 Export</strong>Xuất kết quả ra file TXT</div>
+        <div class="feature-item"><strong>🔐 License</strong>FREE (tối đa 4 ký tự) / PRO (full)</div>
       </div>
     </div>
 
     <div class="section" id="tai-ve">
       <h2>2. Tải về và cài đặt</h2>
-      <p>Bản phát hành được đóng gói thành ứng dụng Windows. Tải phiên bản mới nhất từ trang chủ KhoiPhucTool và làm theo hướng dẫn đi kèm gói tải.</p>
+      <p>AutoHash V4.0 được build với Python 3.14, tích hợp PyArmor obfuscation và ECDSA license. Tải về từ trang chủ KhoiPhucTool.</p>
       
       <div class="new">
-        <strong>Yêu cầu:</strong> Windows x64. Bản EXE đã đóng gói không yêu cầu cài Python riêng. Để dùng chế độ GPU, cần có Hashcat tương thích.
+        <strong>Yêu cầu hệ thống:</strong> Windows 7/10/11 x64, không cần cài Python (đã đóng gói thành .exe)
       </div>
       
       <div class="tip">
-        <strong>Lưu ý:</strong> Chạy bản phát hành từ nguồn tải chính thức. Chế độ AUTO có thể dùng CPU nếu không có Hashcat hoặc thuật toán không có mode GPU tương ứng.
+        <strong>File phân phối:</strong> Chỉ phát hành <code>AUTO_HASH.exe</code> — không bao gồm file nguồn .py, .pyx, .pyd
       </div>
       
       <div class="btn-group">
@@ -216,11 +217,11 @@
       <h3>3.1 Giao diện chính</h3>
       <p>AutoHash có giao diện trực quan với các phần:</p>
       <ul>
-        <li><strong>Tạo Hash:</strong> Nhập văn bản và chọn thuật toán khả dụng để tạo giá trị hash.</li>
-        <li><strong>Vét cạn:</strong> Nhập hash, chọn thuật toán và cấu hình phạm vi ký tự/độ dài theo quyền sử dụng.</li>
-        <li><strong>Từ điển:</strong> Nhập hash, chọn thuật toán và chọn tệp wordlist bằng nút chọn tệp.</li>
-        <li><strong>Phần cứng:</strong> Tab Vét cạn có lựa chọn AUTO, CPU hoặc GPU; GPU phụ thuộc Hashcat và mode được hỗ trợ.</li>
-        <li><strong>Tiến độ và kết quả:</strong> Theo dõi trạng thái trong ứng dụng; có nút Nhật ký và tùy chọn lưu kết quả.</li>
+        <li><strong>Ô nhập hash:</strong> Dán chuỗi hash hoặc kéo thả file</li>
+        <li><strong>Chọn thuật toán:</strong> AUTO (tự động) hoặc chọn cụ thể (MD5, SHA1, NTLM, v.v.)</li>
+        <li><strong>Phương pháp dò:</strong> Wordlist (từ điển) hoặc Brute-force (vét cạn)</li>
+        <li><strong>Progress bar:</strong> Hiển thị tiến độ từng thuật toán khi chạy song song</li>
+        <li><strong>Kết quả:</strong> Hiển thị mật khẩu tìm được + thuật toán đã dùng</li>
       </ul>
       
       <h3>3.2 Quy trình sử dụng</h3>
@@ -233,12 +234,12 @@
         <div class="step-card">
           <div class="step-num">2</div>
           <h4>Nhập hash</h4>
-          <p>Nhập hash vào tab phù hợp</p>
+          <p>Dán hoặc kéo thả file</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
           <h4>Chọn phương pháp</h4>
-          <p>Chọn tab Từ điển hoặc Vét cạn</p>
+          <p>Wordlist hoặc Brute-force</p>
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
@@ -247,41 +248,44 @@
         </div>
       </div>
       
-      <h3>3.3 Các lựa chọn thuật toán hiện có</h3>
-      <p>Danh sách dưới đây phản ánh các lựa chọn trong giao diện. Khả năng tạo hash hoặc xử lý GPU còn tùy thuật toán; một số thuật toán cần được Python hỗ trợ hoặc cần Hashcat.</p>
+      <h3>3.3 Các thuật toán hỗ trợ</h3>
       <div class="table-responsive">
         <table>
           <tr>
             <th>Nhóm</th>
-            <th>Lựa chọn trong ứng dụng</th>
+            <th>Thuật toán</th>
           </tr>
           <tr>
-            <td>Hash phổ biến</td>
-            <td>MD5, NTLM, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512</td>
+            <td>Phổ biến</td>
+            <td>MD5, SHA-1, SHA-256, SHA-512, NTLM</td>
           </tr>
           <tr>
-            <td>Hash tùy chỉnh / họ SHA-3</td>
-            <td>SHA256x5 (Custom), SHA3-224/256/384/512, SHAKE-128/256</td>
+            <td>Office</td>
+            <td>Office 2007/2010/2013 Agile, Office 97-2003 RC4</td>
           </tr>
           <tr>
-            <td>Thuật toán khác</td>
-            <td>BLAKE2b, BLAKE2s, RIPEMD-160, SM3</td>
+            <td>Archive</td>
+            <td>ZIP AES (PBKDF2-SHA1), RAR3, RAR5</td>
           </tr>
           <tr>
-            <td>Mode Hashcat</td>
-            <td>PDF Standard (các phiên bản được liệt kê trong menu), KeePass KDBX3; cần hash đầu vào đúng định dạng và Hashcat khả dụng.</td>
+            <td>SHA-2/3</td>
+            <td>SHA-224, SHA-384, SHA3-224/256/384/512, SHAKE-128/256</td>
+          </tr>
+          <tr>
+            <td>Khác</td>
+            <td>BLAKE2b/2s, RIPEMD-160, SM3, SHA256x5 (Custom)</td>
           </tr>
         </table>
       </div>
       
-      <h3>3.4 Tùy chọn thử thuật toán</h3>
-      <p>Ứng dụng có tùy chọn tự thử các thuật toán có thể khớp với giá trị hash và tùy chọn dò cùng lúc. Nhận diện dựa trên định dạng/độ dài chỉ mang tính gợi ý; người dùng cần xác nhận thuật toán và định dạng hash đầu vào.</p>
+      <h3>3.4 Chế độ xử lý song song</h3>
+      <p>AutoHash V4.0 hỗ trợ chạy nhiều thuật toán cùng lúc:</p>
       <ul>
-        <li>Tùy chọn chạy đồng thời có thể tăng mức sử dụng tài nguyên.</li>
-        <li>Chế độ GPU chỉ áp dụng cho các mode có trong danh sách hỗ trợ của ứng dụng và cần Hashcat.</li>
+        <li><strong>Lần lượt:</strong> Dò từng thuật toán một, ưu tiên khả năng cao nhất</li>
+        <li><strong>Cùng lúc:</strong> Chạy song song tất cả thuật toán phù hợp, nhanh hơn nhưng tốn CPU</li>
       </ul>
       <div class="tip">
-        Nếu có nhiều thuật toán cùng độ dài hash, hãy chọn đúng thuật toán thay vì xem gợi ý tự động là kết quả xác định.
+        Bật checkbox <strong>Auto thử nhiều thuật toán</strong> để AutoHash tự động chọn và chạy các thuật toán có khả năng khớp với hash.
       </div>
     </div>
 
@@ -290,37 +294,41 @@
       
       <h3>4.1 Tối ưu hiệu suất</h3>
       <ul>
-        <li>Chỉ sử dụng hash, wordlist và dữ liệu mà bạn có quyền kiểm tra.</li>
-        <li>Đảm bảo đã chọn đúng thuật toán và định dạng đầu vào; cùng độ dài không có nghĩa là cùng loại hash.</li>
-        <li>Chọn CPU/GPU phù hợp với cấu hình; GPU yêu cầu Hashcat và thuật toán được hỗ trợ.</li>
-        <li>Việc kiểm tra có thể tốn thời gian và tài nguyên; dừng tác vụ khi không còn cần thiết.</li>
+        <li><strong>Wordlist:</strong> Dùng từ điển lớn nhưng lọc ký tự lạ để tránh lỗi encoding. Nên dùng UTF-8 hoặc UTF-16 LE.</li>
+        <li><strong>Brute-force:</strong> Giới hạn độ dài mật khẩu (ví dụ: 4-8 ký tự) để giảm thời gian dò.</li>
+        <li><strong>Chế độ song song:</strong> Dùng khi CPU mạnh, có thể dò nhiều thuật toán cùng lúc.</li>
+        <li><strong>Auto-detect:</strong> Chọn AUTO để AutoHash tự động xác định loại hash dựa trên độ dài chuỗi.</li>
       </ul>
       
       <div class="tip">
-        <strong>Giới hạn tài khoản:</strong> FREE bị giới hạn độ dài tối đa 4 ký tự. Giới hạn của PRO phụ thuộc gói tài khoản hiện hành.
+        <strong>Giới hạn FREE:</strong> Tài khoản FREE chỉ dò được mật khẩu tối đa 4 ký tự. Nâng cấp PRO để dò mật khẩu dài hơn.
       </div>
       
       <h3>4.2 Xuất kết quả</h3>
       <ul>
-        <li>Bật checkbox <strong>💾 Lưu kết quả ra file txt</strong> nếu muốn ghi kết quả khi tìm thấy.</li>
-        <li>Tệp <code>PASS_AUTOHASH.TXT</code> được tạo/nối thêm trong thư mục làm việc hiện tại; chứa hash gốc, thuật toán, kết quả và thông tin thời gian/tốc độ.</li>
-        <li>Có thể xem nhật ký trong ứng dụng bằng nút <strong>📋 Nhật ký</strong>.</li>
+        <li>Bật checkbox <strong>💾 Lưu kết quả ra file txt</strong> để tự động xuất mật khẩu tìm được.</li>
+        <li>Kết quả được lưu với format: <code>hash:password:algorithm</code></li>
+        <li>Có thể xem nhật ký chi tiết bằng nút <strong>📋 Nhật ký</strong>.</li>
       </ul>
       
       <h3>4.3 Xử lý lỗi</h3>
       <div class="warn">
-        <strong>Không đọc được wordlist:</strong> Kiểm tra tệp có thể đọc được và nội dung phù hợp; chọn lại tệp bằng nút chọn wordlist.
+        <strong>Lỗi encoding:</strong> Nếu wordlist có ký tự đặc biệt, hãy chuyển sang UTF-8 hoặc loại bỏ dòng lỗi.
       </div>
       <div class="warn">
-        <strong>Không tìm được:</strong> Xác minh hash và thuật toán đã chọn, rồi kiểm tra lại wordlist hoặc cấu hình đầu vào.
+        <strong>Không tìm được:</strong> Thử đổi thuật toán hoặc dùng wordlist khác. Một số hash (như Office/ZIP) cần format đặc biệt.
       </div>
       
       <h3>4.4 License & Tài khoản</h3>
       <ul>
-        <li><strong>FREE:</strong> Giới hạn độ dài tối đa 4 ký tự.</li>
-        <li><strong>PRO:</strong> Quyền sử dụng và giới hạn độ dài theo gói được cấp; xem thông tin tài khoản trong ứng dụng.</li>
-        <li><strong>Tài khoản:</strong> Dùng nút Đăng xuất trên thanh trên cùng để kết thúc phiên hoặc chuyển tài khoản.</li>
+        <li><strong>FREE:</strong> Đăng ký tài khoản FREE từ Google Sheets, giới hạn 4 ký tự.</li>
+        <li><strong>PRO:</strong> Đăng ký PRO để nâng cấp, full tính năng không giới hạn.</li>
+        <li><strong>Đăng xuất:</strong> Dùng nút 🔑 để đổi tài khoản hoặc xóa session.</li>
       </ul>
+      
+      <div class="new">
+        <strong>Auto-update:</strong> AutoHash tự động kiểm tra bản mới từ Google Sheets và thông báo khi có cập nhật.
+      </div>
     </div>
 
   </div>

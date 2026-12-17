@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khôi phục mật khẩu 7z với AES-256 + SHA-256 - KhoiPhucTool</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R50KDN2TCB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R50KDN2TCB');
+</script>
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="7z sử dụng AES-256 và SHA-256 để bảo mật. Hướng dẫn cách khôi phục mật khẩu file 7z với KhoiPhucTool, bao gồm các phương pháp attack hiệu quả.">
+<meta name="keywords" content="khôi phục mật khẩu 7z, crack password 7z, unlock 7z file, 7z password recovery, aes-256 7z">
+<meta name="author" content="khoiphuctool">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://khoiphuctool.site/blog/khoi-phuc-mat-khau-7z-aes-256-sha-256.html">
+
+<!-- Favicon -->
+<link rel="icon" href="https://khoiphuctool.site/LOGO.png" type="image/png">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Khôi phục mật khẩu 7z với AES-256 + SHA-256">
+<meta property="og:description" content="7z sử dụng AES-256 và SHA-256 để bảo mật. Hướng dẫn cách khôi phục mật khẩu file 7z với KhoiPhucTool.">
+<meta property="og:image" content="https://khoiphuctool.site/LOGO.png">
+<meta property="og:url" content="https://khoiphuctool.site/blog/khoi-phuc-mat-khau-7z-aes-256-sha-256.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:section" content="7z">
+
+<!-- JSON-LD Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Khôi phục mật khẩu 7z với AES-256 + SHA-256",
+  "description": "7z sử dụng AES-256 và SHA-256 để bảo mật. Hướng dẫn cách khôi phục mật khẩu file 7z với KhoiPhucTool.",
+  "author": {
+    "@type": "Organization",
+    "name": "KhoiPhucTool"
+  },
+  "datePublished": "2026-12-17",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://khoiphuctool.site/blog/khoi-phuc-mat-khau-7z-aes-256-sha-256.html"
+  }
+}
+</script>
+
+<!-- Tailwind CSS & Lucide Icons -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50: '#f0f7ff',
+            100: '#e0effe',
+            500: '#3b82f6',
+            600: '#2563eb',
+            700: '#1d4ed8',
+            900: '#0f172a',
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+  }
+  .prose h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  .prose h3 {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose p {
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+    line-height: 1.75;
+  }
+  .prose ul {
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose code {
+    background: #1e293b;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: #93c5fd;
+  }
+  .prose strong {
+    color: #fff;
+  }
+</style>
+</head>
+<body class="text-gray-100">
+  <!-- Navigation -->
+  <nav class="bg-slate-900/80 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="../index.html" class="flex items-center space-x-3">
+          <img src="../LOGO.png" alt="KhoiPhucTool Logo" class="h-10 w-10 rounded-lg">
+          <span class="text-xl font-bold text-white">KhoiPhucTool</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="../index.html" class="text-gray-300 hover:text-white transition">Trang chủ</a>
+          <a href="../blog.html" class="text-brand-500 font-semibold">Blog</a>
+          <a href="../huong-dan-khoiphuctool.html" class="text-gray-300 hover:text-white transition">Hướng dẫn</a>
+          <a href="../dieu-khoan.html" class="text-gray-300 hover:text-white transition">Điều khoản</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Article Header -->
+  <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center space-x-2 mb-4">
+        <a href="../blog.html" class="text-indigo-200 hover:text-white transition text-sm">Blog</a>
+        <span class="text-indigo-200">/</span>
+        <span class="text-indigo-100 text-sm">7z</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Khôi phục mật khẩu 7z với AES-256 + SHA-256</h1>
+      <div class="flex items-center space-x-4 text-indigo-100 text-sm">
+        <span><i data-lucide="calendar" class="w-4 h-4 inline mr-1"></i> 17/12/2026</span>
+        <span><i data-lucide="clock" class="w-4 h-4 inline mr-1"></i> 6 phút đọc</span>
+        <span><i data-lucide="eye" class="w-4 h-4 inline mr-1"></i> 520 lượt xem</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Content -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="prose max-w-none">
+      <p class="text-xl text-gray-300 mb-8">7z là định dạng nén mạnh với AES-256 encryption. Nếu quên mật khẩu, bài viết này hướng dẫn cách khôi phục với KhoiPhucTool và các phương pháp attack hiệu quả.</p>
+
+      <h2>1. 7z Encryption là gì?</h2>
+      <p>7z sử dụng AES-256 để mã hóa nội dung, kết hợp với SHA-256 cho key derivation.</p>
+      <ul>
+        <li><strong>Encryption:</strong> AES-256 (CBC mode)</li>
+        <li><strong>Key derivation:</strong> SHA-256 với PBKDF2</li>
+        <li><strong>Iteration count:</strong> ~2^19 (524,288)</li>
+        <li><strong>Hashcat mode:</strong> 11600</li>
+        <li><strong>Độ khó:</strong> Cao - cần GPU mạnh</li>
+      </ul>
+
+      <h2>2. Tại sao 7z khó crack?</h2>
+      <p>7z có nhiều yếu tố làm việc crack trở nên khó khăn:</p>
+      <ul>
+        <li><strong>AES-256:</strong> Thuật toán mã hóa mạnh</li>
+        <li><strong>SHA-256:</strong> Hash function chậm</li>
+        <li><strong>High iteration:</strong> 524,288 iterations làm key derivation chậm</li>
+        <li><strong>Solid archive:</strong> Nếu dùng solid mode, crack khó hơn</li>
+      </ul>
+
+      <h2>3. So sánh với RAR/ZIP</h2>
+      <table class="w-full border-collapse border border-slate-700 my-6">
+        <thead>
+          <tr class="bg-slate-800">
+            <th class="border border-slate-700 p-3 text-left text-white">Format</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Encryption</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Hashcat Mode</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Độ khó</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">ZIP (ZipCrypto)</td>
+            <td class="border border-slate-700 p-3 text-gray-300">CRC32</td>
+            <td class="border border-slate-700 p-3 text-gray-300">17210</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Rất thấp</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">ZIP (AES)</td>
+            <td class="border border-slate-700 p-3 text-gray-300">AES-128/256</td>
+            <td class="border border-slate-700 p-3 text-gray-300">17225/17230</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Cao</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">RAR5</td>
+            <td class="border border-slate-700 p-3 text-gray-300">AES-256</td>
+            <td class="border border-slate-700 p-3 text-gray-300">12600</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Cao</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">7z</td>
+            <td class="border border-slate-700 p-3 text-gray-300">AES-256</td>
+            <td class="border border-slate-700 p-3 text-gray-300">11600</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Rất cao</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. Khôi phục với KhoiPhucTool</h2>
+      <p>KhoiPhucTool hỗ trợ 7z với Hashcat mode 11600:</p>
+      <ol>
+        <li>Chọn file .7z cần khôi phục</li>
+        <li>KhoiPhucTool tự động phát hiện 7z</li>
+        <li>Chọn phương pháp attack</li>
+        <li>Khuyến nghị: GPU acceleration (bắt buộc)</li>
+        <li>Chờ kết quả</li>
+      </ol>
+
+      <h2>5. Các phương pháp attack</h2>
+
+      <h3>Dictionary Attack</h3>
+      <ul>
+        <li><strong>Ưu điểm:</strong> Nhanh nếu password trong dictionary</li>
+        <li><strong>Nhược điểm:</strong> Không hiệu quả với password phức tạp</li>
+        <li><strong>Thời gian:</strong> Vài phút</li>
+      </ul>
+
+      <h3>Mask Attack</h3>
+      <ul>
+        <li><strong>Ưu điểm:</strong> Hiệu quả nếu biết cấu trúc</li>
+        <li><strong>Nhược điểm:</strong> Cần biết một phần password</li>
+        <li><strong>Thời gian:</strong> Vài giờ đến vài ngày</li>
+      </ul>
+
+      <h3>Brute Force</h3>
+      <ul>
+        <li><strong>Ưu điểm:</strong> Chắc chắn tìm được (nếu đủ thời gian)</li>
+        <li><strong>Nhược điểm:</strong> Rất chậm với 7z</li>
+        <li><strong>Thời gian:</strong> Vài tuần đến vài năm</li>
+      </ul>
+
+      <h2>6. GPU Performance cho 7z</h2>
+      <table class="w-full border-collapse border border-slate-700 my-6">
+        <thead>
+          <tr class="bg-slate-800">
+            <th class="border border-slate-700 p-3 text-left text-white">GPU</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Tốc độ (H/s)</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Password 6 ký tự</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Password 8 ký tự</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">CPU (8 core)</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~50</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~8 giờ</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~2 năm</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">GTX 1660</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~1,000</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~25 phút</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~40 ngày</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">RTX 3060</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~3,000</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~8 phút</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~13 ngày</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">RTX 3080</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~8,000</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~3 phút</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~5 ngày</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>7. Solid Archive</h2>
+      <p>7z có thể tạo "solid archive" - nén nhiều file thành một block:</p>
+      <ul>
+        <li><strong>Ưu điểm:</strong> Tỷ lệ nén cao hơn</li>
+        <li><strong>Nhược điểm:</strong> Crack khó hơn nhiều</li>
+        <li><strong>Lý do:</strong> Cần crack toàn bộ block để trích xuất file</li>
+      </ul>
+      <p>KhoiPhucTool hỗ trợ cả solid và non-solid 7z.</p>
+
+      <h2>8. Tips khôi phục 7z</h2>
+      <ul>
+        <li><strong>GPU bắt buộc:</strong> CPU quá chậm cho 7z</li>
+        <li><strong>Dictionary lớn:</strong> Tạo custom dictionary</li>
+        <li><strong>Mask attack:</strong> Nếu nhớ cấu trúc password</li>
+        <li><strong>Multi-GPU:</strong> Nhiều GPU tăng tốc đáng kể</li>
+        <li><strong>Pause/Resume:</strong> KhoiPhucTool hỗ trợ checkpoint</li>
+      </ul>
+
+      <h2>9. 7z vs RAR vs ZIP</h2>
+      <ul>
+        <li><strong>7z:</strong> Nén tốt nhất, bảo mật cao nhất, crack khó nhất</li>
+        <li><strong>RAR5:</strong> Nén tốt, bảo mật cao, crack khó</li>
+        <li><strong>ZIP (AES):</strong> Nén trung bình, bảo mật cao, crack khó</li>
+        <li><strong>ZIP (ZipCrypto):</strong> Nén trung bình, bảo mật thấp, crack dễ</li>
+      </ul>
+
+      <h2>10. Lưu ý pháp lý</h2>
+      <p class="bg-yellow-500/10 border border-yellow-500/30 p-4 rounded-lg text-yellow-200">
+        ⚠️ KhoiPhucTool chỉ hỗ trợ khôi phục mật khẩu 7z thuộc quyền sở hữu của bạn. Không sử dụng để truy cập trái phép dữ liệu người khác.
+      </p>
+
+      <h2>Kết luận</h2>
+      <p>7z là định dạng nén mạnh với bảo mật cao. Khôi phục mật khẩu 7z rất khó và cần GPU mạnh. Dictionary và Mask attack là phương pháp hiệu quả nhất.</p>
+      <p>Nếu bạn tạo 7z mới, nhớ lưu password ở nơi an toàn - crack 7z có thể mất hàng tuần!</p>
+    </div>
+
+    <!-- Related Posts -->
+    <div class="mt-12 pt-8 border-t border-slate-700">
+      <h3 class="text-xl font-bold text-white mb-6">Bài viết liên quan</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="huong-dan-khoi-phuc-mat-khau-zip-aes-zipcrypto.html" class="block p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-brand-500 transition">
+          <h4 class="font-semibold text-white mb-2">Hướng dẫn khôi phục mật khẩu ZIP AES và ZipCrypto</h4>
+          <p class="text-gray-400 text-sm">ZIP có 2 loại mã hóa: AES (mạnh) và ZipCrypto (yếu)...</p>
+        </a>
+        <a href="so-sanh-rar3-vs-rar5-khoi-phuc-mat-khau.html" class="block p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-brand-500 transition">
+          <h4 class="font-semibold text-white mb-2">So sánh RAR3 vs RAR5: Khác biệt và cách khôi phục mật khẩu</h4>
+          <p class="text-gray-400 text-sm">RAR3 và RAR5 sử dụng thuật toán mã hóa khác nhau...</p>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gray-500 text-sm">© 2026 KhoiPhucTool. Blog chia sẻ kiến thức khôi phục mật khẩu hợp pháp.</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

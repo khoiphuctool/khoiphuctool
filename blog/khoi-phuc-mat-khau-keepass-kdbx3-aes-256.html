@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khôi phục mật khẩu KeePass KDBX3 với AES-256 + SHA-256 - KhoiPhucTool</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R50KDN2TCB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R50KDN2TCB');
+</script>
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="KeePass KDBX3 sử dụng AES-256 và SHA-256 để bảo mật. Hướng dẫn cách khôi phục khi quên master password với KhoiPhucTool.">
+<meta name="keywords" content="khôi phục mật khẩu keepass, crack password keepass, kdbx3 password recovery, unlock keepass database, keepass master password">
+<meta name="author" content="khoiphuctool">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://khoiphuctool.site/blog/khoi-phuc-mat-khau-keepass-kdbx3-aes-256.html">
+
+<!-- Favicon -->
+<link rel="icon" href="https://khoiphuctool.site/LOGO.png" type="image/png">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Khôi phục mật khẩu KeePass KDBX3 với AES-256 + SHA-256">
+<meta property="og:description" content="KeePass KDBX3 sử dụng AES-256 và SHA-256 để bảo mật. Hướng dẫn cách khôi phục khi quên master password.">
+<meta property="og:image" content="https://khoiphuctool.site/LOGO.png">
+<meta property="og:url" content="https://khoiphuctool.site/blog/khoi-phuc-mat-khau-keepass-kdbx3-aes-256.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:section" content="KeePass">
+
+<!-- JSON-LD Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Khôi phục mật khẩu KeePass KDBX3 với AES-256 + SHA-256",
+  "description": "KeePass KDBX3 sử dụng AES-256 và SHA-256 để bảo mật. Hướng dẫn cách khôi phục khi quên master password.",
+  "author": {
+    "@type": "Organization",
+    "name": "KhoiPhucTool"
+  },
+  "datePublished": "2026-12-10",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://khoiphuctool.site/blog/khoi-phuc-mat-khau-keepass-kdbx3-aes-256.html"
+  }
+}
+</script>
+
+<!-- Tailwind CSS & Lucide Icons -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50: '#f0f7ff',
+            100: '#e0effe',
+            500: '#3b82f6',
+            600: '#2563eb',
+            700: '#1d4ed8',
+            900: '#0f172a',
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+  }
+  .prose h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  .prose h3 {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose p {
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+    line-height: 1.75;
+  }
+  .prose ul {
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose code {
+    background: #1e293b;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: #93c5fd;
+  }
+  .prose strong {
+    color: #fff;
+  }
+</style>
+</head>
+<body class="text-gray-100">
+  <!-- Navigation -->
+  <nav class="bg-slate-900/80 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="../index.html" class="flex items-center space-x-3">
+          <img src="../LOGO.png" alt="KhoiPhucTool Logo" class="h-10 w-10 rounded-lg">
+          <span class="text-xl font-bold text-white">KhoiPhucTool</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="../index.html" class="text-gray-300 hover:text-white transition">Trang chủ</a>
+          <a href="../blog.html" class="text-brand-500 font-semibold">Blog</a>
+          <a href="../huong-dan-khoiphuctool.html" class="text-gray-300 hover:text-white transition">Hướng dẫn</a>
+          <a href="../dieu-khoan.html" class="text-gray-300 hover:text-white transition">Điều khoản</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Article Header -->
+  <div class="bg-gradient-to-r from-pink-600 to-pink-700 py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center space-x-2 mb-4">
+        <a href="../blog.html" class="text-pink-200 hover:text-white transition text-sm">Blog</a>
+        <span class="text-pink-200">/</span>
+        <span class="text-pink-100 text-sm">KeePass</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Khôi phục mật khẩu KeePass KDBX3 với AES-256 + SHA-256</h1>
+      <div class="flex items-center space-x-4 text-pink-100 text-sm">
+        <span><i data-lucide="calendar" class="w-4 h-4 inline mr-1"></i> 10/12/2026</span>
+        <span><i data-lucide="clock" class="w-4 h-4 inline mr-1"></i> 5 phút đọc</span>
+        <span><i data-lucide="eye" class="w-4 h-4 inline mr-1"></i> 780 lượt xem</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Content -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="prose max-w-none">
+      <p class="text-xl text-gray-300 mb-8">KeePass là password manager phổ biến với định dạng KDBX3 sử dụng AES-256 và SHA-256. Nếu bạn quên master password, bài viết này hướng dẫn cách khôi phục với KhoiPhucTool.</p>
+
+      <h2>1. KeePass và KDBX3 là gì?</h2>
+      <p>KeePass là password manager open-source lưu trữ tất cả mật khẩu trong một database file được mã hóa. KDBX3 là định dạng file của KeePass 2.x.</p>
+      <ul>
+        <li><strong>Master password:</strong> Mật khẩu duy nhất để mở database</li>
+        <li><strong>Key file:</strong> File khóa bổ sung (tùy chọn)</li>
+        <li><strong>Database:</strong> Chứa tất cả mật khẩu được mã hóa</li>
+      </ul>
+
+      <h2>2. Thuật toán mã hóa KDBX3</h2>
+      <p>KDBX3 sử dụng:</p>
+      <ul>
+        <li><strong>Encryption:</strong> AES-256 (CBC mode)</li>
+        <li><strong>Key derivation:</strong> SHA-256 với nhiều iteration</li>
+        <li><strong>Hashcat mode:</strong> 13400</li>
+        <li><strong>Độ khó:</strong> Cao - cần GPU mạnh</li>
+      </ul>
+
+      <h2>3. Key derivation process</h2>
+      <p>Khi bạn nhập master password, KeePass:</p>
+      <ol>
+        <li>Hash password với SHA-256</li>
+        <li>Combine với key file (nếu có)</li>
+        <li>Run PBKDF2 với SHA-256 (nhiều iteration)</li>
+        <li>Derive encryption key</li>
+        <li>Decrypt database</li>
+      </ol>
+      <p>Số iteration thường là 6000-100000, làm việc crack trở nên khó khăn.</p>
+
+      <h2>4. Khôi phục với KhoiPhucTool</h2>
+      <p>KhoiPhucTool hỗ trợ KDBX3 với Hashcat mode 13400:</p>
+      <ol>
+        <li>Chọn file .kdbx cần khôi phục</li>
+        <li>KhoiPhucTool tự động phát hiện KDBX3</li>
+        <li>Chọn phương pháp attack</li>
+        <li>Khuyến nghị: GPU acceleration (nếu có)</li>
+        <li>Chờ kết quả</li>
+      </ol>
+
+      <h2>5. Các phương pháp attack hiệu quả</h2>
+
+      <h3>Dictionary Attack</h3>
+      <ul>
+        <li><strong>Ưu điểm:</strong> Nhanh nếu password trong dictionary</li>
+        <li><strong>Nhược điểm:</strong> Không hiệu quả với password phức tạp</li>
+        <li><strong>Thời gian:</strong> Vài giây đến vài phút</li>
+      </ul>
+      <p>Tạo custom dictionary với:</p>
+      <ul>
+        <li>Từ điển tiếng Việt/Anh phổ biến</li>
+        <li>Tên, ngày sinh, SĐT của bạn</li>
+        <li>Các biến thể (uppercase, leetspeak)</li>
+      </ul>
+
+      <h3>Mask Attack</h3>
+      <ul>
+        <li><strong>Ưu điểm:</strong> Hiệu quả nếu biết cấu trúc</li>
+        <li><strong>Nhược điểm:</strong> Cần biết một phần password</li>
+        <li><strong>Thời gian:</strong> Vài phút đến vài giờ</li>
+      </ul>
+      <p>Ví dụ mask:</p>
+      <ul>
+        <li>Nếu nhớ password có dạng "admin" + 4 số: <code>admin?d?d?d?d</code></li>
+        <li>Nếu nhớ có 12 ký tự, kết thúc "!@#": <code>?a?a?a?a?a?a?a?a?a?a!@#</code></li>
+      </ul>
+
+      <h3>Brute Force</h3>
+      <ul>
+        <li><strong>Ưu điểm:</strong> Chắc chắn tìm được (nếu đủ thời gian)</li>
+        <li><strong>Nhược điểm:</strong> Rất chậm với mật khẩu dài</li>
+        <li><strong>Thời gian:</strong> Vài ngày đến vài năm</li>
+      </ul>
+      <p>Chỉ dùng brute force khi:</p>
+      <ul>
+        <li>Password ngắn (dưới 8 ký tự)</li>
+        <li>Có GPU rất mạnh (RTX 3080+)</li>
+        <li>Không có thông tin nào về password</li>
+      </ul>
+
+      <h2>6. GPU Acceleration cho KDBX3</h2>
+      <p>KDBX3 với AES-256 + SHA-256 rất phù hợp cho GPU acceleration:</p>
+      <table class="w-full border-collapse border border-slate-700 my-6">
+        <thead>
+          <tr class="bg-slate-800">
+            <th class="border border-slate-700 p-3 text-left text-white">GPU</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Tốc độ (H/s)</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Password 6 ký tự</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Password 8 ký tự</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">CPU (8 core)</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~200</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~2 giờ</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~200 ngày</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">GTX 1660</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~5,000</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~5 phút</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~8 ngày</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">RTX 3060</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~15,000</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~2 phút</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~3 ngày</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">RTX 3080</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~40,000</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~30 giây</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~1 ngày</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>7. Key file và challenge-response</h2>
+      <p>Nếu database KeePass của bạn sử dụng key file:</p>
+      <ul>
+        <li>Key file là file bổ sung để tăng bảo mật</li>
+        <li>Crack trở nên khó khăn hơn nhiều</li>
+        <li>KhoiPhucTool hiện không hỗ trợ key file</li>
+        <li>Chỉ hỗ trợ crack bằng master password</li>
+  </ul>
+
+      <h2>8. Tips khôi phục KeePass</h2>
+      <ul>
+        <li><strong>Backup:</strong> Luôn backup database KeePass</li>
+        <li><strong>Password hint:</strong> Sử dụng password hint nếu KeePass hỗ trợ</li>
+        <li><strong>Dictionary tùy chỉnh:</strong> Thêm tất cả password bạn từng dùng</li>
+        <li><strong>GPU:</strong> Sử dụng GPU acceleration nếu có</li>
+        <li><strong>Multi-GPU:</strong> Nhiều GPU tăng tốc đáng kể</li>
+      </ul>
+
+      <h2>9. Lưu ý pháp lý</h2>
+      <p class="bg-yellow-500/10 border border-yellow-500/30 p-4 rounded-lg text-yellow-200">
+        ⚠️ KhoiPhucTool chỉ hỗ trợ khôi phục mật khẩu KeePass thuộc quyền sở hữu của bạn. Không sử dụng để truy cập trái phép database của người khác.
+      </p>
+
+      <h2>10. KDBX4 (KeePass 2.40+)</h2>
+      <p>KDBX4 sử dụng Argon2 (KDBX4.1) hoặc ChaCha20 (KDBX4.0) thay vì AES-256:</p>
+      <ul>
+        <li><strong>Argon2:</strong> Memory-hard, rất khó crack</li>
+        <li><strong>ChaCha20:</strong> Tương tự AES-256 nhưng nhanh hơn</li>
+        <li><strong>KhoiPhucTool:</strong> Hiện tại hỗ trợ KDBX3, KDBX4 đang phát triển</li>
+      </ul>
+
+      <h2>Kết luận</h2>
+      <p>Khôi phục mật khẩu KeePass KDBX3 là khả thi nhưng cần GPU mạnh và thời gian. Dictionary và Mask attack là phương pháp hiệu quả nhất. Nếu bạn có GPU mạnh, đừng ngần ngại sử dụng GPU acceleration.</p>
+      <p>Nhớ backup KeePass database thường xuyên để tránh tình huống quên master password!</p>
+    </div>
+
+    <!-- Related Posts -->
+    <div class="mt-12 pt-8 border-t border-slate-700">
+      <h3 class="text-xl font-bold text-white mb-6">Bài viết liên quan</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="5-loi-sai-khi-dat-mat-khau-file-office.html" class="block p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-brand-500 transition">
+          <h4 class="font-semibold text-white mb-2">5 lỗi sai khi đặt mật khẩu file Office và cách khắc phục</h4>
+          <p class="text-gray-400 text-sm">Nhiều người đặt mật khẩu file Excel, Word theo cách dễ bị crack...</p>
+        </a>
+        <a href="gpu-acceleration-hashcat-khoi-phuc-mat-khau.html" class="block p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-brand-500 transition">
+          <h4 class="font-semibold text-white mb-2">GPU Acceleration với Hashcat: Tăng tốc khôi phục mật khẩu lên 100x</h4>
+          <p class="text-gray-400 text-sm">Tìm hiểu cách tích hợp Hashcat GPU acceleration...</p>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gray-500 text-sm">© 2026 KhoiPhucTool. Blog chia sẻ kiến thức khôi phục mật khẩu hợp pháp.</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

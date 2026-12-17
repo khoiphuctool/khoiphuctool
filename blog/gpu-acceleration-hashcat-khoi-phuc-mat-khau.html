@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU Acceleration với Hashcat: Tăng tốc khôi phục mật khẩu lên 100x - KhoiPhucTool</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R50KDN2TCB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R50KDN2TCB');
+</script>
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="Tìm hiểu cách tích hợp Hashcat GPU acceleration vào KhoiPhucTool để tăng tốc độ khôi phục mật khẩu lên 50-100x so với CPU. Hướng dẫn cài đặt và sử dụng.">
+<meta name="keywords" content="hashcat gpu acceleration, gpu password recovery, hashcat tutorial, tăng tốc crack password, gpu brute force">
+<meta name="author" content="khoiphuctool">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://khoiphuctool.site/blog/gpu-acceleration-hashcat-khoi-phuc-mat-khau.html">
+
+<!-- Favicon -->
+<link rel="icon" href="https://khoiphuctool.site/LOGO.png" type="image/png">
+
+<!-- Open Graph -->
+<meta property="og:title" content="GPU Acceleration với Hashcat: Tăng tốc khôi phục mật khẩu lên 100x">
+<meta property="og:description" content="Tìm hiểu cách tích hợp Hashcat GPU acceleration để tăng tốc độ khôi phục mật khẩu lên 50-100x so với CPU.">
+<meta property="og:image" content="https://khoiphuctool.site/LOGO.png">
+<meta property="og:url" content="https://khoiphuctool.site/blog/gpu-acceleration-hashcat-khoi-phuc-mat-khau.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:section" content="GPU">
+
+<!-- JSON-LD Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GPU Acceleration với Hashcat: Tăng tốc khôi phục mật khẩu lên 100x",
+  "description": "Tìm hiểu cách tích hợp Hashcat GPU acceleration để tăng tốc độ khôi phục mật khẩu lên 50-100x so với CPU.",
+  "author": {
+    "@type": "Organization",
+    "name": "KhoiPhucTool"
+  },
+  "datePublished": "2026-12-13",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://khoiphuctool.site/blog/gpu-acceleration-hashcat-khoi-phuc-mat-khau.html"
+  }
+}
+</script>
+
+<!-- Tailwind CSS & Lucide Icons -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50: '#f0f7ff',
+            100: '#e0effe',
+            500: '#3b82f6',
+            600: '#2563eb',
+            700: '#1d4ed8',
+            900: '#0f172a',
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+  }
+  .prose h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  .prose h3 {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose p {
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+    line-height: 1.75;
+  }
+  .prose ul {
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose code {
+    background: #1e293b;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: #93c5fd;
+  }
+  .prose strong {
+    color: #fff;
+  }
+</style>
+</head>
+<body class="text-gray-100">
+  <!-- Navigation -->
+  <nav class="bg-slate-900/80 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="../index.html" class="flex items-center space-x-3">
+          <img src="../LOGO.png" alt="KhoiPhucTool Logo" class="h-10 w-10 rounded-lg">
+          <span class="text-xl font-bold text-white">KhoiPhucTool</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="../index.html" class="text-gray-300 hover:text-white transition">Trang chủ</a>
+          <a href="../blog.html" class="text-brand-500 font-semibold">Blog</a>
+          <a href="../huong-dan-khoiphuctool.html" class="text-gray-300 hover:text-white transition">Hướng dẫn</a>
+          <a href="../dieu-khoan.html" class="text-gray-300 hover:text-white transition">Điều khoản</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Article Header -->
+  <div class="bg-gradient-to-r from-purple-600 to-purple-700 py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center space-x-2 mb-4">
+        <a href="../blog.html" class="text-purple-200 hover:text-white transition text-sm">Blog</a>
+        <span class="text-purple-200">/</span>
+        <span class="text-purple-100 text-sm">GPU</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">GPU Acceleration với Hashcat: Tăng tốc khôi phục mật khẩu lên 100x</h1>
+      <div class="flex items-center space-x-4 text-purple-100 text-sm">
+        <span><i data-lucide="calendar" class="w-4 h-4 inline mr-1"></i> 13/12/2026</span>
+        <span><i data-lucide="clock" class="w-4 h-4 inline mr-1"></i> 7 phút đọc</span>
+        <span><i data-lucide="eye" class="w-4 h-4 inline mr-1"></i> 1.5K lượt xem</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Content -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="prose max-w-none">
+      <p class="text-xl text-gray-300 mb-8">Khôi phục mật khẩu bằng CPU có thể mất hàng ngày. Với GPU acceleration qua Hashcat, bạn có thể giảm thời gian xuống còn vài phút. Bài viết này hướng dẫn tích hợp và sử dụng GPU acceleration trong KhoiPhucTool.</p>
+
+      <h2>1. Tại sao GPU nhanh hơn CPU?</h2>
+      <p>GPU (Graphics Processing Unit) được thiết kế để xử lý song song hàng nghìn luồng cùng lúc, trong khi CPU chỉ xử lý vài chục luồng. Điều này làm GPU cực kỳ hiệu quả cho các tác vụ tính toán song song như:</p>
+      <ul>
+        <li>Hash computation</li>
+        <li>Brute force attack</li>
+        <li>Dictionary attack với large wordlist</li>
+      </ul>
+      <p>Ví dụ: Một CPU 8 core có thể xử lý ~10,000 hashes/giây, trong khi RTX 3060 có thể xử lý ~500,000 hashes/giây cho một số thuật toán.</p>
+
+      <h2>2. Hashcat là gì?</h2>
+      <p>Hashcat là công cụ khôi phục mật khẩu mạnh nhất thế giới, hỗ trợ:</p>
+      <ul>
+        <li>Hơn 300 loại hash algorithm</li>
+        <li>Multi-platform (Windows, Linux, macOS)</li>
+        <li>GPU acceleration (NVIDIA, AMD, Intel)</li>
+        <li>Multi-GPU support</li>
+        <li>Various attack modes (dictionary, mask, combinator, hybrid)</li>
+      </ul>
+
+      <h2>3. Cài đặt Hashcat cho KhoiPhucTool</h2>
+      <p>KhoiPhucTool tích hợp sẵn Hashcat, bạn chỉ cần:</p>
+      <ol>
+        <li>Tải Hashcat từ <a href="https://hashcat.net/hashcat/" class="text-brand-400 hover:underline">hashcat.net</a></li>
+        <li>Giải nén thư mục <code>hashcat-8.1.0</code></li>
+        <li>Đặt thư mục Hashcat cạnh file <code>khoiphuctool.exe</code></li>
+      </ol>
+      <p>Cấu trúc thư mục:</p>
+      <pre><code>dist/
+  khoiphuctool.exe
+  hashcat-8.1.0/
+    hashcat.exe
+    ...</code></pre>
+
+      <h2>4. Cấu trúc thư mục Hashcat</h2>
+      <p>KhoiPhucTool sử dụng Hashcat 8.1.0 với cấu trúc:</p>
+      <pre><code>hashcat-8.1.0/
+├── hashcat.exe          # Main executable
+├── hashcat.bin          # Binary for Linux
+├── OpenCL/              # GPU kernels
+├── rules/               # Attack rules
+└── ...</code></pre>
+
+      <h2>5. Sử dụng GPU Acceleration trong KhoiPhucTool</h2>
+      <p>KhoiPhucTool tự động phát hiện và sử dụng GPU khi có sẵn:</p>
+      <ol>
+        <li>Chọn file cần khôi phục</li>
+        <li>Chọn engine: <strong>GPU</strong> hoặc <strong>Auto</strong></li>
+        <li>Chọn phương pháp tấn công</li>
+        <li>Nhấn "Bắt đầu"</li>
+      </ol>
+      <p>KhoiPhucTool sẽ:</p>
+      <ul>
+        <li>Phát hiện GPU có sẵn</li>
+        <li>Chọn Hashcat mode phù hợp</li>
+        <li>Tối ưu parameters cho GPU</li>
+        <li>Hiển thị progress real-time</li>
+      </ul>
+
+      <h2>6. So sánh CPU vs GPU</h2>
+      <table class="w-full border-collapse border border-slate-700 my-6">
+        <thead>
+          <tr class="bg-slate-800">
+            <th class="border border-slate-700 p-3 text-left text-white">Yếu tố</th>
+            <th class="border border-slate-700 p-3 text-left text-white">CPU</th>
+            <th class="border border-slate-700 p-3 text-left text-white">GPU (RTX 3060)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">Excel SHA-512</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~1,000 H/s</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~50,000 H/s</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">RAR5</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~500 H/s</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~25,000 H/s</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">ZIP AES</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~800 H/s</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~40,000 H/s</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">PDF</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~300 H/s</td>
+            <td class="border border-slate-700 p-3 text-gray-300">~15,000 H/s</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><em>H/s = hashes per second (số hash tính toán mỗi giây)</em></p>
+
+      <h2>7. GPU được khuyến nghị</h2>
+      <ul>
+        <li><strong>Entry level:</strong> GTX 1650, GTX 1660</li>
+        <li><strong>Mid range:</strong> RTX 3060, RTX 4060</li>
+        <li><strong>High end:</strong> RTX 3080, RTX 4080, RTX 4090</li>
+        <li><strong>AMD:</strong> RX 6600, RX 7600 trở lên</li>
+      </ul>
+
+      <h2>8. Multi-GPU Support</h2>
+      <p>KhoiPhucTool hỗ trợ multi-GPU để tăng tốc thêm:</p>
+      <ul>
+        <li>2x GPU = ~2x tốc độ</li>
+        <li>4x GPU = ~4x tốc độ</li>
+        <li>Hashcat tự động load balance giữa các GPU</li>
+      </ul>
+
+      <h2>9. Tips tối ưu GPU</h2>
+      <ul>
+        <li><strong>Cooling:</strong> GPU sẽ chạy 100% load, đảm bảo cooling tốt</li>
+        <li><strong>Power:</strong> GPU tiêu thụ nhiều điện, đảm bảo PSU đủ công suất</li>
+        <li><strong>Memory:</strong> GPU với VRAM lớn xử lý wordlist lớn tốt hơn</li>
+        <li><strong>Drivers:</strong> Cài driver mới nhất cho NVIDIA/AMD</li>
+      </ul>
+
+      <h2>10. Troubleshooting</h2>
+      <p><strong>GPU không được phát hiện?</strong></p>
+      <ul>
+        <li>Kiểm tra driver GPU đã cài</li>
+        <li>Đảm bảo Hashcat folder đúng vị trí</li>
+        <li>Chạy KhoiPhucTool với quyền admin</li>
+      </ul>
+      <p><strong>Hashcat crash?</strong></p>
+      <ul>
+        <li>Kiểm tra GPU temperature</li>
+        <li>Giảm số worker trong KhoiPhucTool</li>
+        <li>Cập nhật Hashcat phiên bản mới</li>
+  </ul>
+
+      <h2>Kết luận</h2>
+      <p>GPU acceleration với Hashcat là cách hiệu quả nhất để tăng tốc khôi phục mật khẩu. Với KhoiPhucTool, việc tích hợp trở nên đơn giản - chỉ cần đặt Hashcat folder cạnh exe và chọn engine GPU.</p>
+      <p>Nếu bạn có GPU mạnh, đừng ngần ngại sử dụng GPU acceleration. Nó có thể tiết kiệm hàng ngày, hàng tuần thời gian!</p>
+    </div>
+
+    <!-- Related Posts -->
+    <div class="mt-12 pt-8 border-t border-slate-700">
+      <h3 class="text-xl font-bold text-white mb-6">Bài viết liên quan</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="cach-khoi-phuc-mat-khau-excel-bi-quen.html" class="block p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-brand-500 transition">
+          <h4 class="font-semibold text-white mb-2">Cách khôi phục mật khẩu Excel bị quên hiệu quả nhất 2026</h4>
+          <p class="text-gray-400 text-sm">Hướng dẫn chi tiết 5 phương pháp khôi phục mật khẩu Excel...</p>
+        </a>
+        <a href="so-sanh-rar3-vs-rar5-khoi-phuc-mat-khau.html" class="block p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-brand-500 transition">
+          <h4 class="font-semibold text-white mb-2">So sánh RAR3 vs RAR5: Khác biệt và cách khôi phục mật khẩu</h4>
+          <p class="text-gray-400 text-sm">RAR3 và RAR5 sử dụng thuật toán mã hóa khác nhau...</p>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gray-500 text-sm">© 2026 KhoiPhucTool. Blog chia sẻ kiến thức khôi phục mật khẩu hợp pháp.</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
