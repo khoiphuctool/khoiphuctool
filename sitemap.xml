@@ -3,7 +3,7 @@
   <!-- Trang chủ -->
   <url>
     <loc>https://khoiphuctool.site/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,7 +11,7 @@
   <!-- Các trang hướng dẫn -->
   <url>
     <loc>https://khoiphuctool.site/huong-dan-khoiphuctool.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -58,5 +58,69 @@
     <lastmod>2026-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+
+  <!-- Blog -->
+  <url>
+    <loc>https://khoiphuctool.site/blog.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog posts -->
+  <url>
+    <loc>https://khoiphuctool.site/blog/cach-khoi-phuc-mat-khau-excel-bi-quen.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khoiphuctool.site/blog/so-sanh-rar3-vs-rar5-khoi-phuc-mat-khau.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khoiphuctool.site/blog/gpu-acceleration-hashcat-khoi-phuc-mat-khau.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khoiphuctool.site/blog/5-loi-sai-khi-dat-mat-khau-file-office.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khoiphuctool.site/blog/khoi-phuc-mat-khau-pdf-standard-security-handler.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khoiphuctool.site/blog/khoi-phuc-mat-khau-keepass-kdbx3-aes-256.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khoiphuctool.site/blog/huong-dan-khoi-phuc-mat-khau-zip-aes-zipcrypto.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khoiphuctool.site/blog/khoi-phuc-mat-khau-7z-aes-256-sha-256.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khoiphuctool.site/blog/10-tips-bao-mat-file-khong-bi-crack.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
