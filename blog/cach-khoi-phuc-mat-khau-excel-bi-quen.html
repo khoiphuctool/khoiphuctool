@@ -311,9 +311,9 @@
     <!-- Share Buttons -->
     <div class="flex items-center space-x-4 mt-8 pt-8 border-t border-slate-700">
       <span class="text-gray-400 text-sm">Chia sẻ:</span>
-      <button onclick="shareFacebook()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm">Facebook</button>
-      <button onclick="shareTwitter()" class="px-4 py-2 bg-sky-500 text-white rounded-lg hover:bg-sky-600 transition text-sm">Twitter</button>
-      <button onclick="shareZalo()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-sm">Zalo</button>
+      <button onclick="copyLink()" class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition text-sm flex items-center gap-2">
+        <i data-lucide="copy" class="w-4 h-4"></i> Copy Link
+      </button>
     </div>
 
     <!-- Related Posts -->
@@ -342,21 +342,20 @@
   <script>
     lucide.createIcons();
 
-    function shareFacebook() {
-      var url = encodeURIComponent(window.location.href);
-      var title = encodeURIComponent(document.title);
-      window.open('https://www.facebook.com/sharer/sharer.php?u=' + url + '&t=' + title, '_blank', 'width=600,height=400');
-    }
-
-    function shareTwitter() {
-      var url = encodeURIComponent(window.location.href);
-      var title = encodeURIComponent(document.title);
-      window.open('https://twitter.com/intent/tweet?url=' + url + '&text=' + title, '_blank', 'width=600,height=400');
-    }
-
-    function shareZalo() {
-      var url = encodeURIComponent(window.location.href);
-      window.open('https://zalo.me/share?url=' + url, '_blank', 'width=600,height=400');
+    function copyLink() {
+      var url = window.location.href;
+      navigator.clipboard.writeText(url).then(function() {
+        alert('Đã copy link bài viết!');
+      }).catch(function() {
+        // Fallback cho các trình duyệt cũ
+        var textArea = document.createElement('textarea');
+        textArea.value = url;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('Đã copy link bài viết!');
+      });
     }
   </script>
 </body>
