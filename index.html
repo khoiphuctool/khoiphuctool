@@ -410,6 +410,27 @@
     table { width: 100% !important; table-layout: fixed; }
     td, th { word-wrap: break-word; }
     * { max-width: 100%; box-sizing: border-box; }
+    /* Hide less important columns on mobile for speed comparison table */
+    #engine-moi table th:nth-child(4),
+    #engine-moi table th:nth-child(5),
+    #engine-moi table td:nth-child(4),
+    #engine-moi table td:nth-child(5) {
+      display: none;
+    }
+    #engine-moi table {
+      font-size: 0.7rem;
+    }
+    #engine-moi table th,
+    #engine-moi table td {
+      padding: 0.5rem 0.25rem !important;
+    }
+  }
+  @media (min-width: 481px) and (max-width: 767px) {
+    /* Hide RTX 4090 column on tablet */
+    #engine-moi table th:nth-child(6),
+    #engine-moi table td:nth-child(6) {
+      display: none;
+    }
   }
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: #090d16; }
@@ -428,7 +449,7 @@
   <div class="glow-bg w-[600px] h-[600px] bg-emerald-600 bottom-10 left-10"></div>
 
   <!-- Announcement Ticker -->
-  <div id="ticker-wrap" class="bg-slate-900/90 border-b border-slate-800 text-amber-400 text-sm py-2 px-4 sm:px-6 lg:px-8 flex items-center justify-between backdrop-blur-md sticky top-0 z-50" style="width: 100vw; margin-left: calc(50% - 50vw);">
+  <div id="ticker-wrap" class="bg-slate-900/90 border-b border-slate-800 text-amber-400 text-sm py-2 px-4 sm:px-6 lg:px-8 flex items-center justify-between backdrop-blur-md sticky top-0 z-50" style="width: 100%; max-width: 100vw; margin-left: 0;">
     <style>
       @keyframes ticker-scroll {
         0%   { transform: translate(0, -50%); }
