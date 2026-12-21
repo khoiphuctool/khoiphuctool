@@ -1090,8 +1090,13 @@
           <tbody class="divide-y divide-slate-800/60">
             <tr>
               <td class="p-4 font-medium">Độ dài mật khẩu khôi phục</td>
-              <td class="p-4 text-center">Tối đa 4 ký tự</td>
-              <td class="p-4 text-center font-bold text-amber-400">Không giới hạn theo gói PRO</td>
+              <td class="p-4 text-center">Không giới hạn</td>
+              <td class="p-4 text-center font-bold text-amber-400">Theo gói pro</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-medium">Hiển thị mật khẩu</td>
+              <td class="p-4 text-center">< 5 ký tự: Hiện đầy đủ<br>≥ 5 ký tự: Bị che, cần thanh toán</td>
+              <td class="p-4 text-center font-bold text-amber-400">Hiện đầy đủ ngay lập tức</td>
             </tr>
             <tr>
               <td class="p-4 font-medium">Số luồng xử lý CPU (Threads)</td>
@@ -1136,10 +1141,12 @@
           <div>
             <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold mb-4">GÓI MIỄN PHÍ</span>
             <h3 class="text-2xl font-bold text-white mb-2">Tài Khoản FREE</h3>
-            <p class="text-xs text-slate-400 mb-6">Dành cho nhu cầu dùng thử và mật khẩu ngắn (&lt;= 4 ký tự).</p>
+            <p class="text-xs text-slate-400 mb-6">Dùng thử miễn phí, mật khẩu &lt; 5 ký tự hiện đầy đủ, ≥ 5 ký tự bị che (cần thanh toán để mở khóa).</p>
             <div class="text-3xl font-extrabold text-white mb-6">0 VNĐ</div>
             <ul class="space-y-3 text-sm text-slate-300 mb-6">
-              <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> Khôi phục mật khẩu tối đa 4 ký tự</li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> Khôi phục mật khẩu không giới hạn độ dài</li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> &lt; 5 ký tự: Hiện mật khẩu đầy đủ</li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> ≥ 5 ký tự: Bị che, thanh toán để mở khóa</li>
               <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> Chế độ X1 luồng CPU</li>
               <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> Sử dụng vĩnh viễn không mất phí</li>
             </ul>
@@ -2564,6 +2571,7 @@
             app: 'WEB',
             event: 'register',
             account: 'FREE_REQUEST',
+            accountType: 'FREE',
             machine: 'WEB',
             file: "'" + name,
             password: hash,
