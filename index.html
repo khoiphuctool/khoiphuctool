@@ -73,6 +73,10 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
 <script>
   tailwind.config = {
     theme: {
@@ -1536,9 +1540,28 @@
       }).join('');
     }
 
+    // Firebase Config - CẤU HÌNH NÀY CẦN ĐƯỢC THAY THẾ BẰNG CONFIG THẬT CỦA BẠN
+    var firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID"
+    };
+
+    // Initialize Firebase
+    var db = null;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+    } catch (e) {
+      console.error('Firebase init error:', e);
+    }
+
     var _uk = ['Kx9mPz','7rNqLb','Bv3Wts','Hn5Yqr','Qd8Fcp'];
     var _up = [[42,48,107,93,51,50,6,78,117,20,105,17,41,74,119,23,28,23,47,14,91,95,52,9,17,43,12,7,50,72,123,14],[84,65,12,8,22,53,113,25,45,67,36,14,109,42,28,11,0,80,102,4,3,38,36,11,84,52,62,39,29,12,97,3],[33,68,105,46,23,43,42,64,87,15,38,31,27,46,121,15,23,30,58,64,124,3,38,11,13,49,121,25,22,59,8,3],[28,58,99,44,18,53,56,8,123,107,55,42,44,4,116,47,43,65,18,30,80,48,72,66,43,58,12,105,18,42,47,87],[51,87,110,118,44,29,31,30,92,47,57,30,48,51,105,127,44,52,28,87,117,44,0,69,30,48,121,60]];
-    var SHEET_CSV = _decodeSheetUrl(_up, _uk);
+    var SHEET_CSV = _decodeSheetUrl(_up, _uk); // Fallback to Sheets if Firebase not configured
 
     var _wk = ['Lp2Rxm','Mj6Tzn','Ck4Vwb','Fg1Ubr','Nh7Ysp'];
     var _wp = [[45,56,96,98,27,37,1,70,126,43,65,23,21,67,120,34,27,37,29,5,104,96,65,27,22,66,74,62,52,10,113,77],[20,88,15,32,54,92,124,2,111,103,48,24,46,19,15,46,54,94,11,38,108,58,22,4,20,4,82,27,35,9,112,87],[17,91,102,44,37,53,39,59,109,44,33,27,22,5,68,0,21,15,6,31,103,101,33,38,12,61,109,100,46,21,126,86],[17,51,99,97,45,58,20,81,101,56,14,10,21,35,89,60,55,25,28,31,96,57,52,61,34,86,65,30,56,21,123,90],[24,62,109,107,36,39,58,92,98,28,41,25,28,63,97,23,36,39,126,16,102,55,16,6,20,48,95,53,42,7,115,85]];
@@ -1562,10 +1585,92 @@
       }
     };
 
+    // Check if Firebase is properly configured
+    var useFirebase = db && firebaseConfig.apiKey !== 'YOUR_API_KEY';
+
+    // Firebase fetch functions
+    function hydrateFirebaseData() {
+      if (!db) {
+        console.error('Firebase not initialized, falling back to Sheets');
+        return hydrateSheetData();
+      }
+
+      console.log('Fetching data from Firebase...');
+      
+      // Fetch config (versions, links)
+      db.ref('config').once('value').then(function(snapshot) {
+        var config = snapshot.val();
+        if (config) {
+          if (config.versions) {
+            Object.assign(SYS_CFG.versions, config.versions);
+          }
+          if (config.links) {
+            Object.assign(SYS_CFG.links, config.links);
+          }
+          console.log('Firebase config loaded:', config);
+        }
+      }).catch(function(e) {
+        console.error('Firebase config fetch error:', e);
+      });
+
+      // Fetch packages
+      db.ref('packages').once('value').then(function(snapshot) {
+        var packages = snapshot.val();
+        if (packages) {
+          console.log('Firebase packages loaded:', Object.keys(packages));
+          // Update package UI if needed
+        }
+      }).catch(function(e) {
+        console.error('Firebase packages fetch error:', e);
+      });
+
+      // Fetch notices
+      db.ref('notices').orderByKey().limitToLast(10).once('value').then(function(snapshot) {
+        var notices = [];
+        snapshot.forEach(function(child) {
+          var notice = child.val();
+          if (notice && notice.message) {
+            notices.push(notice.message);
+          }
+        });
+        if (notices.length > 0) {
+          setupTicker(notices);
+        }
+      }).catch(function(e) {
+        console.error('Firebase notices fetch error:', e);
+      });
+
+      // Update UI with config
+      setTimeout(function() {
+        var kptVerEl = document.getElementById('ver-kpt');
+        if (kptVerEl) kptVerEl.textContent = SYS_CFG.versions.kpt;
+        
+        var btnKpt = document.getElementById('btn-kpt');
+        if (btnKpt) btnKpt.href = SYS_CFG.links.kpt_drive;
+        
+        var btnAutohash = document.getElementById('btn-autohash');
+        if (btnAutohash) btnAutohash.href = SYS_CFG.links.autohash_drive;
+        
+        var btnTrau = document.getElementById('btn-trau');
+        if (btnTrau) btnTrau.href = SYS_CFG.links.trau_drive;
+        
+        var hashcatLink = document.getElementById('btn-dl-7z');
+        if (hashcatLink) hashcatLink.href = SYS_CFG.links.hashcat_drive;
+      }, 500);
+    }
+
     function hydrateSheetData() {
+      console.log('Fetching Sheet CSV from:', SHEET_CSV);
       fetch(SHEET_CSV)
-        .then(function (response) { return response.text(); })
+        .then(function (response) {
+          if (!response.ok) {
+            console.error('Sheet fetch failed:', response.status, response.statusText);
+            throw new Error('HTTP ' + response.status);
+          }
+          return response.text();
+        })
         .then(function (csv) {
+          console.log('Sheet CSV loaded, rows:', csv.split('\n').length);
           var rows = csv.split('\n').map(function (row) {
             return row.replace(/\r/g, '').split(',').map(function (cell) {
               return cell.replace(/^"|"$/g, '').trim();
@@ -1626,7 +1731,8 @@
             setupTicker(notices);
           }
         })
-        .catch(function () {
+        .catch(function (error) {
+          console.error('Sheet fetch error:', error);
           // Giữ nguyên SYS_CFG.notice đã set từ DOMContentLoaded
         });
     }
@@ -1854,6 +1960,31 @@
     async function checkDuplicateAccountName(accountName, allowHash) {
       var name = String(accountName || '').trim();
       if (!name) return { duplicate: false, sameAccount: false };
+      
+      if (useFirebase && db) {
+        try {
+          var snapshot = await db.ref('accounts')
+            .orderByChild('name')
+            .equalTo(name)
+            .once('value');
+          
+          var accounts = snapshot.val();
+          var allowLower = String(allowHash || '').trim().toLowerCase();
+          
+          if (accounts) {
+            for (var key in accounts) {
+              var account = accounts[key];
+              var accountHash = String(account.passwordHash || '').trim().toLowerCase();
+              if (allowLower && accountHash === allowLower) return { duplicate: false, sameAccount: true };
+              return { duplicate: true, sameAccount: false };
+            }
+          }
+        } catch (e) {
+          console.error('Firebase check duplicate error:', e);
+        }
+      }
+      
+      // Fallback to Google Sheets
       try {
         var proUrl = SHEET_CSV.replace(/gid=\d+/, 'gid=300692422');
         var response = await fetch(proUrl + '&t=' + Date.now());
@@ -1992,6 +2123,67 @@
         var targetHash = String(passwordHash || '').trim().toLowerCase();
         var targetName = String(accountName || '').trim().toLowerCase();
         if (!targetHash || !targetName) return null;
+
+        if (useFirebase && db) {
+          // Use Firebase to load account data
+          console.log('Loading account data from Firebase...');
+          var snapshot = await db.ref('accounts')
+            .orderByChild('passwordHash')
+            .equalTo(targetHash)
+            .once('value');
+          
+          var accounts = snapshot.val();
+          var items = [];
+          var account = null;
+          
+          if (accounts) {
+            for (var key in accounts) {
+              var acc = accounts[key];
+              var name = String(acc.name || '').trim();
+              if (name.toLowerCase() !== targetName) continue;
+              
+              account = {
+                name: name,
+                createdAt: acc.createdAt || '',
+                lastLoginAt: acc.lastLogin || '',
+                status: String(acc.status || 'ACTIVE').trim(),
+                approvalStatus: acc.status === 'ACTIVE' ? 'OK' : 'PENDING',
+                email: String(acc.email || '').trim(),
+                packageId: acc.packageId || 'PRO',
+                userId: key,
+                lastDevice: acc.lastDevice || '',
+                lastIp: acc.lastIp || ''
+              };
+              
+              // Load history
+              var historySnapshot = await db.ref('accounts/' + key + '/history').once('value');
+              var history = historySnapshot.val();
+              if (history) {
+                for (var hKey in history) {
+                  var hItem = history[hKey];
+                  var packageLabel = getPackageTierLabelFromCode(hItem.packageId || 'PRO');
+                  if (!packageLabel || packageLabel === 'FREE') packageLabel = 'PRO';
+                  items.push({
+                    name: name || 'Khách',
+                    package: packageLabel,
+                    purchasedAt: new Date(hKey).toISOString(),
+                    expiresAt: hItem.expiresAt || null
+                  });
+                }
+              }
+              break;
+            }
+          }
+          
+          items.sort(function (a, b) {
+            var ta = new Date(b.purchasedAt).getTime();
+            var tb = new Date(a.purchasedAt).getTime();
+            return ta - tb;
+          });
+          return { history: items.slice(0, 20), account: account };
+        }
+        
+        // Fallback to Google Sheets
         var proUrl = SHEET_CSV.replace(/gid=\d+/, 'gid=300692422');
         var response = await fetch(proUrl + '&t=' + Date.now());
         if (!response.ok) return null;
@@ -2507,6 +2699,9 @@
     var _pendingAdminLinkIndex = -1;
     var _pendingAdminPopup = null;
     var _adminLinkAttempt = 0;
+    var _adminAuthTimestamp = 0;
+    var _adminRateLimitCount = 0;
+    var _adminRateLimitReset = 0;
 
     function requestAdminLinkAccess(event, linkIndex) {
       if (event) {
@@ -2514,6 +2709,25 @@
         event.stopPropagation();
       }
       if (linkIndex < 0 || linkIndex >= _AL.length) return false;
+      
+      // Check rate limiting (max 5 attempts per 5 minutes)
+      var now = Date.now();
+      if (now > _adminRateLimitReset) {
+        _adminRateLimitCount = 0;
+        _adminRateLimitReset = now + 300000; // 5 minutes
+      }
+      if (_adminRateLimitCount >= 5) {
+        alert('Quá nhiều thử nghiệm. Vui lòng thử lại sau 5 phút.');
+        return false;
+      }
+      
+      // Check if already authenticated within last 10 minutes
+      if (_adminAuthTimestamp > 0 && (now - _adminAuthTimestamp) < 600000) {
+        var url = _decLink(_AL[linkIndex].enc);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return false;
+      }
+      
       _pendingAdminLinkIndex = linkIndex;
       var modal = document.getElementById('admin-link-modal');
       var form = document.getElementById('admin-link-form');
@@ -2572,14 +2786,7 @@
 
       var linkIndex = _pendingAdminLinkIndex;
       var attempt = ++_adminLinkAttempt;
-      var adminPopup = null;
-      try {
-        adminPopup = window.open('about:blank', '_blank');
-        if (adminPopup) {
-          adminPopup.opener = null;
-          _pendingAdminPopup = adminPopup;
-        }
-      } catch (popupError) {}
+      _adminRateLimitCount++;
 
       if (verifyButton) {
         verifyButton.disabled = true;
@@ -2591,50 +2798,72 @@
       }
 
       try {
-        var proUrl = SHEET_CSV.replace(/gid=\d+/, 'gid=300692422');
-        var response = await fetch(proUrl + '&t=' + Date.now());
-        if (!response.ok) throw new Error('Không kết nối được Sheet');
-        var rows = parseAccountCsv(await response.text());
         var passwordHash = (await sha256(password)).toLowerCase();
         var authorized = false;
-        for (var i = 1; i < rows.length; i++) {
-          var row = rows[i] || [];
-          var storedPassword = String(row[4] || '').trim();
-          var approvalStatus = String(row[5] || '').trim().toUpperCase();
-          var accountName = String(row[1] || '').trim().toUpperCase();
-          if (!storedPassword || approvalStatus !== 'OK' || accountName === 'ADMIN') continue;
 
-          var storedHashes = storedPassword.match(/[0-9a-f]{64}/gi) || [];
-          if (storedHashes.length > 1) {
-            authorized = storedHashes.some(function (hash) { return hash.toLowerCase() === passwordHash; });
-          } else {
-            authorized = (await hashSheetPassword(storedPassword)).toLowerCase() === passwordHash;
+        if (useFirebase && db) {
+          // Use Firebase to verify PRO password
+          console.log('Verifying PRO password via Firebase...');
+          var snapshot = await db.ref('accounts')
+            .orderByChild('passwordHash')
+            .equalTo(passwordHash)
+            .once('value');
+          
+          var accounts = snapshot.val();
+          if (accounts) {
+            for (var key in accounts) {
+              var account = accounts[key];
+              var status = String(account.status || '').toUpperCase();
+              var type = String(account.type || '').toUpperCase();
+              if (status === 'ACTIVE' && (type === 'PRO' || type === 'ADMIN')) {
+                authorized = true;
+                break;
+              }
+            }
           }
-          if (authorized) break;
+        } else {
+          // Fallback to Google Sheets
+          console.log('Verifying PRO password via Google Sheets (fallback)...');
+          var proUrl = SHEET_CSV.replace(/gid=\d+/, 'gid=300692422');
+          var response = await fetch(proUrl + '&t=' + Date.now());
+          if (!response.ok) throw new Error('Không kết nối được Sheet');
+          var rows = parseAccountCsv(await response.text());
+          for (var i = 1; i < rows.length; i++) {
+            var row = rows[i] || [];
+            var storedPassword = String(row[4] || '').trim();
+            var approvalStatus = String(row[5] || '').trim().toUpperCase();
+            var accountName = String(row[1] || '').trim().toUpperCase();
+            if (!storedPassword || approvalStatus !== 'OK' || accountName === 'ADMIN') continue;
+
+            var storedHashes = storedPassword.match(/[0-9a-f]{64}/gi) || [];
+            if (storedHashes.length > 1) {
+              authorized = storedHashes.some(function (hash) { return hash.toLowerCase() === passwordHash; });
+            } else {
+              authorized = (await hashSheetPassword(storedPassword)).toLowerCase() === passwordHash;
+            }
+            if (authorized) break;
+          }
         }
 
         if (!authorized) {
-          if (attempt === _adminLinkAttempt && adminPopup && !adminPopup.closed) adminPopup.close();
-          if (attempt === _adminLinkAttempt) _pendingAdminPopup = null;
           if (message) {
-            message.textContent = '❌ Mật khẩu không thuộc tài khoản PRO nào đang có cột F = OK.';
+            var remaining = 5 - _adminRateLimitCount;
+            message.textContent = '❌ Mật khẩu không ĐÚNG. Còn ' + remaining + ' lần thử.';
             message.className = 'text-xs font-semibold min-h-[16px] text-rose-400';
           }
           return;
         }
 
+        // Success: set auth timestamp and reset rate limit
+        _adminAuthTimestamp = Date.now();
+        _adminRateLimitCount = 0;
+
         if (attempt !== _adminLinkAttempt || linkIndex !== _pendingAdminLinkIndex) return;
         var url = _decLink(_AL[linkIndex].enc);
-        if (adminPopup && !adminPopup.closed) {
-          _pendingAdminPopup = null;
-          adminPopup.location.replace(url);
-        } else {
-          window.location.assign(url);
-        }
+        // Direct open without popup to avoid blocker issues
+        window.open(url, '_blank', 'noopener,noreferrer');
         closeAdminLinkModal();
       } catch (error) {
-        if (attempt === _adminLinkAttempt && adminPopup && !adminPopup.closed) adminPopup.close();
-        if (attempt === _adminLinkAttempt) _pendingAdminPopup = null;
         if (message) {
           message.textContent = '❌ Không thể xác minh do lỗi kết nối. Vui lòng thử lại.';
           message.className = 'text-xs font-semibold min-h-[16px] text-rose-400';
@@ -3428,7 +3657,12 @@
       var noticeText = document.getElementById('ticker-inner');
       if (noticeText) noticeText.textContent = SYS_CFG.notice;
 
-      hydrateSheetData();
+      // Use Firebase if configured, otherwise fallback to Sheets
+      if (useFirebase) {
+        hydrateFirebaseData();
+      } else {
+        hydrateSheetData();
+      }
 
       var kptVer = document.getElementById('ver-kpt');
       var hashVer = document.getElementById('ver-autohash');
