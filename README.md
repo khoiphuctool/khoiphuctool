@@ -1,6 +1,6 @@
 # KhoiPhucTool
 
-Phiên bản hiện tại: V7.60
+Phiên bản hiện tại: V7.63
 
 KhoiPhucTool là ứng dụng Windows hỗ trợ khôi phục mật khẩu cho các tệp Office và Archive dưới dạng desktop tool, với khả năng chạy trên CPU hoặc tăng tốc bằng GPU thông qua Hashcat. Ứng dụng nhắm tới mục đích hỗ trợ kiểm thử, phục hồi dữ liệu hợp pháp và khôi phục mật khẩu đối với các tệp thuộc quyền sở hữu hoặc quản lý của người dùng.
 
@@ -8,6 +8,7 @@ KhoiPhucTool là ứng dụng Windows hỗ trợ khôi phục mật khẩu cho c
 
 - Khôi phục mật khẩu cho file Office: Excel, Word, PowerPoint
 - Hỗ trợ các định dạng archive phổ biến: RAR, ZIP, 7z
+- Hỗ trợ các định dạng ACCDB , MDB
 - Hỗ trợ tài liệu: PDF (Standard Security Handler), KeePass KDBX3
 - Hỗ trợ các phương pháp tấn công: từ điển, brute-force, pattern, incremental
 - Tích hợp GPU acceleration bằng Hashcat khi có thiết bị hỗ trợ
