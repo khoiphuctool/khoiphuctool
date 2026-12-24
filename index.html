@@ -1300,6 +1300,26 @@
     </div>
   </div>
 
+  <!-- Xác minh mật khẩu PRO trước khi mở link riêng của Admin -->
+  <div id="admin-link-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+    <div class="glass-panel bg-slate-900 border border-amber-500/30 w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeAdminLinkModal()" aria-label="Đóng" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-xl font-bold text-white mb-2">🔐 Xác minh quyền truy cập Admin</h3>
+      <p class="text-xs text-slate-400 mb-5">Nhập mật khẩu của một tài khoản PRO đang được duyệt (cột F = OK).</p>
+      <form id="admin-link-form" onsubmit="verifyAdminLinkPassword(event)" class="space-y-4">
+        <div>
+          <label for="admin-link-pass" class="text-xs font-semibold text-slate-300 block mb-1">Mật khẩu PRO</label>
+          <input id="admin-link-pass" type="password" autocomplete="current-password" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500" placeholder="Nhập mật khẩu PRO">
+        </div>
+        <div id="admin-link-msg" aria-live="polite" class="text-xs font-semibold min-h-[16px] text-slate-400"></div>
+        <button id="admin-link-verify" type="submit" class="w-full py-3 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl transition text-sm">Kiểm tra mật khẩu</button>
+      </form>
+      <button id="admin-link-open" type="button" onclick="openVerifiedAdminLink()" class="hidden w-full mt-3 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition text-sm">✅ Mở link Admin</button>
+    </div>
+  </div>
+
   <!-- TOS Overlay -->
   <div id="tos-overlay" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="glass-panel bg-slate-900 border border-slate-800 w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl">
@@ -1528,8 +1548,8 @@
     var SYS_CFG = {
       notice: "🎉 TEST LOCAL KO CÓ MẠNG",
       versions: {
-        kpt: "v7.60",
-        autohash: "v3.9",
+        kpt: "v7.63",
+        autohash: "v4.2",
         trau: "V7"
       },
       links: {
@@ -1732,7 +1752,7 @@
         panel.classList.remove('hidden');
         if (type === 'ADMIN') {
           panel.innerHTML = '<div class="rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900 to-slate-800/80 p-4 text-sm text-slate-200 shadow-lg cursor-pointer" onclick="openAccountModal()"><div class="mb-3"><strong class="text-white">👑 Admin</strong><div class="mt-1 text-slate-300">Xin chào <span class="text-white font-semibold">' + name + '</span> — Bạn đang ở chế độ quản trị.</div></div><div class="flex flex-wrap gap-2">' + _AL.map(function (link) {
-            return '<a href="' + _decLink(link.enc) + '" target="_blank" class="inline-flex items-center rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 hover:border-brand-500 hover:text-white transition">' + link.label + '</a>';
+            return '<a href="#" onclick="return requestAdminLinkAccess(event, ' + _AL.indexOf(link) + ')" class="inline-flex items-center rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 hover:border-brand-500 hover:text-white transition">' + link.label + '</a>';
           }).join('') + '</div></div>';
         } else {
           var packageSummary = type === 'PRO' ? ('Bạn đang dùng: ' + currentPackageLabel) : 'Bạn đang ở tài khoản FREE';
@@ -2483,6 +2503,138 @@
       return Array.from(raw).map(function (c, i) {
         return String.fromCharCode(c.charCodeAt(0) ^ _AK.charCodeAt(i % _AK.length));
       }).join('');
+    }
+
+    var _pendingAdminLinkIndex = -1;
+
+    function requestAdminLinkAccess(event, linkIndex) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (linkIndex < 0 || linkIndex >= _AL.length) return false;
+      _pendingAdminLinkIndex = linkIndex;
+      var modal = document.getElementById('admin-link-modal');
+      var form = document.getElementById('admin-link-form');
+      var input = document.getElementById('admin-link-pass');
+      var message = document.getElementById('admin-link-msg');
+      var openButton = document.getElementById('admin-link-open');
+      if (!modal || !form || !input) return false;
+      form.classList.remove('hidden');
+      if (openButton) openButton.classList.add('hidden');
+      input.value = '';
+      if (message) {
+        message.textContent = '';
+        message.className = 'text-xs font-semibold min-h-[16px] text-slate-400';
+      }
+      modal.classList.remove('hidden');
+      setTimeout(function () { input.focus(); }, 50);
+      return false;
+    }
+
+    function closeAdminLinkModal() {
+      var modal = document.getElementById('admin-link-modal');
+      var input = document.getElementById('admin-link-pass');
+      var message = document.getElementById('admin-link-msg');
+      var form = document.getElementById('admin-link-form');
+      var verifyButton = document.getElementById('admin-link-verify');
+      var openButton = document.getElementById('admin-link-open');
+      if (modal) modal.classList.add('hidden');
+      if (input) input.value = '';
+      if (message) message.textContent = '';
+      if (form) form.classList.remove('hidden');
+      if (verifyButton) {
+        verifyButton.disabled = false;
+        verifyButton.textContent = 'Kiểm tra mật khẩu';
+      }
+      if (openButton) openButton.classList.add('hidden');
+      _pendingAdminLinkIndex = -1;
+    }
+
+    async function verifyAdminLinkPassword(event) {
+      if (event) event.preventDefault();
+      var input = document.getElementById('admin-link-pass');
+      var message = document.getElementById('admin-link-msg');
+      var form = document.getElementById('admin-link-form');
+      var verifyButton = document.getElementById('admin-link-verify');
+      var openButton = document.getElementById('admin-link-open');
+      var password = String(input && input.value || '').trim();
+      if (_pendingAdminLinkIndex < 0 || _pendingAdminLinkIndex >= _AL.length) {
+        closeAdminLinkModal();
+        return;
+      }
+      if (!password) {
+        if (message) {
+          message.textContent = 'Vui lòng nhập mật khẩu PRO.';
+          message.className = 'text-xs font-semibold min-h-[16px] text-rose-400';
+        }
+        return;
+      }
+
+      if (verifyButton) {
+        verifyButton.disabled = true;
+        verifyButton.textContent = 'Đang xác minh…';
+      }
+      if (message) {
+        message.textContent = 'Đang kiểm tra tài khoản PRO trên hệ thống…';
+        message.className = 'text-xs font-semibold min-h-[16px] text-amber-400';
+      }
+
+      try {
+        var proUrl = SHEET_CSV.replace(/gid=\d+/, 'gid=300692422');
+        var response = await fetch(proUrl + '&t=' + Date.now());
+        if (!response.ok) throw new Error('Không kết nối được Sheet');
+        var rows = parseAccountCsv(await response.text());
+        var passwordHash = (await sha256(password)).toLowerCase();
+        var authorized = false;
+        for (var i = 1; i < rows.length; i++) {
+          var row = rows[i] || [];
+          var storedPassword = String(row[4] || '').trim();
+          var approvalStatus = String(row[5] || '').trim().toUpperCase();
+          var accountName = String(row[1] || '').trim().toUpperCase();
+          if (!storedPassword || approvalStatus !== 'OK' || accountName === 'ADMIN') continue;
+
+          var storedHashes = storedPassword.match(/[0-9a-f]{64}/gi) || [];
+          if (storedHashes.length > 1) {
+            authorized = storedHashes.some(function (hash) { return hash.toLowerCase() === passwordHash; });
+          } else {
+            authorized = (await hashSheetPassword(storedPassword)).toLowerCase() === passwordHash;
+          }
+          if (authorized) break;
+        }
+
+        if (!authorized) {
+          if (message) {
+            message.textContent = '❌ Mật khẩu không thuộc tài khoản PRO nào đang có cột F = OK.';
+            message.className = 'text-xs font-semibold min-h-[16px] text-rose-400';
+          }
+          return;
+        }
+
+        if (form) form.classList.add('hidden');
+        if (openButton) openButton.classList.remove('hidden');
+        if (message) {
+          message.textContent = '✅ Mật khẩu PRO hợp lệ. Nhấn nút bên dưới để mở link.';
+          message.className = 'text-xs font-semibold min-h-[16px] text-emerald-400';
+        }
+      } catch (error) {
+        if (message) {
+          message.textContent = '❌ Không thể xác minh do lỗi kết nối. Vui lòng thử lại.';
+          message.className = 'text-xs font-semibold min-h-[16px] text-rose-400';
+        }
+      } finally {
+        if (verifyButton) {
+          verifyButton.disabled = false;
+          verifyButton.textContent = 'Kiểm tra mật khẩu';
+        }
+      }
+    }
+
+    function openVerifiedAdminLink() {
+      if (_pendingAdminLinkIndex < 0 || _pendingAdminLinkIndex >= _AL.length) return;
+      var url = _decLink(_AL[_pendingAdminLinkIndex].enc);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      closeAdminLinkModal();
     }
 
     function showTos(callback) {
