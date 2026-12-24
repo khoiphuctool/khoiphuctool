@@ -1316,7 +1316,6 @@
         <div id="admin-link-msg" aria-live="polite" class="text-xs font-semibold min-h-[16px] text-slate-400"></div>
         <button id="admin-link-verify" type="submit" class="w-full py-3 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl transition text-sm">Kiểm tra mật khẩu</button>
       </form>
-      <button id="admin-link-open" type="button" onclick="openVerifiedAdminLink()" class="hidden w-full mt-3 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition text-sm">✅ Mở link Admin</button>
     </div>
   </div>
 
@@ -2506,6 +2505,8 @@
     }
 
     var _pendingAdminLinkIndex = -1;
+    var _pendingAdminPopup = null;
+    var _adminLinkAttempt = 0;
 
     function requestAdminLinkAccess(event, linkIndex) {
       if (event) {
@@ -2518,10 +2519,8 @@
       var form = document.getElementById('admin-link-form');
       var input = document.getElementById('admin-link-pass');
       var message = document.getElementById('admin-link-msg');
-      var openButton = document.getElementById('admin-link-open');
       if (!modal || !form || !input) return false;
       form.classList.remove('hidden');
-      if (openButton) openButton.classList.add('hidden');
       input.value = '';
       if (message) {
         message.textContent = '';
@@ -2538,8 +2537,10 @@
       var message = document.getElementById('admin-link-msg');
       var form = document.getElementById('admin-link-form');
       var verifyButton = document.getElementById('admin-link-verify');
-      var openButton = document.getElementById('admin-link-open');
       if (modal) modal.classList.add('hidden');
+      _adminLinkAttempt++;
+      if (_pendingAdminPopup && !_pendingAdminPopup.closed) _pendingAdminPopup.close();
+      _pendingAdminPopup = null;
       if (input) input.value = '';
       if (message) message.textContent = '';
       if (form) form.classList.remove('hidden');
@@ -2547,7 +2548,6 @@
         verifyButton.disabled = false;
         verifyButton.textContent = 'Kiểm tra mật khẩu';
       }
-      if (openButton) openButton.classList.add('hidden');
       _pendingAdminLinkIndex = -1;
     }
 
@@ -2557,7 +2557,6 @@
       var message = document.getElementById('admin-link-msg');
       var form = document.getElementById('admin-link-form');
       var verifyButton = document.getElementById('admin-link-verify');
-      var openButton = document.getElementById('admin-link-open');
       var password = String(input && input.value || '').trim();
       if (_pendingAdminLinkIndex < 0 || _pendingAdminLinkIndex >= _AL.length) {
         closeAdminLinkModal();
@@ -2570,6 +2569,17 @@
         }
         return;
       }
+
+      var linkIndex = _pendingAdminLinkIndex;
+      var attempt = ++_adminLinkAttempt;
+      var adminPopup = null;
+      try {
+        adminPopup = window.open('about:blank', '_blank');
+        if (adminPopup) {
+          adminPopup.opener = null;
+          _pendingAdminPopup = adminPopup;
+        }
+      } catch (popupError) {}
 
       if (verifyButton) {
         verifyButton.disabled = true;
@@ -2604,6 +2614,8 @@
         }
 
         if (!authorized) {
+          if (attempt === _adminLinkAttempt && adminPopup && !adminPopup.closed) adminPopup.close();
+          if (attempt === _adminLinkAttempt) _pendingAdminPopup = null;
           if (message) {
             message.textContent = '❌ Mật khẩu không thuộc tài khoản PRO nào đang có cột F = OK.';
             message.className = 'text-xs font-semibold min-h-[16px] text-rose-400';
@@ -2611,13 +2623,18 @@
           return;
         }
 
-        if (form) form.classList.add('hidden');
-        if (openButton) openButton.classList.remove('hidden');
-        if (message) {
-          message.textContent = '✅ Mật khẩu PRO hợp lệ. Nhấn nút bên dưới để mở link.';
-          message.className = 'text-xs font-semibold min-h-[16px] text-emerald-400';
+        if (attempt !== _adminLinkAttempt || linkIndex !== _pendingAdminLinkIndex) return;
+        var url = _decLink(_AL[linkIndex].enc);
+        if (adminPopup && !adminPopup.closed) {
+          _pendingAdminPopup = null;
+          adminPopup.location.replace(url);
+        } else {
+          window.location.assign(url);
         }
+        closeAdminLinkModal();
       } catch (error) {
+        if (attempt === _adminLinkAttempt && adminPopup && !adminPopup.closed) adminPopup.close();
+        if (attempt === _adminLinkAttempt) _pendingAdminPopup = null;
         if (message) {
           message.textContent = '❌ Không thể xác minh do lỗi kết nối. Vui lòng thử lại.';
           message.className = 'text-xs font-semibold min-h-[16px] text-rose-400';
@@ -2628,13 +2645,6 @@
           verifyButton.textContent = 'Kiểm tra mật khẩu';
         }
       }
-    }
-
-    function openVerifiedAdminLink() {
-      if (_pendingAdminLinkIndex < 0 || _pendingAdminLinkIndex >= _AL.length) return;
-      var url = _decLink(_AL[_pendingAdminLinkIndex].enc);
-      window.open(url, '_blank', 'noopener,noreferrer');
-      closeAdminLinkModal();
     }
 
     function showTos(callback) {
