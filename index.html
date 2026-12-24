@@ -754,7 +754,7 @@
         </div>
 
         <div class="space-y-2 pt-4 border-t border-slate-800">
-          <a id="btn-kpt" href="#" target="_blank" class="w-full py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-xl text-center text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <a id="btn-kpt" href="https://drive.google.com/file/d/1T4xwMEKNGBthXGqV4AfuMC_jImrbCMlx/view?usp=drive_link" target="_blank" class="w-full py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-xl text-center text-sm shadow-lg transition flex items-center justify-center gap-2">
             <i data-lucide="download" class="w-4 h-4"></i> Tải Khôi Phục Tool (Drive)
           </a>
           <a id="btn-kpt-mf" href="huong-dan-khoiphuctool.html" target="_self" class="w-full py-2 bg-slate-800/80 hover:bg-slate-700 text-slate-300 rounded-xl text-center text-xs font-semibold transition block">
@@ -793,7 +793,7 @@
         </div>
 
         <div class="space-y-2 pt-4 border-t border-slate-800">
-          <a id="btn-autohash" href="https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link" target="_blank" class="w-full py-3 bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-500 hover:to-blue-500 text-white font-bold rounded-xl text-center text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <a id="btn-autohash" href="https://drive.google.com/file/d/1NyFWyEUAZiPmQcwzLA0rVDe3xHiXK6KK/view?usp=drive_link" target="_blank" class="w-full py-3 bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-500 hover:to-blue-500 text-white font-bold rounded-xl text-center text-sm shadow-lg transition flex items-center justify-center gap-2">
             <i data-lucide="download" class="w-4 h-4"></i> Tải AUTO HASH
           </a>
           <a id="btn-autohash-mf" href="huong-dan-autohash.html" target="_self" class="w-full py-2 bg-slate-800/80 hover:bg-slate-700 text-slate-300 rounded-xl text-center text-xs font-semibold transition block">
@@ -834,7 +834,7 @@
         </div>
 
         <div class="space-y-2 pt-4 border-t border-slate-800">
-          <a id="btn-trau" href="#" target="_blank" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl text-center text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <a id="btn-trau" href="https://drive.google.com/file/d/1BedWenHg1iL_0nOxTJmj2jt2BqF2TyKw/view?usp=drive_link" target="_blank" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl text-center text-sm shadow-lg transition flex items-center justify-center gap-2">
             <i data-lucide="download" class="w-4 h-4"></i> Tải ConTrâu V7 (Drive)
           </a>
           <a id="btn-trau-mf" href="huong-dan-trau.html" target="_self" class="w-full py-2 bg-slate-800/80 hover:bg-slate-700 text-slate-300 rounded-xl text-center text-xs font-semibold transition block">
@@ -1533,12 +1533,12 @@
         trau: "V7"
       },
       links: {
-        kpt_drive: "https://drive.google.com/file/d/1MV4QWcXcrF-7jKpeqSHRwC4t8M4t8lRB/view?usp=drive_link",
+        kpt_drive: "https://drive.google.com/file/d/1T4xwMEKNGBthXGqV4AfuMC_jImrbCMlx/view?usp=drive_link",
         kpt_mediafire: "https://www.mediafire.com/file/example_kpt/file",
         hashcat_drive: "https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link",
-        autohash_drive: "https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link",
+        autohash_drive: "https://drive.google.com/file/d/1NyFWyEUAZiPmQcwzLA0rVDe3xHiXK6KK/view?usp=drive_link",
         autohash_mediafire: "https://www.mediafire.com/file/example_autohash/file",
-        trau_drive: "https://drive.google.com/file/d/1MV4QWcXcrF-7jKpeqSHRwC4t8M4t8lRB/view?usp=drive_link",
+        trau_drive: "https://drive.google.com/file/d/1BedWenHg1iL_0nOxTJmj2jt2BqF2TyKw/view?usp=drive_link",
         trau_mediafire: "https://www.mediafire.com/file/example_trau/file"
       }
     };
@@ -1553,17 +1553,32 @@
             });
           });
 
-          function pickValue(rowsData, rowIndex, colIndex) {
-            var row = rowsData[rowIndex];
-            return row && row[colIndex] ? row[colIndex].trim() : '';
+          function findProductData(labels) {
+            for (var i = 0; i < rows.length; i++) {
+              var row = rows[i] || [];
+              var label = String(row[10] || '').trim().toLowerCase();
+              if (labels.indexOf(label) === -1) continue;
+
+              var link = String(row[9] || '').trim();
+              var nextRow = rows[i + 1] || [];
+              var version = String(nextRow[9] || '').trim();
+              return {
+                link: /^https?:\/\//i.test(link) ? link : '',
+                version: version && !/^https?:\/\//i.test(version) ? version : ''
+              };
+            }
+            return { link: '', version: '' };
           }
 
-          var kptLink = pickValue(rows, 5, 9) || SYS_CFG.links.kpt_drive;
-          var kptVer = pickValue(rows, 6, 9) || SYS_CFG.versions.kpt;
-          var autohashLink = pickValue(rows, 9, 9) || SYS_CFG.links.autohash_drive;
-          var autohashVer = pickValue(rows, 10, 9) || SYS_CFG.versions.autohash;
-          var trauLink = pickValue(rows, 7, 9) || SYS_CFG.links.trau_drive;
-          var trauVer = pickValue(rows, 8, 9) || SYS_CFG.versions.trau;
+          var kptData = findProductData(['khoiphuctool']);
+          var autohashData = findProductData(['auto hash', 'autohash']);
+          var trauData = findProductData(['contrau', 'con trâu', 'con trau']);
+          var kptLink = kptData.link || SYS_CFG.links.kpt_drive;
+          var kptVer = kptData.version || SYS_CFG.versions.kpt;
+          var autohashLink = autohashData.link || SYS_CFG.links.autohash_drive;
+          var autohashVer = autohashData.version || SYS_CFG.versions.autohash;
+          var trauLink = trauData.link || SYS_CFG.links.trau_drive;
+          var trauVer = trauData.version || SYS_CFG.versions.trau;
 
           var kptVerEl = document.getElementById('ver-kpt');
           if (kptVerEl) kptVerEl.textContent = kptVer;
