@@ -542,7 +542,7 @@
       </div>
     </div>
 
-    <div id="nav-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 pt-3 pb-6 space-y-3">
+    <div id="nav-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 pt-3 pb-6 space-y-3 max-h-[calc(100dvh-105px)] overflow-y-auto overscroll-contain">
       <a href="#kpt" class="block py-2 text-slate-300 hover:text-white font-medium">KhoiPhucTool</a>
       <a href="#autohash" class="block py-2 text-slate-300 hover:text-white font-medium">AutoHash</a>
       <a href="#engine-moi" class="block py-2 text-slate-300 hover:text-white font-medium">So sánh tốc độ</a>
@@ -664,8 +664,8 @@
     </p>
 
     <div class="flex flex-col sm:flex-row items-stretch justify-center gap-4 max-w-2xl mx-auto">
-      <a id="btn-dl-7z" href="https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-brand-500/25 transition transform hover:-translate-y-0.5 min-h-[52px]">
-        <i data-lucide="download" class="w-5 h-5"></i> Tải Gói Hashcat 7z Full
+      <a id="btn-dl-7z" href="https://drive.google.com/file/d/1MvauwYOv1wWsYG1bkbTZeIyAs9rORGg-/view?usp=drive_link" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-brand-500/25 transition transform hover:-translate-y-0.5 min-h-[52px]">
+        <i data-lucide="download" class="w-5 h-5"></i> Tải Hashcat 8.1.0 Full
       </a>
       <a href="#huongdan" class="flex-1 flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold px-6 py-3.5 rounded-xl transition min-h-[52px]">
         <i data-lucide="play-circle" class="w-5 h-5"></i> Xem Video Hướng Dẫn
@@ -674,9 +674,11 @@
         <i data-lucide="newspaper" class="w-5 h-5"></i> Blog
       </a>
     </div>
-    <div class="flex justify-center mt-3">
-      <a href="https://drive.google.com/drive/folders/1vqLBpTuQ4iUDdAL2Vf9XSl41lQ0_NaTE?usp=drive_link" target="_blank" rel="noopener" class="flex items-center gap-1.5 text-xs text-slate-400 hover:text-brand-400 transition underline underline-offset-4">
-        <i data-lucide="history" class="w-3.5 h-3.5"></i> Xem tất cả phiên bản cũ
+    <div class="flex justify-center mt-4">
+      <a href="https://drive.google.com/drive/folders/1vqLBpTuQ4iUDdAL2Vf9XSl41lQ0_NaTE?usp=drive_link" target="_blank" rel="noopener" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500/15 to-orange-500/15 border border-amber-400/50 text-amber-300 font-bold text-base sm:text-lg hover:from-amber-500/25 hover:to-orange-500/25 hover:border-amber-300 transition shadow-lg shadow-amber-500/15">
+        <i data-lucide="history" class="w-5 h-5"></i>
+        <span class="underline decoration-amber-400/60 underline-offset-4">Xem tất cả phiên bản cũ</span>
+        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
       </a>
     </div>
 
@@ -721,6 +723,24 @@
     <div class="text-center max-w-xl mx-auto">
       <h2 class="text-3xl font-extrabold text-white">Danh Sách Khôi Phục Tool - Phần Mềm Khôi Phục Mật Khẩu</h2>
       <p class="text-slate-400 text-sm mt-2">Tải về miễn phí và trải nghiệm ngay trên Windows</p>
+    </div>
+
+    <!-- What's New — Cập nhật phiên bản mới -->
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-emerald-500/30 bg-gradient-to-br from-emerald-500/5 via-transparent to-brand-500/5 relative overflow-hidden">
+      <div class="absolute -top-16 -right-16 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="flex items-center gap-3 mb-5">
+        <span class="px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">🆕 Có gì mới</span>
+        <span class="text-xs text-slate-400 font-semibold" id="ver-whatsnew">Phiên bản mới nhất</span>
+      </div>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-4">Cập nhật <span class="text-emerald-400">V7.64</span> — Nhanh hơn, ổn định hơn</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-slate-300">
+        <li class="flex items-start gap-2.5"><i data-lucide="zap" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i> <span><strong class="text-white">Hashcat 8.1.0</strong> — GPU nhanh hơn ~4 lần cho thuật toán AES/WinZip</span></li>
+        <li class="flex items-start gap-2.5"><i data-lucide="lock" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i> <span><strong class="text-white">Sửa lỗi ZIP AES</strong> (WinZip AES) — không còn lỗi "Token length exception"</span></li>
+        <li class="flex items-start gap-2.5"><i data-lucide="database" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i> <span><strong class="text-white">File ZIP AES dung lượng lớn</strong> — hỗ trợ không giới hạn qua KPT GPU Engine</span></li>
+        <li class="flex items-start gap-2.5"><i data-lucide="file-text" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i> <span><strong class="text-white">Nhật ký ổn định</strong> — sửa lỗi log trắng sau khi xóa, hiển thị rõ lý do khi không tạo được hash</span></li>
+        <li class="flex items-start gap-2.5"><i data-lucide="download" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i> <span><strong class="text-white">Link tải Hashcat mới</strong> — tải nhanh, ổn định hơn</span></li>
+        <li class="flex items-start gap-2.5"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i> <span><strong class="text-white">Tương thích cả Hashcat 7.1.2 & 8.1.0</strong> — tự động chọn bản nhanh nhất</span></li>
+      </ul>
     </div>
 
     <!-- Softwares Cards Grid -->
@@ -866,10 +886,10 @@
           <div>
             <div class="font-bold text-white mb-1">Tải Hashcat về máy</div>
             <p class="text-sm text-slate-400 leading-relaxed mb-3">Link bên dưới đã đóng gói sẵn Hashcat và công cụ <strong class="text-slate-200">7z2hashcat</strong> — tải về, giải nén là dùng được:</p>
-            <a href="https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2 rounded-xl text-xs border border-slate-700 transition">
-              ⬇️ Tải gói Hashcat 7z đã đóng gói
+            <a href="https://drive.google.com/file/d/1MvauwYOv1wWsYG1bkbTZeIyAs9rORGg-/view?usp=drive_link" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2 rounded-xl text-xs border border-slate-700 transition">
+              ⬇️ Tải gói Hashcat 8.1.0 đã đóng gói
             </a>
-            <p class="text-xs text-slate-500 mt-2">💡 Đặt thư mục <strong class="text-slate-300">hashcat-7.1.2</strong> cạnh file <strong class="text-slate-300">khoiphuctool.exe</strong> sau khi giải nén.</p>
+            <p class="text-xs text-slate-500 mt-2">💡 Đặt thư mục <strong class="text-slate-300">hashcat-8.1.0</strong> cạnh file <strong class="text-slate-300">khoiphuctool.exe</strong> sau khi giải nén.</p>
           </div>
         </div>
 
@@ -878,16 +898,16 @@
           <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-slate-700 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</div>
           <div class="flex-1">
             <div class="font-bold text-white mb-1">Giải nén và đặt cạnh file EXE</div>
-            <p class="text-sm text-slate-400 leading-relaxed mb-3">Giải nén file vừa tải, bạn sẽ có thư mục <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-400">hashcat-7.x.x/</code>. Đặt thư mục đó <strong class="text-slate-200">cạnh file khoiphuctool.exe</strong>.</p>
+            <p class="text-sm text-slate-400 leading-relaxed mb-3">Giải nén file vừa tải, bạn sẽ có thư mục <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-400">hashcat-8.1.0/</code>. Đặt thư mục đó <strong class="text-slate-200">cạnh file khoiphuctool.exe</strong>.</p>
             <div class="bg-slate-950 text-emerald-300 rounded-xl p-4 font-mono text-xs leading-8 border border-slate-800">
               <span class="text-cyan-400">📁 Thư mục bất kỳ</span><br>
               &nbsp;&nbsp;├── <span class="text-amber-400">khoiphuctool.exe</span> &nbsp;<span class="text-slate-500">← file chính</span><br>
-              &nbsp;&nbsp;└── <span class="text-cyan-400">📁 hashcat-7.1.2/</span> &nbsp;<span class="text-slate-500">← thư mục hashcat đặt cạnh</span><br>
+              &nbsp;&nbsp;└── <span class="text-cyan-400">📁 hashcat-8.1.0/</span> &nbsp;<span class="text-slate-500">← thư mục hashcat đặt cạnh</span><br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="text-rose-400">hashcat.exe</span><br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── OpenCL/<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── kernels/
             </div>
-            <p class="text-xs text-slate-500 mt-2">✅ Tên thư mục có thể là <code class="text-slate-300">hashcat-7.1.2</code>, <code class="text-slate-300">hashcat-7.2.0</code> hay <code class="text-slate-300">hashcat</code> — KPT tự tìm.</p>
+            <p class="text-xs text-slate-500 mt-2">✅ Tên thư mục có thể là <code class="text-slate-300">hashcat-8.1.0</code>, <code class="text-slate-300">hashcat-8.x.x</code> hay <code class="text-slate-300">hashcat</code> — KPT tự tìm.</p>
           </div>
         </div>
 
@@ -1251,7 +1271,7 @@
             <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition"></i>
           </summary>
           <p class="text-sm text-slate-400 mt-3 leading-relaxed">
-            Bạn cần tải gói Hashcat 7z Full ở nút trên cùng trang web, giải nén thư mục hashcat đặt cùng thư mục với khoiphuctool.exe. Khi sử dụng tài khoản PRO, chọn Engine là GPU Mode để tận dụng tối đa sức mạnh của card đồ họa NVIDIA/AMD.
+            Bạn cần tải gói Hashcat ở nút trên cùng trang web, giải nén thư mục hashcat đặt cùng thư mục với khoiphuctool.exe. Khi sử dụng tài khoản PRO, chọn Engine là GPU Mode để tận dụng tối đa sức mạnh của card đồ họa NVIDIA/AMD.
           </p>
         </details>
 
@@ -1442,7 +1462,7 @@
         <span class="text-slate-700">•</span>
         <a href="https://zalo.me/g/lxgfrxckiypqg7w5ptpd" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 transition">💬 Zalo nhóm</a>
         <span class="text-slate-700">•</span>
-        <a href="https://drive.google.com/drive/folders/1vqLBpTuQ4iUDdAL2Vf9XSl41lQ0_NaTE?usp=drive_link" target="_blank" rel="noopener" class="text-amber-400 hover:text-amber-300 transition">📦 Tất cả phiên bản</a>
+        <a href="https://drive.google.com/drive/folders/1vqLBpTuQ4iUDdAL2Vf9XSl41lQ0_NaTE?usp=drive_link" target="_blank" rel="noopener" class="text-amber-300 hover:text-amber-200 font-bold text-base transition px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/40 hover:bg-amber-500/20">📦 Tất cả phiên bản</a>
       </div>
       <!-- Keyword block SEO ẩn -->
       <div class="mt-4 text-[10px] opacity-30 leading-loose select-none" aria-hidden="true">
@@ -1577,7 +1597,7 @@
       links: {
         kpt_drive: "https://drive.google.com/file/d/1T4xwMEKNGBthXGqV4AfuMC_jImrbCMlx/view?usp=drive_link",
         kpt_mediafire: "https://www.mediafire.com/file/example_kpt/file",
-        hashcat_drive: "https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link",
+        hashcat_drive: "https://drive.google.com/file/d/1MvauwYOv1wWsYG1bkbTZeIyAs9rORGg-/view?usp=drive_link",
         autohash_drive: "https://drive.google.com/file/d/1NyFWyEUAZiPmQcwzLA0rVDe3xHiXK6KK/view?usp=drive_link",
         autohash_mediafire: "https://www.mediafire.com/file/example_autohash/file",
         trau_drive: "https://drive.google.com/file/d/1BedWenHg1iL_0nOxTJmj2jt2BqF2TyKw/view?usp=drive_link",

@@ -216,7 +216,7 @@
   <!-- GIỚI THIỆU -->
   <div class="section" id="gioi-thieu">
     <h2>1. KhoiPhucTool <span class="kpt-ver">...</span> là gì?</h2>
-    <p>KhoiPhucTool <span class="kpt-ver">...</span> là phiên bản nâng cấp gộp toàn bộ tính năng của MÕM Tool và RARZIP Tool vào một ứng dụng duy nhất — với <strong>GPU engine hoàn chỉnh</strong>: Hashcat 7.x cho các mode được hỗ trợ và OpenCL kernel nội bộ cho <strong>toàn bộ Office Agile (SHA-1/SHA-256/SHA-512) + RC4 CryptoAPI</strong>. Không cần mở nhiều app, không cần chuyển đổi giữa các tool.</p>
+    <p>KhoiPhucTool <span class="kpt-ver">...</span> là phiên bản nâng cấp gộp toàn bộ tính năng của MÕM Tool và RARZIP Tool vào một ứng dụng duy nhất — với <strong>GPU engine hoàn chỉnh</strong>: Hashcat 8.x cho các mode được hỗ trợ và OpenCL kernel nội bộ cho <strong>toàn bộ Office Agile (SHA-1/SHA-256/SHA-512) + RC4 CryptoAPI</strong>. Không cần mở nhiều app, không cần chuyển đổi giữa các tool.</p>
     <div class="new">✨ <strong>Mới trong <span class="kpt-ver">...</span>:</strong> GPU engine độc lập cho <strong>Office SHA-512</strong> (mới), sửa đúng thuật toán <strong>SHA-256</strong> (từ PBKDF2 → iterated hash đúng ECMA-376), thêm <strong>RC4 CryptoAPI GPU</strong> (~530kH/s Intel UHD), routing đúng cho <strong>Standard AES-128</strong>. GPU OpenCL engine mới cho <strong>RAR3-hp</strong> (SHA-1×262,144) và <strong>ZipCrypto</strong> (CRC32 KDF) — không cần Hashcat cho các loại này. Tự nhận biết Intel/AMD/NVIDIA — không cần cấu hình thêm.</div>
     <div class="feature-grid">
       <div class="feature-item"><strong>📊 Office</strong>.xlsx .xls .xlsb .xlsm .docx .doc .pptx .ppt</div>
@@ -224,7 +224,7 @@
       <div class="feature-item"><strong>📄 PDF</strong>Standard Security Handler (R=2-6)</div>
       <div class="feature-item"><strong>🔐 KeePass</strong>KDBX3 (AES-256 + SHA-256)</div>
       <div class="feature-item"><strong>🔧 VBA</strong>Gỡ khóa macro Excel</div>
-      <div class="feature-item"><strong>🚀 GPU Hashcat (PRO)</strong>Hashcat 7.x — NVIDIA/AMD/Intel</div>
+      <div class="feature-item"><strong>🚀 GPU Hashcat (PRO)</strong>Hashcat 8.x — NVIDIA/AMD/Intel</div>
       <div class="feature-item"><strong>⚡ GPU OpenCL (PRO)</strong>SHA-1/256/512, RC4, RAR3-hp, ZipCrypto — không cần Hashcat</div>
       <div class="feature-item"><strong>⚡ GPU OpenCL (PRO)</strong>SHA-512 / SHA-256 / SHA-1 / RC4 — không cần Hashcat</div>
       <div class="feature-item"><strong>🧵 Đa luồng</strong>X1 → X8 song song</div>
@@ -337,11 +337,11 @@
     </div>
     <div class="tip">💡 Trên GPU rời (RTX 3060+), Hashcat 17210 nhanh hơn ZipCrypto KPT ~2–3×. Với Intel iGPU, KPT ưu tiên 1 phù hợp hơn vì tránh overhead khởi động Hashcat.</div>
 
-    <h3>🚀 Chế độ GPU — Hashcat 7.x (PRO)</h3>
-    <p>Tích hợp Hashcat 7.x làm GPU backend. Với card đồ họa NVIDIA/AMD/Intel, tốc độ dò file Office có thể đạt hàng nghìn đến hàng chục nghìn mật khẩu/giây thay vì vài chục như CPU.</p>
+    <h3>🚀 Chế độ GPU — Hashcat 8.x (PRO)</h3>
+    <p>Tích hợp Hashcat 8.x làm GPU backend. Với card đồ họa NVIDIA/AMD/Intel, tốc độ dò file Office có thể đạt hàng nghìn đến hàng chục nghìn mật khẩu/giây thay vì vài chục như CPU.</p>
 
     <h3>📁 Cách cài Hashcat cực đơn giản</h3>
-    <p>Tải bản <strong>hashcat binaries</strong> từ <a href="https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:700;">Google Drive</a>, giải nén ra thư mục <code>hashcat-7.x.x/</code>, đặt thư mục đó <strong>cạnh file khoiphuctool.exe</strong> — không cần cài đặt thêm gì.</p>
+    <p>Tải bản <strong>hashcat binaries</strong> từ <a href="https://drive.google.com/file/d/1MvauwYOv1wWsYG1bkbTZeIyAs9rORGg-/view?usp=drive_link" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:700;">Google Drive</a>, giải nén ra thư mục <code>hashcat-8.1.0/</code>, đặt thư mục đó <strong>cạnh file khoiphuctool.exe</strong> — không cần cài đặt thêm gì.</p>
 
     <div class="tip">💡 Các thuật toán Office SHA-512, SHA-256, RC4 không đi qua Hashcat — chạy hoàn toàn qua OpenCL nội bộ. Hashcat chỉ được dùng cho SHA-1 (Agile + Standard) khi có GPU device.</div>
   </div>
@@ -412,25 +412,25 @@
 
     <h3>Bước 1: Tải gói Hashcat đã đóng gói sẵn</h3>
     <p>Link Google Drive bên dưới đã chứa sẵn gói Hashcat và công cụ <code>7z2hashcat</code>, dùng được ngay cho cài đặt offline:</p>
-    <a href="https://drive.google.com/file/d/1Kcnbods8F4EgM0PvykE7e69VSV6ignua/view?usp=drive_link" target="_blank" rel="noopener" class="btn-dl btn-dark" style="margin:10px 0;">
-      ⬇️ Tải gói Hashcat-7.1.2.ZIP đã đóng gói
+    <a href="https://drive.google.com/file/d/1MvauwYOv1wWsYG1bkbTZeIyAs9rORGg-/view?usp=drive_link" target="_blank" rel="noopener" class="btn-dl btn-dark" style="margin:10px 0;">
+      ⬇️ Tải gói Hashcat-8.1.0.ZIP đã đóng gói
     </a>
-    <div class="warn">⚠️ Giải nén Hashcat-7.1.2.ZIP bằng 7-Zip hoặc WinRAR. Bên trong sẽ có thư mục <code>hashcat-7.1.2</code> hoặc file <code>Hashcat-***</code>.</div>
-    <div class="tip">Hướng dẫn nhanh: đặt toàn bộ thư mục <code>hashcat-7.1.2</code> cạnh <code>khoiphuctool.exe</code> . KPT sẽ tự tìm và sử dụng.</div>
+    <div class="warn">⚠️ Giải nén Hashcat-8.1.0.ZIP bằng 7-Zip hoặc WinRAR. Bên trong sẽ có thư mục <code>hashcat-8.1.0</code> hoặc file <code>Hashcat-***</code>.</div>
+    <div class="tip">Hướng dẫn nhanh: đặt toàn bộ thư mục <code>hashcat-8.1.0</code> cạnh <code>khoiphuctool.exe</code> . KPT sẽ tự tìm và sử dụng.</div>
 
     <h3>Bước 2: Đặt thư mục Hashcat cạnh file .exe</h3>
-    <p>Sau khi giải nén, bạn có thư mục <code>hashcat-7.x.x/</code> chứa <code>hashcat.exe</code> bên trong. Đặt thư mục đó <strong>cùng cấp với khoiphuctool.exe</strong>:</p>
+    <p>Sau khi giải nén, bạn có thư mục <code>hashcat-8.1.0/</code> chứa <code>hashcat.exe</code> bên trong. Đặt thư mục đó <strong>cùng cấp với khoiphuctool.exe</strong>:</p>
     
     <div class="code-block">
       <span style="color:#60a5fa;">📁 Thư mục bất kỳ (ví dụ: Desktop\KPT)</span><br>
       &nbsp;&nbsp;├── <span style="color:#facc15;">khoiphuctool.exe</span> &nbsp;&nbsp;<span style="color:#64748b;">← file chính KPT</span><br>
-      &nbsp;&nbsp;└── <span style="color:#60a5fa;">📁 hashcat-7.1.2\</span> &nbsp;&nbsp;<span style="color:#64748b;">← thư mục hashcat đặt cạnh</span><br>
+      &nbsp;&nbsp;└── <span style="color:#60a5fa;">📁 hashcat-8.1.0\</span> &nbsp;&nbsp;<span style="color:#64748b;">← thư mục hashcat đặt cạnh</span><br>
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color:#f87171;">hashcat.exe</span><br>
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── OpenCL\<br>
       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── kernels\
     </div>
     
-    <div class="tip">💡 Tên thư mục có thể là <code>hashcat-7.1.2</code>, <code>hashcat-7.2.0</code> hay chỉ <code>hashcat</code> — KPT tự tìm đúng.</div>
+    <div class="tip">💡 Tên thư mục có thể là <code>hashcat-8.1.0</code>, <code>hashcat-7.2.0</code> hay chỉ <code>hashcat</code> — KPT tự tìm đúng.</div>
 
     <h3>Bước 3: Mở KPT và chọn chế độ Engine</h3>
     <p>Đăng nhập tài khoản <strong>PRO</strong>, tìm khu vực <strong>Engine</strong> ngay dưới ô chọn file:</p>
@@ -627,7 +627,7 @@
     <p>KPT cũng hỗ trợ <strong>PDF</strong> (Standard Security Handler, R=2-6) và <strong>KeePass KDBX3</strong> (AES-256 + SHA-256). Cả hai đều chạy qua Hashcat — không có GPU engine nội bộ.</p>
     <ul>
       <li><strong>PDF:</strong> Hashcat modes 10400 (R=2), 10500 (R=3/4), 10600 (R=5), 10700 (R=6)</li>
-      <li><strong>KeePass KDBX3:</strong> Hashcat mode 13400 — KDBX4 (Argon2) chưa được hashcat 7.1.2 hỗ trợ</li>
+      <li><strong>KeePass KDBX3:</strong> Hashcat mode 13400 — KDBX4 (Argon2) chưa được hashcat 8.1.0 hỗ trợ</li>
     </ul>
     <div class="warn">⚠️ PDF/KeePass yêu cầu Hashcat — chọn Engine <strong>GPU 🔒PRO</strong> hoặc <strong>AUTO</strong> để dùng Hashcat. Không có KPT GPU engine cho 2 loại này.</div>
   </div>

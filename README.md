@@ -22,7 +22,7 @@ KhoiPhucTool là ứng dụng Windows hỗ trợ khôi phục mật khẩu cho c
 - Tự động phát hiện định dạng tệp và kiểu mã hóa
 - Hỗ trợ kiểm tra trước khi tấn công để ước lượng hiệu suất
 - Hỗ trợ dictionary attack, mask attack, pattern attack và brute force
-- Hỗ trợ tối ưu GPU qua Hashcat 7.1.2
+- Hỗ trợ tối ưu GPU qua Hashcat 8.1.0
 - Hỗ trợ nhiều worker/thread để tăng hiệu suất và dễ dàng pause/resume
 - Tự động xuất mật khẩu tìm được ra file TXT
 - Đa dạng chế độ engine: Auto, CPU, GPU
@@ -59,10 +59,10 @@ KhoiPhucTool là ứng dụng Windows hỗ trợ khôi phục mật khẩu cho c
 ```text
 dist/
   khoiphuctool.exe
-  hashcat-7.1.2/
+  hashcat-8.1.0/
 ```
 
-> Nếu muốn dùng GPU, hãy đảm bảo thư mục hashcat-7.1.2 nằm ở vị trí cùng cấp với file executable.
+> Nếu muốn dùng GPU, hãy đảm bảo thư mục hashcat-8.1.0 nằm ở vị trí cùng cấp với file executable.
 
 ### 7z
 - Đối với file .7z, cần cài đặt 7-Zip và có 7z.exe trong hệ thống.
@@ -72,7 +72,7 @@ dist/
 
 ### Chạy ứng dụng đã build
 - Chạy file `khoiphuctool.exe`
-- Hoặc đặt `hashcat-7.1.2` cạnh file exe nếu cần GPU acceleration
+- Hoặc đặt `hashcat-8.1.0` cạnh file exe nếu cần GPU acceleration
 
 ### Chạy từ mã nguồn
 ```bat
@@ -96,7 +96,7 @@ Script build sẽ:
 .
 ├── khoiphuctool.PY          # giao diện chính và engine chính
 ├── hashcat_engine.py        # tích hợp Hashcat
-├── hashcat-7.1.2/          # Hashcat runtime
+├── hashcat-8.1.0/          # Hashcat runtime
 ├── dictionary_generator.py  # sinh từ điển / charset
 ├── version.py               # phiên bản ứng dụng
 ├── BUILD_KHOIPHUCTOOL.bat   # build script
