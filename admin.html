@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KPT Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; }
+    .tab-active { border-bottom: 2px solid #3b82f6; color: #3b82f6; }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold text-blue-400">KPT Admin Panel</h1>
+      <p class="text-gray-400">Quản lý Firebase Database</p>
+    </header>
+
+    <!-- Tabs -->
+    <div class="flex border-b border-gray-700 mb-6">
+      <button onclick="showTab('free_accounts')" id="tab-free_accounts" class="px-4 py-2 tab-active">FREE Accounts</button>
+      <button onclick="showTab('pro_accounts')" id="tab-pro_accounts" class="px-4 py-2">PRO Accounts</button>
+      <button onclick="showTab('packages')" id="tab-packages" class="px-4 py-2">Packages</button>
+      <button onclick="showTab('notices')" id="tab-notices" class="px-4 py-2">Notices</button>
+      <button onclick="showTab('config')" id="tab-config" class="px-4 py-2">Config</button>
+      <button onclick="showTab('logs')" id="tab-logs" class="px-4 py-2">Logs</button>
+    </div>
+
+    <!-- Content -->
+    <div id="content-free_accounts" class="tab-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold">FREE Accounts</h2>
+        <button onclick="loadFreeAccounts()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Refresh</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-800">
+            <tr>
+              <th class="px-4 py-2 text-left">Name</th>
+              <th class="px-4 py-2 text-left">Email</th>
+              <th class="px-4 py-2 text-left">Type</th>
+              <th class="px-4 py-2 text-left">Status</th>
+              <th class="px-4 py-2 text-left">Last Login</th>
+              <th class="px-4 py-2 text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="free-accounts-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="content-pro_accounts" class="tab-content hidden">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold">PRO Accounts</h2>
+        <button onclick="loadProAccounts()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Refresh</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-800">
+            <tr>
+              <th class="px-4 py-2 text-left">Name</th>
+              <th class="px-4 py-2 text-left">Email</th>
+              <th class="px-4 py-2 text-left">Package</th>
+              <th class="px-4 py-2 text-left">Status</th>
+              <th class="px-4 py-2 text-left">Last Login</th>
+              <th class="px-4 py-2 text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="pro-accounts-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="content-packages" class="tab-content hidden">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold">Packages</h2>
+        <button onclick="loadPackages()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Refresh</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-800">
+            <tr>
+              <th class="px-4 py-2 text-left">Label</th>
+              <th class="px-4 py-2 text-left">Duration</th>
+              <th class="px-4 py-2 text-left">Price</th>
+              <th class="px-4 py-2 text-left">Max Length</th>
+              <th class="px-4 py-2 text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="packages-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="content-notices" class="tab-content hidden">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold">Notices</h2>
+        <button onclick="loadNotices()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Refresh</button>
+      </div>
+      <div id="notices-list" class="space-y-2"></div>
+    </div>
+
+    <div id="content-config" class="tab-content hidden">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold">Config</h2>
+        <button onclick="loadConfig()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Refresh</button>
+      </div>
+      <pre id="config-json" class="bg-gray-800 p-4 rounded overflow-auto"></pre>
+    </div>
+
+    <div id="content-logs" class="tab-content hidden">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold">User Logs (Google Sheets)</h2>
+        <button onclick="loadLogs()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Load Logs</button>
+      </div>
+      <div class="mb-4">
+        <a href="https://docs.google.com/spreadsheets/d/YOUR_LOG_SHEET_ID/edit" target="_blank" class="text-blue-400 hover:underline">
+          Open Google Sheet Logs →
+        </a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-800">
+            <tr>
+              <th class="px-4 py-2 text-left">Time</th>
+              <th class="px-4 py-2 text-left">User</th>
+              <th class="px-4 py-2 text-left">Action</th>
+              <th class="px-4 py-2 text-left">Details</th>
+            </tr>
+          </thead>
+          <tbody id="logs-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyB759nRfUHBgGyG6AWMyZZX09DFkF2Tfv4",
+      authDomain: "kpt-web-4623b.firebaseapp.com",
+      databaseURL: "https://kpt-web-4623b-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "kpt-web-4623b",
+      storageBucket: "kpt-web-4623b.firebasestorage.app",
+      messagingSenderId: "812218336768",
+      appId: "1:812218336768:web:9ebb78bf6c8557dc68bae5",
+      measurementId: "G-FX0JRJ2K1Y"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Tab switching
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.remove('tab-active'));
+      document.getElementById('content-' + tabName).classList.remove('hidden');
+      document.getElementById('tab-' + tabName).classList.add('tab-active');
+    }
+
+    // Load FREE Accounts
+    function loadFreeAccounts() {
+      console.log('Loading FREE accounts from Firebase...');
+      db.ref('accounts').once('value').then(snapshot => {
+        const accounts = snapshot.val();
+        console.log('Accounts data:', accounts);
+        const tbody = document.getElementById('free-accounts-table');
+        tbody.innerHTML = '';
+
+        if (!accounts) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-2 text-center text-yellow-400">No accounts found in Firebase</td></tr>';
+          return;
+        }
+
+        let count = 0;
+        for (const key in accounts) {
+          const acc = accounts[key];
+          const type = String(acc.type || '').toUpperCase();
+          if (type !== 'FREE') continue;
+
+          count++;
+          const row = `
+            <tr class="border-b border-gray-700">
+              <td class="px-4 py-2">${acc.name || ''}</td>
+              <td class="px-4 py-2">${acc.email || ''}</td>
+              <td class="px-4 py-2"><span class="px-2 py-1 rounded bg-gray-600">${type}</span></td>
+              <td class="px-4 py-2">
+                <span class="px-2 py-1 rounded ${acc.status === 'ACTIVE' ? 'bg-green-600' : 'bg-red-600'}">${acc.status || ''}</span>
+              </td>
+              <td class="px-4 py-2">${acc.lastLogin || ''}</td>
+              <td class="px-4 py-2">
+                <button onclick="editAccount('${key}')" class="bg-yellow-600 hover:bg-yellow-700 px-2 py-1 rounded text-xs">Edit</button>
+                <button onclick="deleteAccount('${key}')" class="bg-red-600 hover:bg-red-700 px-2 py-1 rounded text-xs">Delete</button>
+              </td>
+            </tr>
+          `;
+          tbody.innerHTML += row;
+        }
+
+        if (count === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-2 text-center text-yellow-400">No FREE accounts found</td></tr>';
+        }
+      }).catch(err => {
+        console.error('Error loading FREE accounts:', err);
+        document.getElementById('free-accounts-table').innerHTML = '<tr><td colspan="6" class="px-4 py-2 text-center text-red-400">Error loading accounts</td></tr>';
+      });
+    }
+
+    // Load PRO Accounts
+    function loadProAccounts() {
+      console.log('Loading PRO accounts from Firebase...');
+      db.ref('accounts').once('value').then(snapshot => {
+        const accounts = snapshot.val();
+        console.log('Accounts data:', accounts);
+        const tbody = document.getElementById('pro-accounts-table');
+        tbody.innerHTML = '';
+
+        if (!accounts) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-2 text-center text-yellow-400">No accounts found in Firebase</td></tr>';
+          return;
+        }
+
+        let count = 0;
+        for (const key in accounts) {
+          const acc = accounts[key];
+          const type = String(acc.type || '').toUpperCase();
+          if (type !== 'PRO' && type !== 'ADMIN') continue;
+
+          count++;
+          const row = `
+            <tr class="border-b border-gray-700">
+              <td class="px-4 py-2">${acc.name || ''}</td>
+              <td class="px-4 py-2">${acc.email || ''}</td>
+              <td class="px-4 py-2">${acc.packageId || ''}</td>
+              <td class="px-4 py-2">
+                <span class="px-2 py-1 rounded ${acc.status === 'ACTIVE' ? 'bg-green-600' : 'bg-red-600'}">${acc.status || ''}</span>
+              </td>
+              <td class="px-4 py-2">${acc.lastLogin || ''}</td>
+              <td class="px-4 py-2">
+                <button onclick="editAccount('${key}')" class="bg-yellow-600 hover:bg-yellow-700 px-2 py-1 rounded text-xs">Edit</button>
+                <button onclick="deleteAccount('${key}')" class="bg-red-600 hover:bg-red-700 px-2 py-1 rounded text-xs">Delete</button>
+              </td>
+            </tr>
+          `;
+          tbody.innerHTML += row;
+        }
+
+        if (count === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-2 text-center text-yellow-400">No PRO accounts found</td></tr>';
+        }
+      }).catch(err => {
+        console.error('Error loading PRO accounts:', err);
+        document.getElementById('pro-accounts-table').innerHTML = '<tr><td colspan="6" class="px-4 py-2 text-center text-red-400">Error loading accounts</td></tr>';
+      });
+    }
+
+    // Load Packages
+    function loadPackages() {
+      db.ref('packages').once('value', snapshot => {
+        const packages = snapshot.val();
+        const tbody = document.getElementById('packages-table');
+        tbody.innerHTML = '';
+        
+        if (!packages) {
+          tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-2 text-center">No packages</td></tr>';
+          return;
+        }
+
+        for (const key in packages) {
+          const pkg = packages[key];
+          const row = `
+            <tr class="border-b border-gray-700">
+              <td class="px-4 py-2">${pkg.label || ''}</td>
+              <td class="px-4 py-2">${pkg.durationCode || ''}</td>
+              <td class="px-4 py-2">${pkg.price || ''}</td>
+              <td class="px-4 py-2">${pkg.maxLen || ''}</td>
+              <td class="px-4 py-2">
+                <button onclick="editPackage('${key}')" class="bg-yellow-600 hover:bg-yellow-700 px-2 py-1 rounded text-xs">Edit</button>
+              </td>
+            </tr>
+          `;
+          tbody.innerHTML += row;
+        }
+      });
+    }
+
+    // Load Notices
+    function loadNotices() {
+      db.ref('notices').once('value', snapshot => {
+        const notices = snapshot.val();
+        const list = document.getElementById('notices-list');
+        list.innerHTML = '';
+        
+        if (!notices) {
+          list.innerHTML = '<p class="text-gray-400">No notices</p>';
+          return;
+        }
+
+        for (const key in notices) {
+          const notice = notices[key];
+          list.innerHTML += `
+            <div class="bg-gray-800 p-3 rounded flex justify-between items-center">
+              <span>${notice.text || notice || ''}</span>
+              <button onclick="deleteNotice('${key}')" class="bg-red-600 hover:bg-red-700 px-2 py-1 rounded text-xs">Delete</button>
+            </div>
+          `;
+        }
+      });
+    }
+
+    // Load Config
+    function loadConfig() {
+      db.ref('config').once('value', snapshot => {
+        const config = snapshot.val();
+        document.getElementById('config-json').textContent = JSON.stringify(config, null, 2);
+      });
+    }
+
+    // Load Logs from Google Sheets
+    function loadLogs() {
+      // Replace with your Google Sheet CSV URL for logs
+      const LOG_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSVLS-mXpMFItogMFGQs2WntnJAmQxY9231wB4L7AV8jb53uCwqZuvW7uoIsSEJ4AA4haxmte8RU8yx/pub?gid=86336142&single=true&output=csv';
+      
+      fetch(LOG_SHEET_URL)
+        .then(res => res.text())
+        .then(csv => {
+          const rows = csv.split('\n').map(row => row.split(','));
+          const tbody = document.getElementById('logs-table');
+          tbody.innerHTML = '';
+          
+          rows.slice(1).forEach(row => {
+            if (row.length >= 4) {
+              tbody.innerHTML += `
+                <tr class="border-b border-gray-700">
+                  <td class="px-4 py-2">${row[0] || ''}</td>
+                  <td class="px-4 py-2">${row[1] || ''}</td>
+                  <td class="px-4 py-2">${row[2] || ''}</td>
+                  <td class="px-4 py-2">${row[3] || ''}</td>
+                </tr>
+              `;
+            }
+          });
+        })
+        .catch(err => {
+          console.error('Failed to load logs:', err);
+          document.getElementById('logs-table').innerHTML = '<tr><td colspan="4" class="px-4 py-2 text-center text-red-400">Failed to load logs. Check Google Sheet URL.</td></tr>';
+        });
+    }
+
+    // Delete functions
+    function deleteAccount(key) {
+      if (confirm('Delete this account?')) {
+        db.ref('accounts/' + key).remove();
+        loadAccounts();
+      }
+    }
+
+    function deleteNotice(key) {
+      if (confirm('Delete this notice?')) {
+        db.ref('notices/' + key).remove();
+        loadNotices();
+      }
+    }
+
+    // Edit functions (placeholder)
+    function editAccount(key) {
+      alert('Edit account: ' + key + '\nImplement edit modal');
+    }
+
+    function editPackage(key) {
+      alert('Edit package: ' + key + '\nImplement edit modal');
+    }
+
+    // Initial load
+    loadFreeAccounts();
+  </script>
+</body>
+</html>

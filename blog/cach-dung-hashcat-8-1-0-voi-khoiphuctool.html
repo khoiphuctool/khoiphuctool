@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cách dùng Hashcat 8.1.0 kết hợp KhoiPhucTool.exe - Hướng dẫn chi tiết - KhoiPhucTool</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R50KDN2TCB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R50KDN2TCB');
+</script>
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="Hướng dẫn cài đặt và sử dụng Hashcat 8.1.0 cùng KhoiPhucTool.exe: tải gói đã đóng gói, đặt cạnh file exe, chọn GPU engine và tối ưu tốc độ khôi phục mật khẩu RAR, ZIP, 7z, PDF.">
+<meta name="keywords" content="hashcat 8.1.0, khoiphuctool hashcat, cài đặt hashcat, gpu password recovery, crack pass rar zip, hướng dẫn khoiphuctool, hashcat gpu mode">
+<meta name="author" content="khoiphuctool">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://khoiphuctool.site/blog/cach-dung-hashcat-8-1-0-voi-khoiphuctool.html">
+
+<!-- Favicon -->
+<link rel="icon" href="https://khoiphuctool.site/LOGO.png" type="image/png">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Cách dùng Hashcat 8.1.0 kết hợp KhoiPhucTool.exe">
+<meta property="og:description" content="Hướng dẫn cài đặt Hashcat 8.1.0 cùng KhoiPhucTool.exe: tải gói đóng gói sẵn, đặt cạnh file exe và tận dụng GPU để khôi phục mật khẩu nhanh gấp nhiều lần.">
+<meta property="og:image" content="https://khoiphuctool.site/LOGO.png">
+<meta property="og:url" content="https://khoiphuctool.site/blog/cach-dung-hashcat-8-1-0-voi-khoiphuctool.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="Hướng dẫn">
+
+<!-- JSON-LD Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cách dùng Hashcat 8.1.0 kết hợp KhoiPhucTool.exe",
+  "description": "Hướng dẫn cài đặt Hashcat 8.1.0 cùng KhoiPhucTool.exe: tải gói đóng gói sẵn, đặt cạnh file exe và tận dụng GPU để khôi phục mật khẩu nhanh gấp nhiều lần.",
+  "author": {
+    "@type": "Organization",
+    "name": "KhoiPhucTool"
+  },
+  "datePublished": "2026-12-26",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://khoiphuctool.site/blog/cach-dung-hashcat-8-1-0-voi-khoiphuctool.html"
+  }
+}
+</script>
+
+<!-- Tailwind CSS & Lucide Icons -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50: '#f0f7ff',
+            100: '#e0effe',
+            500: '#3b82f6',
+            600: '#2563eb',
+            700: '#1d4ed8',
+            900: '#0f172a',
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #f39c12, #e74c3c, #9b59b6, #3498db);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: titleShine 3s linear infinite;
+  }
+  @keyframes titleShine {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+  .prose h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  .prose h3 {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose p {
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+    line-height: 1.75;
+  }
+  .prose ul, .prose ol {
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose code {
+    background: #1e293b;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: #93c5fd;
+  }
+  .prose pre {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+  .prose pre code {
+    background: transparent;
+    padding: 0;
+    color: #e2e8f0;
+  }
+  .prose strong {
+    color: #fff;
+  }
+  .prose a {
+    color: #60a5fa;
+  }
+  .prose a:hover {
+    color: #93c5fd;
+  }
+  .step-box {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid #334155;
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+</style>
+</head>
+<body class="text-gray-100">
+  <!-- Navigation -->
+  <nav class="bg-slate-900/80 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="../index.html" class="flex items-center space-x-3">
+          <img src="../LOGO.png" alt="KhoiPhucTool Logo" class="h-10 w-10 rounded-lg">
+          <span class="text-xl font-bold text-white">KhoiPhucTool</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="../index.html" class="text-gray-300 hover:text-white transition">Trang chủ</a>
+          <a href="../blog.html" class="text-brand-500 font-semibold">Blog</a>
+          <a href="../huong-dan-khoiphuctool.html" class="text-gray-300 hover:text-white transition">Hướng dẫn</a>
+          <a href="../dieu-khoan.html" class="text-gray-300 hover:text-white transition">Điều khoản</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Article Header -->
+  <div class="bg-gradient-to-r from-emerald-600 to-teal-700 py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center space-x-2 mb-4">
+        <a href="../blog.html" class="text-emerald-200 hover:text-white transition text-sm">Blog</a>
+        <span class="text-emerald-200">/</span>
+        <span class="text-emerald-100 text-sm">Hướng dẫn</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Cách dùng Hashcat 8.1.0 kết hợp KhoiPhucTool.exe</h1>
+      <div class="flex items-center space-x-4 text-emerald-100 text-sm">
+        <span><i data-lucide="calendar" class="w-4 h-4 inline mr-1"></i> 26/12/2026</span>
+        <span><i data-lucide="clock" class="w-4 h-4 inline mr-1"></i> 8 phút đọc</span>
+        <span><i data-lucide="eye" class="w-4 h-4 inline mr-1"></i> 980 lượt xem</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Content -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="prose max-w-none">
+      <p class="text-xl text-gray-300 mb-8">KhoiPhucTool.exe có thể tự động nhận diện và sử dụng Hashcat làm GPU backend — giúp tốc độ khôi phục mật khẩu file nén và Office nhanh hơn CPU rất nhiều lần. Bài viết này hướng dẫn cài đặt Hashcat 8.1.0 (bản mới nhất, nhanh nhất) để kết hợp hoàn hảo với app.</p>
+
+      <h2>1. Vì sao nên dùng Hashcat 8.1.0?</h2>
+      <p>Hashcat là engine brute-force mã nguồn mở mạnh nhất thế giới, chạy trực tiếp trên GPU. Khi kết hợp với KhoiPhucTool:</p>
+      <ul>
+        <li><strong>Tốc độ GPU gấp 10–100x CPU</strong> cho các thuật toán hash chậm như AES</li>
+        <li><strong>Hashcat 8.1.0</strong> là bản mới nhất — kernel được tối ưu, benchmark thực tế trên GTX 1060 nhanh hơn 7.1.2 khoảng <strong>4–5 lần</strong> ở các mode AES</li>
+        <li>Tương thích ngược hoàn toàn — mọi lệnh và hash-mode quen thuộc đều dùng y nguyên</li>
+      </ul>
+      <p>KhoiPhucTool <strong>tự động ưu tiên bản 8.1.0</strong> nếu phát hiện trong thư mục cài đặt; nếu không có sẽ tự fallback về bản cũ hơn — bạn không cần cấu hình gì thêm.</p>
+
+      <h2>2. Các bước cài đặt Hashcat 8.1.0 cho KhoiPhucTool</h2>
+
+      <div class="step-box">
+        <h3 style="margin-top:0;"><i data-lucide="download" class="w-5 h-5 inline mr-2 text-emerald-400"></i>Bước 1: Tải gói Hashcat đã đóng gói</h3>
+        <p>Tải gói Hashcat 8.1.0 đã đóng gói sẵn (bao gồm cả công cụ <code>7z2hashcat</code> cho file .7z) từ trang chủ:</p>
+        <p><a href="https://drive.google.com/file/d/1MvauwYOv1wWsYG1bkbTZeIyAs9rORGg-/view?usp=drive_link" target="_blank" rel="noopener" class="font-semibold">⬇️ Tải Hashcat 8.1.0 trên Google Drive</a></p>
+        <p class="text-sm text-slate-400">Gói này đã được đóng gói sẵn — giải nén là dùng được ngay, không cần cài đặt thêm bất kỳ thứ gì.</p>
+      </div>
+
+      <div class="step-box">
+        <h3 style="margin-top:0;"><i data-lucide="folder-open" class="w-5 h-5 inline mr-2 text-emerald-400"></i>Bước 2: Giải nén và đặt cạnh khoiphuctool.exe</h3>
+        <p>Sau khi giải nén, bạn sẽ có thư mục <code>hashcat-8.1.0/</code> chứa file <code>hashcat.exe</code> bên trong. Đặt thư mục đó <strong>cùng cấp (cạnh file)</strong> với <code>khoiphuctool.exe</code>:</p>
+        <pre><code>Thư mục cài đặt/
+├── khoiphuctool.exe          ← file app chính
+├── hashcat-8.1.0/
+│   ├── hashcat.exe           ← engine GPU
+│   ├── OpenCL/               ← kernel mã hóa
+│   ├── modules/              ← hash-mode modules
+│   └── 7z2hashcat*.exe       ← công cụ extract hash cho 7z
+└── ...</code></pre>
+        <p class="text-sm text-slate-400">💡 Tên thư mục có thể là <code>hashcat-8.1.0</code>, <code>hashcat-8.x.x</code> hay chỉ <code>hashcat</code> — KhoiPhucTool tự tìm đúng. Nếu vẫn còn thư mục <code>hashcat-7.1.2</code> cũ, app sẽ ưu tiên dùng bản 8.1.0.</p>
+      </div>
+
+      <div class="step-box">
+        <h3 style="margin-top:0;"><i data-lucide="play" class="w-5 h-5 inline mr-2 text-emerald-400"></i>Bước 3: Chạy và chọn GPU engine</h3>
+        <ol>
+          <li>Mở <code>khoiphuctool.exe</code> và đăng nhập tài khoản (GPU Mode yêu cầu gói PRO)</li>
+          <li>Chọn file cần khôi phục mật khẩu (RAR, ZIP, 7z, PDF, Office...)</li>
+          <li>Trong phần <strong>GPU backend / Engine</strong>, chọn chế độ GPU/Hashcat</li>
+          <li>Thiết lập attack (Dictionary, Brute-force/Mask...) và nhấn <strong>Bắt đầu</strong></li>
+        </ol>
+        <p>App sẽ tự trích xuất hash từ file, gọi hashcat.exe với đúng hash-mode và theo dõi tiến trình real-time.</p>
+      </div>
+
+      <h2>3. Hashcat hỗ trợ những định dạng nào trong KhoiPhucTool?</h2>
+      <p>Các thuật toán sau được xử lý qua Hashcat khi có GPU:</p>
+      <table class="w-full border-collapse border border-slate-700 my-6">
+        <thead>
+          <tr class="bg-slate-800">
+            <th class="border border-slate-700 p-3 text-left text-white">Định dạng</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Hashcat mode</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Thuật toán</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">RAR3-hp / RAR3-p / RAR3 compressed</td>
+            <td class="border border-slate-700 p-3 text-gray-300">12500 / 23700 / 23800</td>
+            <td class="border border-slate-700 p-3 text-gray-300">AES-128 + PBKDF2-SHA1</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">RAR5</td>
+            <td class="border border-slate-700 p-3 text-gray-300">13000</td>
+            <td class="border border-slate-700 p-3 text-gray-300">AES-256 + PBKDF2-HMAC-SHA256</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">WinZip AES (ZIP AES)</td>
+            <td class="border border-slate-700 p-3 text-gray-300">13600</td>
+            <td class="border border-slate-700 p-3 text-gray-300">AES-128/192/256 + HMAC-SHA1</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">ZipCrypto</td>
+            <td class="border border-slate-700 p-3 text-gray-300">17200 / 17210 / 17220 / 17225 / 17230</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Traditional PKWARE encryption</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">7z</td>
+            <td class="border border-slate-700 p-3 text-gray-300">11600</td>
+            <td class="border border-slate-700 p-3 text-gray-300">AES-256 + SHA-256 (qua 7z2hashcat)</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">PDF (Standard Security)</td>
+            <td class="border border-slate-700 p-3 text-gray-300">10400 / 10500 / 10600 / 10700</td>
+            <td class="border border-slate-700 p-3 text-gray-300">RC4 / AES tùy revision</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">KeePass KDBX3</td>
+            <td class="border border-slate-700 p-3 text-gray-300">13400</td>
+            <td class="border border-slate-700 p-3 text-gray-300">AES-256 + SHA-256</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">Office (SHA-1 Agile/Standard)</td>
+            <td class="border border-slate-700 p-3 text-gray-300">9400 / 9500 / 9600 / 9700 / 9800</td>
+            <td class="border border-slate-700 p-3 text-gray-300">ECMA-376 encryption</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Còn lại — Office SHA-512/SHA-256/RC4 CryptoAPI — chạy trên <strong>KPT GPU engine nội bộ</strong> (OpenCL), không qua Hashcat, nên không bị ảnh hưởng bởi phiên bản Hashcat.</p>
+
+      <h2>4. Cơ chế GPU routing tự động</h2>
+      <p>KhoiPhucTool không "ép" mọi thứ qua Hashcat — nó <strong>định tuyến thông minh</strong>:</p>
+      <ul>
+        <li><strong>KPT GPU Engine (ưu tiên 1):</strong> Xử lý các thuật toán nội bộ và các file đặc biệt (ví dụ ZIP AES có ciphertext &gt;4MB — vượt giới hạn nhúng hash của hashcat)</li>
+        <li><strong>Hashcat (ưu tiên 2):</strong> Xử lý các mode chuẩn khi file/hash nằm trong giới hạn</li>
+      </ul>
+      <p>Bạn chỉ cần bật cả hai backend — app tự chọn đường nhanh nhất cho từng file. Phiên chạy có thể <strong>pause/resume</strong> và lưu session của hashcat để tiếp tục sau.</p>
+
+      <h2>5. Mẹo tăng tốc khi dùng Hashcat</h2>
+      <ul>
+        <li><strong>Ưu tiên Dictionary trước:</strong> Wordlist tiếng Việt + pattern phổ biến (tên, ngày sinh, SĐT) tìm được đa số mật khẩu trong vài phút</li>
+        <li><strong>Mask thông minh:</strong> Nếu nhớ một phần mật khẩu (ví dụ "congty" + 4 số), dùng mask thay vì brute-force toàn bộ</li>
+        <li><strong>Card đồ họa rời:</strong> Tận dụng tối đa GPU rời (GTX 1060 trở lên đều hiệu quả); card onboard vẫn dùng được nhưng chậm hơn</li>
+        <li><strong>File nén lớn:</strong> ZIP AES có ciphertext &gt;4MB tự động chuyển sang KPT GPU Engine — không cần làm gì thêm</li>
+        <li><strong>Cập nhật Hashcat:</strong> Luôn dùng bản 8.1.0 mới nhất — các bản vá kernel thường tăng tốc đáng kể</li>
+      </ul>
+
+      <h2>6. Xử lý sự cố thường gặp</h2>
+      <table class="w-full border-collapse border border-slate-700 my-6">
+        <thead>
+          <tr class="bg-slate-800">
+            <th class="border border-slate-700 p-3 text-left text-white">Triệu chứng</th>
+            <th class="border border-slate-700 p-3 text-left text-white">Cách khắc phục</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">"Không tìm thấy Hashcat"</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Đảm bảo thư mục <code>hashcat-8.1.0</code> nằm <strong>cùng cấp</strong> với khoiphuctool.exe, không nằm trong thư mục con</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">GPU không được nhận diện</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Cập nhật driver NVIDIA/AMD mới nhất; thử backend OpenCL (app đã dùng <code>--backend-ignore-cuda</code> mặc định)</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-700 p-3 text-gray-300">File 7z không crack được</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Kiểm tra file <code>7z2hashcat.exe</code> có trong thư mục hashcat (gói tải đã kèm sẵn)</td>
+          </tr>
+          <tr class="bg-slate-800/50">
+            <td class="border border-slate-700 p-3 text-gray-300">Log báo "format không hợp lệ"</td>
+            <td class="border border-slate-700 p-3 text-gray-300">Đọc dòng lý do chi tiết trong log — thường do file không đúng định dạng hoặc ciphertext quá lớn (app sẽ tự chuyển engine)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Kết luận</h2>
+      <p>Hashcat 8.1.0 + KhoiPhuctool.exe là combo mạnh nhất hiện tại cho việc khôi phục mật khẩu file trên Windows: cài đặt chỉ mất vài phút (giải nén đặt cạnh exe), app tự nhận diện và định tuyến GPU thông minh, tốc độ nhanh gấp nhiều lần CPU. Đặc biệt với Hashcat 8.1.0, các thuật toán AES như WinZip AES, RAR5, 7z được tận dụng tối đa sức mạnh card đồ họa của bạn.</p>
+      <p><a href="../index.html" class="font-semibold">Tải Hashcat 8.1.0 và KhoiPhuctool ngay trên trang chủ</a> — mọi thứ chạy hoàn toàn offline sau khi cài đặt.</p>
+    </div>
+
+    <!-- Related Posts -->
+    <div class="mt-12 pt-8 border-t border-slate-700">
+      <h3 class="text-xl font-bold text-white mb-6">Bài viết liên quan</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="so-sanh-hashcat-7-vs-8.html" class="block p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-brand-500 transition">
+          <h4 class="font-semibold text-white mb-2">So sánh Hashcat 7.1.2 vs 8.1.0: Khác biệt và nên dùng bản nào</h4>
+          <p class="text-gray-400 text-sm">Hashcat 8.x là bản cập nhật lớn nhất lịch sử...</p>
+        </a>
+        <a href="gpu-acceleration-hashcat-khoi-phuc-mat-khau.html" class="block p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-brand-500 transition">
+          <h4 class="font-semibold text-white mb-2">GPU Acceleration với Hashcat: Tăng tốc khôi phục mật khẩu lên 100x</h4>
+          <p class="text-gray-400 text-sm">Tìm hiểu cách tích hợp Hashcat GPU acceleration...</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="flex items-center space-x-4 mt-8 pt-8 border-t border-slate-700">
+      <span class="text-gray-400 text-sm">Chia sẻ:</span>
+      <button onclick="copyLink()" class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition text-sm flex items-center gap-2">
+        <i data-lucide="copy" class="w-4 h-4"></i> Copy Link
+      </button>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gray-500 text-sm">© 2026 KhoiPhucTool. Blog chia sẻ kiến thức khôi phục mật khẩu hợp pháp.</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    function copyLink() {
+      var url = window.location.href;
+      navigator.clipboard.writeText(url).then(function() {
+        alert('Đã copy link bài viết!');
+      }).catch(function() {
+        var textArea = document.createElement('textarea');
+        textArea.value = url;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('Đã copy link bài viết!');
+      });
+    }
+  </script>
+</body>
+</html>
